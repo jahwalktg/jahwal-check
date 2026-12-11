@@ -95,13 +95,19 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
 .msg.on{display:block}.msg.err{background:var(--red-bg);color:var(--red)}.msg.ok{background:var(--ok-bg);color:var(--ok)}
-.maker{margin-top:22px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
-.maker h2{margin:0 0 6px;font-size:18px}
-.maker p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+.maker{margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--navy);color:#fff;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}
+.maker img{width:100px;height:auto;border-radius:14px}
+.maker h2{margin:0 0 6px;font-size:18px;color:#fff}
+.maker p{margin:0;font-size:15px;line-height:1.65;opacity:.92}
+.notice{margin:0 0 12px;padding:14px 16px;border-radius:14px;border:2px solid var(--navy);background:var(--surface);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.notice .ic{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.notice b.t{font-size:17px}
+.notice p{margin:0;font-size:15px;line-height:1.65}
+.notice p strong{color:var(--red)}
 .foot{margin-top:14px;font-size:14px;color:var(--muted)}
 .foot p{margin:4px 0}
 #print{display:none}
-@media (max-width:640px){ .ref{grid-template-columns:1fr} h1{font-size:23px} .stage{padding:12px} }
+@media (max-width:640px){ .maker{grid-template-columns:1fr;text-align:center} .maker img{margin:0 auto} .ref{grid-template-columns:1fr} h1{font-size:23px} .stage{padding:12px} }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
   .page,.ov{display:none!important}
@@ -119,6 +125,8 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 <div class="page">
   <p class="crumb">맞춤형 자활지원체계 2차 시범사업 · 실무용</p>
   <h1>자립역량·환경 확인표 도우미</h1>
+  <div class="notice" role="note"><span class="ic" aria-hidden="true">!</span><b class="t">시범사업 기간에 쓰는 참고용 도구예요</b>
+    <p>맞춤형 자활지원체계 시범사업 동안 현장 실무자가 확인표를 정리하고 재확인 시점을 챙기도록 <b>실무자 개인이 만든</b> 도구입니다. <strong>한국자활복지개발원·보건복지부의 공식 도구가 아니며, 자활정보시스템과 개발원의 안내·매뉴얼을 대신하지 않습니다.</strong> 점수·유형·재확인 기준은 공식 안내가 우선이고, 공식 입력과 결과는 자활정보시스템, 배치 결정은 기관 사례회의에서 해 주세요.</p></div>
   <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 개정안이 바뀌면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
   <div class="tabs" role="tablist">
     <button data-tab="people" class="on">참여자</button>
@@ -196,11 +204,13 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
   </div>
 
   <section class="maker" aria-labelledby="makerTitle">
-    <h2 id="makerTitle">만든 사람 · 자활전문강사 김태균</h2>
-    <p>부산서구지역자활센터를 거쳐 지금은 서울강남지역자활센터에서 일하는 실무자이자, 한국자활복지개발원 자활전문강사 교육을 수료한 자활전문강사입니다. 2차 시범사업 확인표를 종이로 받고 다시 옮겨 적는 일을 조금이라도 덜고, 재확인 시점을 놓치지 않게 하려고 만들었습니다. 이 도구는 계산과 기록을 도울 뿐이며, 배치 결정은 사례회의에서, 공식 입력은 자활정보시스템에서 해 주세요. 틀린 곳이나 필요한 기능이 있으면 알려 주세요.</p>
+    <img src="img/maker_v.webp" alt="만든 사람 김태균 캐릭터" width="100" height="133">
+    <div><h2 id="makerTitle">만든 사람 · 자활전문강사 김태균</h2>
+    <p>부산서구지역자활센터를 거쳐 지금은 서울강남지역자활센터에서 일하는 실무자이자, 한국자활복지개발원 자활전문강사 교육을 수료한 자활전문강사입니다. 2차 시범사업 확인표를 종이로 받고 다시 옮겨 적는 일을 조금이라도 덜고, 재확인 시점을 놓치지 않게 하려고 만들었습니다. 이 도구는 계산과 기록을 도울 뿐이며, 배치 결정은 사례회의에서, 공식 입력은 자활정보시스템에서 해 주세요. 틀린 곳이나 필요한 기능이 있으면 알려 주세요.</p></div>
   </section>
   <footer class="foot">
     <p><strong>이 PC 브라우저 안에서만 저장합니다.</strong> 입력한 내용은 인터넷으로 보내지 않습니다.</p>
+    <p>시범사업 기간 참고용 · 공식 도구 아님 · 자활정보시스템과 한국자활복지개발원 안내를 대신하지 않음 · 기준: 성장지원부-5367(2026.11.25.) 확인표 개정(안)</p>
     <p>만든 사람: 자활전문강사 김태균 · 의견 <a href="mailto:jahwalktg@gmail.com?subject=%ED%99%95%EC%9D%B8%ED%91%9C%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EC%9D%98%EA%B2%AC">jahwalktg@gmail.com</a> · 만든 사람의 다른 도구: <a href="https://jahwalktg.github.io/jahwal-tools/" target="_blank" rel="noopener">지역자활센터 업무 도구</a> · <a href="https://jahwalktg.github.io/jahwal-search/" target="_blank" rel="noopener">자활 지침 찾기</a> · <a href="https://jahwalktg.github.io/jahwal-start/" target="_blank" rel="noopener">어서와, 자활은 처음이지?</a></p>
   </footer>
 </div>
