@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>자립역량·환경 확인표 도우미</title>
+<meta name="description" content="맞춤형 자활지원체계 2차 시범사업 「참여자 자립역량·환경 확인표」(4개 영역 15문항·참고지표 7항목)를 입력하면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. 자료는 이 PC 브라우저에만 저장됩니다.">
+<style>
+:root{
+  box-sizing:border-box;
+  --blue:#1A6EFF; --navy:#1A2B50; --red:#E63946;
+  --bg:#F3F6FC; --surface:#FFFFFF; --line:#D5DDEC;
+  --text:#1A2B50; --muted:#5B6885;
+  --blue-bg:#E8F0FF; --amber:#8A5A00; --amber-bg:#FFF1CC; --amber-line:#E5B93C;
+  --red-bg:#FDECEE; --btn-text:#FFFFFF; --ok:#0B6B2E; --ok-bg:#D9F5E1;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#6BA1FF; --navy:#27407A; --red:#FF6B76;
+    --bg:#0E1630; --surface:#17224A; --line:#2F3F73;
+    --text:#EAF0FF; --muted:#A9B6DA;
+    --blue-bg:#1C2D5E; --amber:#FFD166; --amber-bg:#3A2F10; --amber-line:#8F7420;
+    --red-bg:#3D1620; --btn-text:#0E1630; --ok:#9BE7B5; --ok-bg:#15422A;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
+.crumb{margin:0;color:var(--muted);font-size:15px}
+h1{margin:2px 0 12px;font-size:28px;line-height:1.25}
+.plain{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--amber-bg);border:1.5px solid var(--amber-line);font-size:15px;line-height:1.6}
+.plain b{color:var(--amber)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 16px;border-radius:12px 12px 0 0;border:1.5px solid var(--line);border-bottom:0;background:var(--bg);font-weight:700;font-size:16px;color:var(--muted)}
+.tabs button.on{background:var(--surface);color:var(--text);position:relative;top:1.5px}
+.tabs .n{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:12px}
+.stage{background:var(--surface);border:1.5px solid var(--line);border-radius:0 16px 16px 16px;padding:18px}
+.tabsec{display:none}.tabsec.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+.sp{flex:1}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted);font-weight:700}
+input[type=text],input[type=date],select,textarea{min-height:42px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:16px}
+textarea{width:100%;min-height:70px;resize:vertical}
+.btn{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:15px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--btn-text)}
+.btn.warn{color:var(--red);border-color:var(--red)}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.tbl{overflow:auto;border:1.5px solid var(--line);border-radius:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--blue-bg);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}
+td{padding:7px 8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+td.w{white-space:normal;min-width:140px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;background:var(--bg);border:1.5px solid var(--line);color:var(--muted)}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.tag.bad{background:var(--red-bg);color:var(--red);border-color:transparent}
+.empty{padding:18px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+details.help{margin-top:6px;font-size:14px;color:var(--muted)}
+/* 확인표 창 */
+.ov{position:fixed;inset:0;background:rgba(10,20,45,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.ov.on{display:flex}
+.box{width:min(980px,100%);background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin:auto 0}
+.boxh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1.5px solid var(--line)}
+.boxh h2{margin:0;font-size:19px}
+.boxb{padding:12px 16px 18px}
+.score{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1.5px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.sc{background:var(--blue-bg);border-radius:10px;padding:6px 10px;min-width:96px}
+.sc b{display:block;font-size:19px;color:var(--blue);font-variant-numeric:tabular-nums}
+.sc small{font-size:12px;color:var(--muted)}
+.sc.tot{background:var(--amber-bg)} .sc.tot b{color:var(--amber)}
+.sec{margin:16px 0 6px;padding:7px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:15px}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.q.miss{border-color:var(--amber-line);background:var(--amber-bg)}
+.q .qt{font-weight:800;font-size:15.5px}
+.q .qt small{font-weight:400;color:var(--muted);margin-left:6px}
+.q .qq{font-size:15px;margin:3px 0 6px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;font-size:15px;cursor:pointer}
+.opt:hover{background:var(--bg)}
+.opt input{margin-top:5px;transform:scale(1.2)}
+.opt .pt{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap;padding-left:8px}
+.ref{display:grid;grid-template-columns:180px 1fr;gap:6px 12px;align-items:start;border-top:1px dashed var(--line);padding:8px 0}
+.ref .rn{font-weight:800;font-size:15px}.ref .rn small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.ref .ro{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.msg.on{display:block}.msg.err{background:var(--red-bg);color:var(--red)}.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.maker{margin-top:22px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.maker h2{margin:0 0 6px;font-size:18px}
+.maker p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+.foot{margin-top:14px;font-size:14px;color:var(--muted)}
+.foot p{margin:4px 0}
+#print{display:none}
+@media (max-width:640px){ .ref{grid-template-columns:1fr} h1{font-size:23px} .stage{padding:12px} }
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .page,.ov{display:none!important}
+  #print{display:block}
+  .pp{page-break-after:always;padding:0 4mm}
+  .pp h2{font-size:15pt;margin:0 0 4px}
+  .pp table{font-size:9.5pt}
+  .pp th{background:#eef3fb;position:static}
+  .pp td,.pp th{border:1px solid #999;padding:3px 5px;white-space:normal}
+  .pp .box5{display:inline-block;width:11px;height:11px;border:1px solid #000;margin-right:4px;vertical-align:-1px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="crumb">맞춤형 자활지원체계 2차 시범사업 · 실무용</p>
+  <h1>자립역량·환경 확인표 도우미</h1>
+  <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 개정안이 바뀌면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
+  <div class="tabs" role="tablist">
+    <button data-tab="people" class="on">참여자</button>
+    <button data-tab="due">재확인 알림<span class="n" id="nDue" hidden></span></button>
+    <button data-tab="out">인쇄·내보내기</button>
+    <button data-tab="set">설정·백업</button>
+    <button data-tab="how">사용법</button>
+  </div>
+  <div class="stage">
+    <section class="tabsec on" id="t-people">
+      <div class="row">
+        <label class="f">이름<input type="text" id="aName" style="width:110px"></label>
+        <label class="f">생년월일<input type="text" id="aBirth" placeholder="1970-01-01" style="width:130px"></label>
+        <label class="f">사업단<input type="text" id="aTeam" list="teamList" style="width:160px"></label>
+        <label class="f">구분<select id="aGubun"><option>기존</option><option>신규</option></select></label>
+        <button class="btn pri" id="aAdd" style="align-self:flex-end">참여자 추가</button>
+        <span class="sp"></span>
+        <button class="btn" id="pasteOpen" style="align-self:flex-end">엑셀에서 여러 명 붙여넣기</button>
+      </div>
+      <div id="pasteBox" hidden style="margin-top:10px">
+        <textarea id="pasteText" placeholder="엑셀에서 「이름 · 생년월일 · 사업단 · 구분(기존/신규)」 4칸을 그대로 복사해 붙여 넣으세요. 한 줄에 한 명."></textarea>
+        <div class="row"><button class="btn pri" id="pasteGo">붙여넣은 명단 추가</button><span class="note" id="pasteNote"></span></div>
+      </div>
+      <datalist id="teamList"></datalist>
+      <div class="row" style="margin-top:14px">
+        <input type="text" id="q" placeholder="이름·사업단 찾기" style="width:200px">
+        <select id="fStat"><option value="">전체</option><option value="todo">확인 전·입력 중</option><option value="done">점수 완료·배치 전</option><option value="placed">배치 완료</option><option value="defer">이동 유예</option></select>
+        <span class="sp"></span><span class="note" id="cnt"></span>
+      </div>
+      <div class="tbl"><table><thead><tr><th>이름</th><th>생년월일</th><th>사업단</th><th>구분</th><th>회차</th><th>입력</th><th>총점</th><th>점수 유형</th><th>배치</th><th>배치일</th><th>다음 재확인</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+      <div class="empty" id="listEmpty">아직 참여자가 없어요. 위에서 추가하거나 엑셀에서 붙여 넣으세요.</div>
+    </section>
+
+    <section class="tabsec" id="t-due">
+      <p class="note" style="margin-top:0">배치일 기준 재확인 시점입니다(안내문: 사회서비스형 최초 배치 후 6개월·이후 1년, 근로준비형 6개월, 자립도전형은 사례관리팀 판단 — 이의제기·부적응 등). 이동 유예자는 유예 종료일을 함께 봅니다.</p>
+      <div class="tbl"><table><thead><tr><th>이름</th><th>사업단</th><th>배치 유형</th><th>배치일</th><th>재확인 기준</th><th>다음 재확인</th><th>남은 날</th><th></th></tr></thead><tbody id="dueList"></tbody></table></div>
+      <div class="empty" id="dueEmpty">재확인 날짜가 잡힌 사람이 없어요(배치 확정과 배치일을 넣으면 생깁니다).</div>
+    </section>
+
+    <section class="tabsec" id="t-out">
+      <div class="cards">
+        <div class="card"><h3>참여자용 빈 확인표</h3><p>참여자 6문항(Q1~Q6)을 종이로 받을 때. 이름 칸이 비어 있어요.</p><button class="btn pri" id="pBlankP">인쇄</button></div>
+        <div class="card"><h3>담당자·사례관리팀용 빈 확인표</h3><p>담당자 3문항(Q7~Q9)·사례관리팀 6문항(Q10~Q15)과 참고지표 7항목.</p><button class="btn pri" id="pBlankS">인쇄</button></div>
+        <div class="card"><h3>사례회의 결과지 (1인 1장)</h3><p>점수 완료·배치 전인 사람 전체. 영역별 점수·문항·참고지표·결정 칸.</p><button class="btn pri" id="pMeet">인쇄</button></div>
+        <div class="card"><h3>자활정보시스템 입력용 표</h3><p>문항별 원점수(1~5)·영역 점수·총점·유형을 한 줄에 1명. 엑셀로 열립니다(CSV).</p><button class="btn pri" id="xCsv">엑셀(CSV) 저장</button><details class="help"><summary>참고지표 값도 넣을까요?</summary><label><input type="checkbox" id="xRef"> 참고지표 포함(범죄경력·신용채무 등 민감정보가 들어갑니다)</label></details></div>
+      </div>
+    </section>
+
+    <section class="tabsec" id="t-set">
+      <div class="grid2">
+        <label class="f">기관명(인쇄물에 표시)<input type="text" id="sCenter"></label>
+        <label class="f">이동 유예 종료일<input type="date" id="sCut"></label>
+        <label class="f">사회서비스형 최초 배치 후 재확인(개월)<input type="text" id="sSoc1"></label>
+        <label class="f">사회서비스형 이후 재확인(개월)<input type="text" id="sSoc"></label>
+        <label class="f">근로준비형 재확인(개월)<input type="text" id="sGr"></label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="sSave">설정 저장</button><span class="note" id="sNote"></span></div>
+      <h3 style="margin:22px 0 6px">백업</h3>
+      <p class="note" style="margin-top:0">자료는 이 브라우저에만 있어요. 브라우저 기록 지우기·PC 교체 때 사라질 수 있으니 <b>주 1회 이상 백업 파일</b>을 저장하세요. 백업 파일에는 참여자 이름·점수·참고지표가 들어 있으니 기관 보관 기준에 맞게 다루세요.</p>
+      <div class="row"><button class="btn pri" id="bSave">백업 파일 저장</button><label class="btn" style="display:inline-flex;align-items:center">백업 불러오기<input type="file" id="bLoad" accept=".json" hidden></label><span class="sp"></span><button class="btn warn" id="bWipe">이 브라우저의 자료 모두 지우기</button></div>
+      <p class="note" id="bNote"></p>
+    </section>
+
+    <section class="tabsec" id="t-how">
+      <ol style="padding-left:20px;line-height:1.8">
+        <li><b>참여자 추가</b> — 이름·생년월일·사업단·구분(기존/신규). 엑셀 명단은 4칸을 복사해 [엑셀에서 여러 명 붙여넣기].</li>
+        <li><b>[확인표]</b> — 참여자 문항(Q1~Q6)은 종이로 받은 답을 옮기거나 함께 고르고, 담당자(Q7~Q9)·사례관리팀(Q10~Q15)을 고릅니다. 고를 때마다 점수가 바로 계산돼요. 문항이 남아 있으면 <b>남은 문항으로 갈 수 있는 유형 범위</b>도 보여 줍니다.</li>
+        <li><b>참고지표 7항목</b> — 점수에 들어가지 않아요. 확인이 안 되면 「확인불가」.</li>
+        <li><b>사례회의 확정</b> — 점수 유형대로 배치 유형·사업단·<b>배치일</b>을 넣습니다. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 현재 유형을 유지합니다(시범사업 기간 한시).</li>
+        <li><b>재확인 알림</b> — 배치일로 다음 재확인일이 잡혀요. 재확인할 때는 확인표 창에서 [재확인 회차 시작].</li>
+        <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요.</li>
+      </ol>
+      <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 「창업」이면 창업도전형, 그 외 취업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74점과 75점 사이·54점과 55점 사이 점수(예: 74.6점)는 안내문 구간표에 없어 「경계」로 표시하고 이상/미만으로 판정합니다 — 기관에서 확인하세요.</p>
+    </section>
+  </div>
+
+  <section class="maker" aria-labelledby="makerTitle">
+    <h2 id="makerTitle">만든 사람 · 자활전문강사 김태균</h2>
+    <p>부산서구지역자활센터를 거쳐 지금은 서울강남지역자활센터에서 일하는 실무자이자, 한국자활복지개발원 자활전문강사 교육을 수료한 자활전문강사입니다. 2차 시범사업 확인표를 종이로 받고 다시 옮겨 적는 일을 조금이라도 덜고, 재확인 시점을 놓치지 않게 하려고 만들었습니다. 이 도구는 계산과 기록을 도울 뿐이며, 배치 결정은 사례회의에서, 공식 입력은 자활정보시스템에서 해 주세요. 틀린 곳이나 필요한 기능이 있으면 알려 주세요.</p>
+  </section>
+  <footer class="foot">
+    <p><strong>이 PC 브라우저 안에서만 저장합니다.</strong> 입력한 내용은 인터넷으로 보내지 않습니다.</p>
+    <p>만든 사람: 자활전문강사 김태균 · 의견 <a href="mailto:jahwalktg@gmail.com?subject=%ED%99%95%EC%9D%B8%ED%91%9C%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EC%9D%98%EA%B2%AC">jahwalktg@gmail.com</a> · 만든 사람의 다른 도구: <a href="https://jahwalktg.github.io/jahwal-tools/" target="_blank" rel="noopener">지역자활센터 업무 도구</a> · <a href="https://jahwalktg.github.io/jahwal-search/" target="_blank" rel="noopener">자활 지침 찾기</a> · <a href="https://jahwalktg.github.io/jahwal-start/" target="_blank" rel="noopener">어서와, 자활은 처음이지?</a></p>
+  </footer>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="edTitle"><div class="box">
+  <div class="boxh"><h2 id="edTitle"></h2><span class="sp"></span><button class="btn sm" id="edPrint">결과지 인쇄</button><button class="btn sm" id="edClose">닫기</button></div>
+  <div class="score" id="edScore"></div>
+  <div class="boxb" id="edBody"></div>
+</div></div>
+<div id="print"></div>
+
+<script>
+(function(){
+'use strict';
+var DEFS = {"source": "성장지원부-5367(2026.11.25.) 개정(안)", "core": [{"code": "Q1", "area": "①근로역량", "mid": "건강상태", "name": "신체적 건강수준", "who": "참여자", "w": 2.0, "q": "자신의 신체적 건강 상태는 일상생활 및 자활근로 활동에 어느 정도 영향을 미친다고 생각하십니까?", "opts": ["중증 질환으로 인해 일상 일상생활이 어렵거나 상시적인 근로 수행에 어려움이 있다", "지속적인 치료나 투약이 필요한 중증/만성 질환이 있어 근로 수행에 상당한 제약이 있고 쉬운 작업만 가능하다", "질환으로 인해 통증, 피로감 등이 있어 무거운 짐을 들거나 장시간 서 있는 등 일부 신체 활동에 약간의 제약이 있다", "약물 복용이나 관리가 필요한 만성질환(고혈압, 당뇨 등)이 있으나, 근로 및 일상생활 수행에는 지장이 없다", "현재 진단받은 질병이 없거나, 건강 상태가 매우 양호하여 근로 및 일상생활에 아무런 지장이 없다"], "note": "질병명·진단 여부가 아니라 \"지금 일상생활과 자활근로를 하는 데 실제로 얼마나 지장이 있는지\"를 묻는 문항임 ㆍ 장애로 인한 제약은 Q2에서, 정신건강 관련 어려움은 Q15에서 따로 묻기 때문에 이 문항에서는 신체 상태만 기준으로 답해야 함 ㆍ 본 문항의 점수가 낮다고 참여가 제한되는 것이 아니라 필요한 지원과 적합한 사업단을 연계하기 위함임 ㆍ 사례관리 담당자가 읽어주고 질문이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q2", "area": "①근로역량", "mid": "건강상태", "name": "장애 수준", "who": "참여자", "w": 2.0, "q": "장애로 인한 작업 수행 제약 정도는 어느 정도라고 생각하십니까?", "opts": ["장애로 인해 독자적인 자활근로 활동 수행이 어렵다", "상당한 지원이나 직무 조정이 있어야 단순 보조 작업 등 일부 기초 근로가 가능하다", "특정 신체 활동이나 직무에서 약간의 지원 또는 직무 조정이 필요하다", "장애가 있으나 현재 자활근로·일상생활 수행에 지장이 없다", "장애가 없다"], "note": "정신건강 증상으로 인한 제약은 Q15에서 평가하므로 여기서는 평가에 반영하지 않아도 됨 ㆍ 장애 등록 여부나 등급을 묻는 문항이 아니라 \"장애로 인해 일을 할 때 실제로 겪는 어려움\"을 묻는 문항임 ㆍ 장애 등급이 높아도 근로에 지장이 적으면 ④·⑤를 선택할 수 있고, 반대로 등급이 낮아도 작업에 제약이 크면 ①·②를 선택할 수 있음 ㆍ 낙인감을 줄 수 있는 표현(장애인, 환자 등)은 피하고 \"일할 때 필요한 지원이나 조정\"을 중심으로 설명 ㆍ 사례관리 담당자가 읽어주고 상담이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q3", "area": "②자활의지", "mid": "자활심리", "name": "가치와 역량", "who": "참여자", "w": 1.0, "q": "나는 마음만 먹으면 무슨 일이든 잘 해낼 수 있다", "opts": ["전혀 그렇지 않다", "그렇지 않다", "보통이다", "그렇다", "매우 그렇다"], "note": "능력의 정도를 평가하는 문항이 아니라 \"스스로 해낼 수 있다고 느끼는 정도(자신감)\"를 묻는 문항임 ㆍ 과거 실패 경험이나 위축된 상태가 낮은 응답으로 나타날 수 있으므로 낮은 점수를 바로잡으려 하거나 격려성 발언으로 응답을 바꾸지 않아야 함 ㆍ 사례관리 담당자가 읽어주고 질문이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q4", "area": "②자활의지", "mid": "자활심리", "name": "미래전망 동기부여", "who": "참여자", "w": 1.0, "q": "나는 앞으로 자활기업 창업 및 일반 취업, 재정 일자리 참여 등을 통해 경제적 자활을 이룰 것에 대해 생각하면 힘이 난다", "opts": ["전혀 그렇지 않다", "그렇지 않다", "보통이다", "그렇다", "매우 그렇다"], "note": "취업: 재정일자리(자활근로 제외)·자활기업, 창업, 단순근로·아르바이트 등 포함 ㆍ 본 질문은 특정 경로(예: 일반 취업만)를 측정하려는 것은 아님 주의 ㆍ 건강·돌봄 등으로 당장 취업이 어려운 참여자는 \"장기적으로 생각할 때\"를 기준으로 답하도록 안내 ㆍ 사례관리 담당자가 읽어주고 질문이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q5", "area": "②자활의지", "mid": "자활심리", "name": "자원 활용", "who": "참여자", "w": 1.0, "q": "나는 내 강점(성실함·끈기 등)이나 주변의 도움(가족·친구·동료 등)을 활용하여 일하고 역량을 쌓아 가고 있다", "opts": ["전혀 그렇지 않다", "그렇지 않다", "보통이다", "그렇다", "매우 그렇다"], "note": "강점은 성실함·끈기·손재주 등 일상의 장점을 뜻하며, 주변의 도움에는 가족·친구·동료뿐 아니라 센터 실무자의 도움도 포함됨을 설명 ㆍ 문항이 길고 한 문장에 두 가지(강점, 주변 도움)가 들어 있으므로, 둘 중 하나라도 활용하고 있다면 그 정도를 기준으로 답하도록 안내 필요 ㆍ 지지망이 없는 참여자에게는 부정적 낙인으로 느껴지지 않게 주의 ㆍ 사례관리 담당자가 읽어주고 질문이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q6", "area": "②자활의지", "mid": "자활심리", "name": "목표 지향", "who": "참여자", "w": 1.0, "q": "지금의 자활사업 참여 경험이 앞으로 내 목표를 실현하는 데 좋은 기회가 될 것으로 생각한다", "opts": ["전혀 그렇지 않다", "그렇지 않다", "보통이다", "그렇다", "매우 그렇다"], "note": "\"지금 참여하고 있는 자활사업이 앞으로의 나에게 도움이 될 것 같은지\"를 묻는 문항임 ㆍ 사업 만족도 조사나 센터에 대한 평가가 아니므로, 센터·실무자에 대한 불만과 구분해서 답하도록 안내 필요 ㆍ [신규 참여자]는 자활사업 참여 경험이 아직 없거나 적으므로 \"자활사업에 대한 지금까지의 느낌이나 기대\"를 기준으로 답하도록 설명 ㆍ 사례관리 담당자가 읽어주고 질문이 이루어질 경우, 특정 답을 유도하지 않도록 해야 함"}, {"code": "Q7", "area": "②자활의지", "mid": "자활태도", "name": "근무수칙 준수", "who": "사례관리 담당자", "w": 0.8, "q": "최근 1년 동안, 참여자는 지각·무단결근·무단이탈 없이 근무수칙을 준수한다", "opts": ["지각·결근·무단이탈이 잦아 근무 유지에 어려움이 있다", "지각·결근이 반복되어 지속적인 지도가 필요하다", "간헐적으로 지각·결근이 있으나 사전 연락·조율로 대부분 근무시간을 지킨다", "대체로 준수하며 지각·결근이 드물다", "근무수칙을 성실히 준수한다"], "note": "평가 기간: 신규 참여자는 게이트웨이 과정 관찰·상담 기록 참고 ㆍ 질병 치료, 가족 돌봄, 교통 문제 등 불가피한 사유의 결근·지각은 사유를 확인하여 감점하지 않거나 보수적으로 반영 필요 ㆍ 횟수만으로 의지를 판단하지 않고, 관찰 근거(출결·상담 기록)를 기반으로 기재해야 함 ㆍ 평가 점수가 낮다고 참여가 제한되는 것이 아니라 필요한 지원과 적합한 사업단을 연계하기 위함임 ㆍ 기존 참여자의 경우, 사업단 팀장 의견을 반드시 반영해서 평가"}, {"code": "Q8", "area": "②자활의지", "mid": "자활태도", "name": "자활행동(갈등·폭력 대응)", "who": "사례관리 담당자", "w": 0.6, "q": "최근 1년 동안, 동료·실무자와의 관계에서 나타난 갈등과 대응 태도", "opts": ["갈등이 반복되고 위협·폭력 등 직접적 문제 행동이 있어 지속적인 개입이 필요하다", "갈등이 잦고 조정에 상당한 개입이 필요하다", "갈등이 가끔 있으나 중재를 통해 해소된다", "갈등이 드물고 스스로 조율하려 노력한다", "갈등 없이 원만하며 상대를 존중하는 태도를 보인다"], "note": "평가 기간: 신규 참여자는 게이트웨이 과정 관찰·상담 기록 참고 ㆍ 발생 횟수보다 원인·대응 노력·이후 변화를 함께 보고, 일회성 갈등이나 개인 사정이 과도한 감점으로 이어지지 않게 해야 함. ㆍ 갈등이 없었다는 사실만으로 최고점을 주지 않고 상담·관찰 기록을 근거로 평가 ㆍ 괴롭힘·차별 등 피해를 본 참여자에게 갈등 당사자로서 불이익이 가지 않도록 가해·피해 여부를 구분해야 함 ㆍ 기존 참여자의 경우, 사업단 팀장 의견을 반드시 반영해서 평가"}, {"code": "Q9", "area": "②자활의지", "mid": "자활태도", "name": "일상생활 지장 여부", "who": "사례관리 담당자", "w": 0.6, "q": "최근 1년 이내 게임·도박·음주ㆍ흡연(치료 중 포함) 등으로 인한 일상생활 지장 정도", "opts": ["근로 수행이 어려울 정도의 지장이 있다", "일상·근로에 상당한 지장이 있어 지속적인 지도가 필요하다", "경미한 지장이 간헐적으로 있다", "지장이 거의 없다", "지장이 전혀 없다"], "note": "평가 기간: 신규 참여자는 게이트웨이 과정 관찰·상담 기록 참고 ㆍ 흡연·음주 사실 자체가 아니라 \"일상생활과 근로에 지장을 주는 정도\"를 평가 ㆍ 제시된 문제와 관련된 반복적이고 중독으로 볼 수 있는 현상에 대해 평가 ㆍ 치료·상담받는 경우도 사업단 참여 지장 정도를 기준으로 하며 치료 사실을 감점 요인으로 삼지 않아야 함 ㆍ 민감한 내용이므로 본 문항에 대해 다른 참여자나 동료가 있는 곳에서 확인하지 않으며, 참여자에게 직접 묻는 경우 비밀이 보장됨을 먼저 설명 ㆍ 정신건강 관련 내용은 Q15에서 평가하고 있으니, 그 부분은 제외하고 평가해야 함 ㆍ 기존 참여자의 경우, 사업단 팀장 의견을 반드시 반영해서 평가"}, {"code": "Q10", "area": "③자활가능성", "mid": "자활가능성", "name": "직무수행 기초역량", "who": "사례관리팀", "w": 2.0, "q": "참여자는 사업단 체험·상담·관찰 결과(게이트웨이 과정)를 종합할 때, 자활근로 전반에서 요구되는 기초 직무를 수행할 역량을 갖추고 있다", "opts": ["현재는 직무 수행이 어려워 준비·훈련 중심의 지원이 우선 필요하다", "직무 수행 역량이 부족하여 보완 교육이 우선되고 배치 시 지원이 필요하다", "업무 수행은 가능하나 지속적인 관찰과 숙련도 향상 교육이 필요하다", "기본 업무 수행이 가능하며 약간의 보완으로 무리 없이 적응할 수 있다", "직무수행 역량이 우수하여 별도 지원 없이 수행할 수 있다"], "note": "개인 능력의 우열을 가리는 것이 아니라 사업단 배치 시 필요한 지원 수준을 판단하는 문항임 ㆍ 체험·상담·관찰 결과를 종합하여 판단하고 한 가지 요소만으로 평가하지 않도록 해야 함 ㆍ 신체·정신 건강 문제는 Q1·Q2·Q15에서 이미 평가하므로 여기서는 직무수행 및 실행력에 집중하여 평가함으로써, 평가가 이중으로 낮게 평가되지 않도록 해야 함 ㆍ 낮은 점수는 \"훈련과 지원이 먼저 필요한 상태\"로 해석하고 참여자에게도 그렇게 설명"}, {"code": "Q11", "area": "③자활가능성", "mid": "자활가능성", "name": "협업·대인관계 적응력", "who": "사례관리팀", "w": 2.0, "q": "참여자는 사업단 등 공동 근로환경(게이트웨이 과정)에서 동료와 원만히 협업하고 새로운 환경에 잘 적응한다", "opts": ["협업이 어려워 개별·소규모 업무 중심의 지원이 필요하다", "협업 과정에서 어려움이 잦고 지시사항 이행에 지속적인 안내가 필요하다", "새로운 환경·대인관계에 다소 소극적이나 지시사항을 준수하려 노력한다", "동료와 원만하게 협업하며 지시사항을 성실히 이행한다", "적극적으로 협업하고 새로운 환경에 빠르게 적응하며 동료 관계를 주도적으로 이끈다"], "note": "성격이 외향적인지가 아니라 공동 근로환경에서 동료와 협업하고 지시를 이행하는지를 평가 ㆍ 소극적이거나 말수가 적은 것을 협업 어려움으로 바로 판단하지 않아야 함 ㆍ Q8(갈등 대응)과 겹치는 내용은 Q8에서 반영한 부분을 제외하고 협업·적응 측면만 평가해야 함"}, {"code": "Q12", "area": "③자활가능성", "mid": "자활가능성", "name": "탈수급 의지", "who": "사례관리팀", "w": 2.0, "q": "참여자는 향후 경제적 자립(탈수급·취업·창업 등)에 대한 의향이 있고 구체적인 계획이 있다", "opts": ["현재 자립 계획이 없다", "자립에 대한 불안이 크고 구체적인 계획이 없다", "자립 의향은 있으나 구체적인 계획은 미흡하다", "자립 의향이 높고 계획이 있다", "자립 의향이 확고하고 구체적이며 실현할 수 있는 계획이 있다"], "note": "의료급여 등 급여 상실 우려나 소득 불안정으로 소극적인 경우는 의지 부족이 아니라 상황적 요인으로 기록하고, 결과는 배치 점수 산정과 함께 ISP 자립 목표 수립에 활용 ㆍ 평가 시 \"평소 또는 게이트웨이 과정 동안 파악된 참여자의 앞으로의 계획수립 유무”의 구체성을 중심으로 평가"}, {"code": "Q13", "area": "④자활환경", "mid": "자활장벽", "name": "거주환경 안전성", "who": "사례관리팀", "w": 1.2, "q": "참여자의 현재 거주지는 물리적으로 안전하며 안정적인 주거 형태를 갖추고 있는가?", "opts": ["거주지가 없거나 안전을 위협받는 상태이다(노숙, 화재·붕괴 위험 등)", "거주지는 있으나 구조적 결함 등 안전상 문제가 있다", "기본적인 주거 형태는 갖추었으나 일부 개선이 필요하다", "안정적인 주거 형태를 갖추고 있다(임대주택, 자가 등)", "주거가 매우 안정적이며 장기 거주가 가능하다"], "note": "자가·임대·월세 등 주거 형태의 우열이 아니라 안전성과 안정성 평가 ㆍ 필요하다고 판단하여 가정 방문이나 면담 시, 사생활을 침해하지 않도록 필요한 범위만 확인하고, 주거 불안정(노숙, 구조 결함 등)이 확인되면 점수 산정과 별도로 연계 지원 검토"}, {"code": "Q14", "area": "④자활환경", "mid": "자활장벽", "name": "가구 여건", "who": "사례관리팀", "w": 1.4, "q": "참여자 가구의 어려운 상황(경제적 어려움, 양육, 간병 등)이 근로 시간 확보 및 지속에 지장을 주지 않는가?", "opts": ["가구 여건으로 정상적인 근로시간 확보가 거의 불가능하다", "가구 여건으로 근로시간이 상당히 제한된다", "어려움이 있으나 일부 조정을 통해 근로가 가능하다", "어려움이 크지 않아 근로에 미치는 영향이 적다", "근로에 영향을 주는 가구 어려움이 없다"], "note": "1인 가구 여부나 돌봄 대상자 유무만으로 점수를 가감하지 말고, 돌봄에 실제로 드는 시간, 대체 자원 확보 여부, 사회적 고립·지지망 부재를 종합적으로 고려"}, {"code": "Q15", "area": "④자활환경", "mid": "자활장벽", "name": "정신건강", "who": "사례관리팀", "w": 1.4, "q": "참여자의 정신건강 수준(우울·불안 등 증상)이 실제 근로 수행 및 유지에 지장을 주지 않는가?", "opts": ["극심한 정신적 증상, 자/타해 위험 등으로 독자적인 일상생활이 어렵거나 근로 수행이 불가능하다", "정신건강상의 어려움으로 인해 근로수행 및 업무 유지에 상당한 제약이 있으며, 지속적인 지원이나 직무 조정이 필요하다.", "우울감, 불안, 대인기피 등으로 장시간 업무 집중이나 복잡한 대인관계 직무에 약간의 제약이 있어, 비교적 단순하고 수용적인 업무 배치가 필요하다", "우울, 불안 등으로 약물 복용이나 상담을 진행 중이나, 증상이 잘 관리되어 근로 및 대인관계 수행에 지장이 없다", "장애 유무와 관계없이 현재 맡은 업무를 수행하는 데 제약이 없다."], "note": "진단명이나 약 복용 여부 자체가 아니라 \"현재 근로 수행·유지에 미치는 영향\" 평가 ㆍ 실무자는 의료적 진단을 하지 않으며, 참여자가 말한 내용과 상담·관찰 기록, 정신건강복지센터 확인 결과(가능 시)를 근거로 판단 ㆍ 낙인 우려가 큰 문항이므로 비밀 보장을 설명하고 다른 사람이 듣지 않는 곳에서 확인 ㆍ 상담 시 지역 정신건강복지센터 등 상담 확인 결과가 있으면 반영하고, 복약 상태는 참고 정보 기록 ㆍ 자·타해 위험이 확인되면 점수 산정과 별도로 즉시 위기 대응 절차 준수"}], "refs": [{"code": "R1", "grp": "장애요인", "name": "연령", "who": "사례관리 담당자", "opts": ["어려움 없음", "어려움 있음", "확인불가"], "bad": ["어려움 있음"], "check": "숫자만으로 판정하지 않고 배정 예정 사업단의 직무 요구(체력·작업 강도·야외/운반 작업·기기 사용)와 대비해 판단", "use": "작업 강도 및 직무 조정, 적합 사업단 검토"}, {"code": "R2", "grp": "장애요인", "name": "학력(문해력)", "who": "사례관리 담당자", "opts": ["어려움 없음", "어려움 있음", "확인불가"], "bad": ["어려움 있음"], "check": "최종 학력이 아니라 안내문·작업지시서·안전 수칙을 읽고 이해하는지, 간단한 서류를 쓸 수 있는지 평가", "use": "문해교육·직무교육 연계 및 업무 조정"}, {"code": "R3", "grp": "장애요인", "name": "신용·채무", "who": "사례관리 담당자", "opts": ["아니오", "예", "확인불가"], "bad": ["예"], "check": "급여 압류, 금전 취급 직무 제한, 회생·파산 절차 진행 여부", "use": "금융복지상담 및 채무조정, 필요 시 직무 조정"}, {"code": "R4", "grp": "장애요인", "name": "범죄경력", "who": "사례관리 담당자/참여자", "opts": ["아니오", "예", "확인불가"], "bad": ["예"], "check": "죄명이나 시점이 아니라 배정될 사업단 직무와의 관련성과 법령상 취업 제한 여부를 기준으로 평가", "use": "관련 직무 배치 가능 여부 확인 및 대체 직무 검토"}, {"code": "R5", "grp": "직무적합", "name": "자격증 보유", "who": "사례관리 담당자", "opts": ["미보유/실효성 없음", "사업단 직무수행 도움됨", "확인불가"], "bad": [], "check": "배정 예정 사업단 직무별 필수·우대 자격 확인. 실효 없음 = 만료·갱신 미이행, 직무 무관, 장기간 미사용 등", "use": "보유 자격을 활용할 수 있는 직무 선정"}, {"code": "R6", "grp": "직무적합", "name": "근로 경력", "who": "사례관리 담당자", "opts": ["경력 없음", "총 5년 이내 근로경력 보유", "총 5년 초과 근로경력 보유", "확인불가"], "bad": [], "check": "일반 노동시장(자활사업 참여 기간 포함) 총 근로기간을 합산", "use": "경험과 숙련도를 활용할 수 있는 사업단 배치 조정"}, {"code": "R7", "grp": "직무적합", "name": "정보활용역량", "who": "사례관리 담당자", "opts": ["활용 불가(기초 작업)", "기초 검색/구직 가능", "PC 문서/행정 처리 능통", "확인불가"], "bad": ["활용 불가(기초 작업)"], "check": "활용 불가: 스마트폰·PC 기본 조작이 어려움 / 기초: 인터넷 검색·구직사이트 이용 / 능통: 문서 작성·온라인 민원", "use": "적합 직무 선정 및 디지털 역량강화교육 연계"}]};
+var KEY = 'jahwal.check2.v1';
+var TYPES = ['취업도전형','창업도전형','사회서비스형','근로준비형'];
+var DEFER = '미동의(이동유예)';
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+$('src').textContent = DEFS.source;
+
+/* ── 저장 ── */
+var S;
+function blank(){ return {v:1, center:'', settings:{cut:'2027-12-31', soc1:6, soc:12, gr:6}, people:[]}; }
+function load(){ try{ var t = localStorage.getItem(KEY); S = t ? JSON.parse(t) : blank(); }catch(e){ S = blank(); } if(!S.settings) S.settings = blank().settings; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ alert('브라우저에 저장하지 못했어요. 저장 공간이 꽉 찼거나 저장이 막혀 있을 수 있어요. 백업 파일을 먼저 저장하세요.'); return false; } }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* ── 점수 (가중치를 100배 정수로 계산해 소수 오차 없음) ── */
+var W100 = {}; DEFS.core.forEach(function(q){ W100[q.code] = Math.round(q.w*100); });
+var AREAS = []; DEFS.core.forEach(function(q){ if(AREAS.indexOf(q.area) < 0) AREAS.push(q.area); });
+function score(ans){
+  var a = {}, full = {}, cnt = {}, tot = {}, got = 0, lo = 0, hi = 0, n = 0;
+  DEFS.core.forEach(function(q){
+    var w = W100[q.code], v = +ans[q.code] || 0;
+    full[q.area] = (full[q.area]||0) + w*5; tot[q.area] = (tot[q.area]||0) + 1;
+    if(v >= 1 && v <= 5){ a[q.area] = (a[q.area]||0) + w*v; cnt[q.area] = (cnt[q.area]||0) + 1; got += w*v; n++; }
+    else { lo += w; hi += w*5; }
+  });
+  var areas = {}, done = true;
+  AREAS.forEach(function(k){ var ok = (cnt[k]||0) === tot[k]; if(!ok) done = false; areas[k] = ok ? a[k]/100 : null; });
+  var total = done ? got/100 : null;
+  var border = '';
+  if(total != null){ if(total > 74 && total < 75) border = '74~75점 사이'; if(total > 54 && total < 55) border = '54~55점 사이'; }
+  var L = (got+lo)/100, H = (got+hi)/100;
+  var order = ['근로준비형','사회서비스형','자립도전형'];
+  var possible = order.slice(order.indexOf(grp3(L)), order.indexOf(grp3(H)) + 1);
+  var need = H >= 75 && !done ? Math.max(0, (7500 - got)/100) : null;
+  return {areas:areas, full:AREAS.reduce(function(o,k){ o[k] = full[k]/100; return o; },{}), total:total, done:done, border:border, n:n, lo:L, hi:H, possible:possible, need:need, got:got/100};
+}
+function grp3(x){ return x >= 75 ? '자립도전형' : (x >= 55 ? '사회서비스형' : '근로준비형'); }
+function group(t){ return (t === '취업도전형' || t === '창업도전형') ? '자립도전형' : t; }
+function recOf(r){ var s = score(r.ans); if(r.agree === '미동의' || s.total == null) return ''; var g = grp3(s.total); return g === '자립도전형' ? (/창업/.test(r.hope||'') ? '창업도전형' : '취업도전형') : g; }
+
+/* ── 날짜 ── */
+function addMonths(d, m){ if(!d) return ''; var p = d.split('-').map(Number); var y = p[0], mo = p[1]-1+m, day = p[2]; y += Math.floor(mo/12); mo = ((mo%12)+12)%12; var last = new Date(y, mo+1, 0).getDate(); return y + '-' + String(mo+1).padStart(2,'0') + '-' + String(Math.min(day,last)).padStart(2,'0'); }
+function today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function daysTo(d){ return Math.round((new Date(d+'T00:00:00') - new Date(today()+'T00:00:00'))/864e5); }
+
+/* ── 한 사람 상태 ── */
+function cur(p){ return p.rounds[p.rounds.length-1]; }
+function info(p){
+  var r = cur(p), s = r ? score(r.ans) : null;
+  var placed = null, soc = 0, defer = false;
+  p.rounds.forEach(function(x){ var d = x.dec; if(d && d.type){ placed = d; defer = d.move === DEFER; soc = d.type === '사회서비스형' ? soc+1 : 0; } });
+  var next = '', basis = '';
+  if(placed && placed.date){
+    if(placed.type === '근로준비형'){ next = addMonths(placed.date, +S.settings.gr||6); basis = '근로준비형 ' + (S.settings.gr||6) + '개월'; }
+    else if(placed.type === '사회서비스형'){ var m = soc <= 1 ? (+S.settings.soc1||6) : (+S.settings.soc||12); next = addMonths(placed.date, m); basis = '사회서비스형 ' + (soc <= 1 ? '최초 ' : '') + m + '개월'; }
+    else { basis = '자립도전형 — 필요시(이의제기·부적응 등)'; }
+  }
+  return {r:r, s:s, rec: r ? recOf(r) : '', placed:placed, defer:defer, next:next, basis:basis, decided: !!(r && r.dec && r.dec.type)};
+}
+
+/* ── 참여자 목록 ── */
+function teams(){ var t = {}; S.people.forEach(function(p){ if(p.team) t[p.team] = 1; }); return Object.keys(t).sort(); }
+function renderList(){
+  var q = $('q').value.trim(), f = $('fStat').value, h = '', n = 0;
+  $('teamList').innerHTML = teams().map(function(t){ return '<option value="'+esc(t)+'">'; }).join('');
+  S.people.forEach(function(p){
+    var I = info(p), s = I.s;
+    if(q && (p.name + p.team).indexOf(q) < 0) return;
+    var st = I.decided ? (I.defer ? 'defer' : 'placed') : (s && s.done ? 'done' : 'todo');
+    if(f && f !== st && !(f === 'placed' && st === 'defer')) return;
+    n++;
+    var inp = s ? s.n + '/15' + ((I.r.agree === '미동의') ? ' <span class="tag bad">미동의</span>' : '') : '-';
+    h += '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.birth) + '</td><td>' + esc(p.team) + '</td><td>' + esc(p.gubun) + '</td><td>' + (p.rounds.length || '-') + '</td><td>' + inp + '</td>' +
+      '<td>' + (s && s.total != null ? '<b>' + s.total + '</b>' + (s.border ? ' <span class="tag warn">경계</span>' : '') : '-') + '</td><td>' + esc(I.rec || (s && s.n ? '가능 ' + s.possible.map(function(x){return x.replace('형','');}).join('·') : '')) + '</td>' +
+      '<td>' + (I.placed ? esc(I.placed.type) + (I.defer ? ' <span class="tag warn">유예</span>' : '') : '') + '</td><td>' + esc(I.placed ? I.placed.date : '') + '</td><td>' + esc(I.next || (I.placed ? (I.defer ? '유예 ~' + S.settings.cut : '필요시') : '')) + '</td>' +
+      '<td><button class="btn sm pri" data-ed="' + p.id + '">확인표</button> <button class="btn sm" data-del="' + p.id + '" title="삭제">삭제</button></td></tr>';
+  });
+  $('list').innerHTML = h;
+  $('listEmpty').hidden = S.people.length > 0;
+  $('cnt').textContent = S.people.length ? n + '명 / 전체 ' + S.people.length + '명' : '';
+  renderDue();
+}
+function addPerson(name, birth, team, gubun){
+  name = (name||'').trim(); if(!name) return false;
+  birth = normBirth(birth);
+  if(S.people.some(function(p){ return p.name === name && p.birth === birth; })) return false;
+  S.people.push({id:uid(), name:name, birth:birth, team:(team||'').trim(), gubun: /신규/.test(gubun||'') ? '신규' : '기존', rounds:[]});
+  return true;
+}
+function normBirth(b){
+  b = String(b||'').trim(); var m;
+  if((m = b.match(/^(\d{2})(\d{2})(\d{2})(?:-?\d)?$/))) return (+m[1] > 30 ? '19' : '20') + m[1] + '-' + m[2] + '-' + m[3];   // 700101 · 700101-1
+  if((m = b.match(/^(\d{4})(\d{2})(\d{2})$/))) return m[1] + '-' + m[2] + '-' + m[3];                                   // 19700101
+  if((m = b.match(/^(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/))) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
+  return b;
+}
+$('aAdd').onclick = function(){ if(!$('aName').value.trim()){ $('aName').focus(); return; } if(!addPerson($('aName').value, $('aBirth').value, $('aTeam').value, $('aGubun').value)){ alert('같은 이름·생년월일이 이미 있어요.'); return; } save(); $('aName').value = ''; $('aBirth').value = ''; renderList(); $('aName').focus(); };
+$('pasteOpen').onclick = function(){ $('pasteBox').hidden = !$('pasteBox').hidden; };
+$('pasteGo').onclick = function(){
+  var lines = $('pasteText').value.split(/\r?\n/).filter(function(l){ return l.trim(); }), ok = 0, skip = 0;
+  lines.forEach(function(l){ var c = l.split('\t'); if(c.length < 2) c = l.split(/\s*,\s*/); if(/이름|성명/.test(c[0])) return; if(addPerson(c[0], c[1], c[2], c[3])) ok++; else skip++; });
+  save(); renderList(); $('pasteNote').textContent = ok + '명 추가' + (skip ? ' · ' + skip + '줄은 이미 있거나 이름이 없어 건너뜀' : ''); $('pasteText').value = '';
+};
+$('q').oninput = renderList; $('fStat').onchange = renderList;
+$('list').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.ed) openEd(b.dataset.ed);
+  if(b.dataset.del){ var p = byId(b.dataset.del); if(confirm(p.name + ' 님의 기록을 모두 지울까요? 되돌릴 수 없어요.')){ S.people = S.people.filter(function(x){ return x.id !== p.id; }); save(); renderList(); } }
+};
+function byId(id){ return S.people.filter(function(p){ return p.id === id; })[0]; }
+
+/* ── 재확인 알림 ── */
+function renderDue(){
+  var rows = S.people.map(function(p){ return {p:p, I:info(p)}; }).filter(function(x){ return x.I.placed; });
+  rows.sort(function(a,b){ return (a.I.next || '9999') < (b.I.next || '9999') ? -1 : 1; });
+  var soon = 0;
+  $('dueList').innerHTML = rows.map(function(x){
+    var d = x.I.next ? daysTo(x.I.next) : null; if(d != null && d <= 30) soon++;
+    var left = d == null ? '' : (d < 0 ? '<span class="tag bad">' + (-d) + '일 지남</span>' : (d <= 30 ? '<span class="tag warn">D-' + d + '</span>' : 'D-' + d));
+    return '<tr><td><b>' + esc(x.p.name) + '</b></td><td>' + esc(x.p.team) + '</td><td>' + esc(x.I.placed.type) + (x.I.defer ? ' <span class="tag warn">유예 ~' + esc(S.settings.cut) + '</span>' : '') + '</td><td>' + esc(x.I.placed.date) + '</td><td class="w">' + esc(x.I.basis) + '</td><td>' + esc(x.I.next || '필요시') + '</td><td>' + left + '</td><td><button class="btn sm" data-ed="' + x.p.id + '">확인표</button></td></tr>';
+  }).join('');
+  $('dueEmpty').hidden = rows.length > 0;
+  $('nDue').hidden = !soon; $('nDue').textContent = soon;
+}
+$('dueList').onclick = function(e){ var b = e.target.closest('button[data-ed]'); if(b) openEd(b.dataset.ed); };
+
+/* ── 확인표 창 ── */
+var EP = null;
+function newRound(p, kind){
+  var prev = cur(p), r = {n: p.rounds.length + 1, kind: kind, date: today(), ans:{}, ref:{}, refnote:{}, agree:'', hope: prev ? prev.hope : '', trial:'', opinion:'', dec:null};
+  if(prev){ r.ref = JSON.parse(JSON.stringify(prev.ref||{})); r.refnote = JSON.parse(JSON.stringify(prev.refnote||{})); }
+  p.rounds.push(r); return r;
+}
+function openEd(id){
+  EP = byId(id); if(!EP) return;
+  if(!EP.rounds.length) newRound(EP, '최초');
+  drawEd(); $('ov').classList.add('on'); $('ov').scrollTop = 0;
+}
+function drawEd(){
+  var p = EP, r = cur(p), I = info(p), lock = !!(r.dec && r.dec.type);
+  $('edTitle').textContent = p.name + ' · ' + (p.team || '사업단 미입력') + ' · ' + p.gubun + ' · ' + r.n + '회차(' + r.kind + ')';
+  var h = '';
+  if(lock) h += '<p class="plain">이 회차는 배치가 확정되어 고칠 수 없어요. 다시 확인하려면 아래 [재확인 회차 시작]을 누르세요. 이전 회차 기록은 그대로 남습니다.</p>';
+  h += '<div class="grid2"><label class="f">확인일<input type="date" id="eDate" value="' + esc(r.date) + '"></label><label class="f">확인 동의<select id="eAgree"><option></option><option' + (r.agree === '동의' ? ' selected' : '') + '>동의</option><option' + (r.agree === '미동의' ? ' selected' : '') + '>미동의</option></select></label><label class="f">희망 자활경로<select id="eHope">' + ['','취업','창업','미정'].map(function(o){ return '<option' + (o === (r.hope||'') ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label></div>';
+  var area = '';
+  DEFS.core.forEach(function(q){
+    if(q.area !== area){ area = q.area; h += '<div class="sec">' + esc(area) + '</div>'; }
+    var v = +r.ans[q.code] || 0;
+    h += '<div class="q' + (v ? '' : ' miss') + '" id="b_' + q.code + '"><div class="qt">' + q.code + '. ' + esc(q.name) + '<small>' + esc(q.who) + ' · ' + esc(q.mid) + '</small></div><div class="qq">' + esc(q.q) + '</div>' +
+      q.opts.map(function(o, i){ return '<label class="opt"><input type="radio" name="' + q.code + '" value="' + (i+1) + '"' + (v === i+1 ? ' checked' : '') + (lock ? ' disabled' : '') + '><span>' + '①②③④⑤'[i] + ' ' + esc(o) + '</span><span class="pt">' + (Math.round(q.w*(i+1)*100)/100) + '점</span></label>'; }).join('') +
+      (q.note ? '<details class="help"><summary>평가 시 유의사항</summary>' + esc(q.note) + '</details>' : '') + '</div>';
+  });
+  h += '<div class="sec">참고지표 7항목 — 점수에 넣지 않음(서비스 연계·유형 안 사업단 조정용)</div>';
+  DEFS.refs.forEach(function(x){
+    var v = (r.ref||{})[x.code] || '';
+    h += '<div class="ref"><div class="rn">' + esc(x.name) + '<small>' + esc(x.grp) + ' · ' + esc(x.who) + '</small></div><div><div class="ro">' + x.opts.map(function(o){ return '<label><input type="radio" name="' + x.code + '" value="' + esc(o) + '"' + (v === o ? ' checked' : '') + (lock ? ' disabled' : '') + '> ' + esc(o) + '</label>'; }).join('') + '</div>' +
+      '<input type="text" id="rn_' + x.code + '" value="' + esc((r.refnote||{})[x.code]||'') + '" placeholder="관련 사항(필요 시)" style="width:100%;margin-top:4px"' + (lock ? ' disabled' : '') + '>' +
+      (x.code === 'R4' ? '<p class="note" style="color:var(--red)">범죄경력은 민감정보예요. 수집 근거·동의가 정리되기 전에는 「확인불가」로 두고 죄명 등 상세는 적지 마세요.</p>' : '') + '</div></div>';
+  });
+  h += '<div class="grid2" style="margin-top:10px"><label class="f">체험 사업단(게이트웨이 관찰)<input type="text" id="eTrial" value="' + esc(r.trial||'') + '" placeholder="예: 청소달인, 돌봄나눔"></label></div>';
+  h += '<label class="f" style="margin-top:10px">담당자 의견<textarea id="eOp">' + esc(r.opinion||'') + '</textarea></label>';
+  h += '<div class="row" style="margin-top:10px">' + (lock ? '' : '<button class="btn pri" id="eSave">확인표 저장</button>') + '<span class="sp"></span><button class="btn" id="eBack">목록으로</button></div><div class="msg" id="eMsg"></div>';
+  // 사례회의 확정
+  var d = r.dec || {}, rec = recOf(r);
+  h += '<div class="sec">사례회의 확정·배치</div>';
+  if(!lock && score(r.ans).total == null && r.agree !== '미동의') h += '<p class="note">15문항을 모두 고르면 확정할 수 있어요.</p>';
+  else {
+    var defOk = p.gubun === '기존';
+    h += '<p class="note" style="margin-top:0">점수 유형: <b>' + esc(rec || (r.agree === '미동의' ? '확인 미동의(점수 없음)' : '-')) + '</b>. 안내문: 유형은 핵심지표 점수로 정하고, 유형 안 개별 사업단은 참고지표·희망·직무 적합성을 보고 정합니다. 기존 참여자가 이동에 동의하지 않으면 현재 유형 유지(유예, ' + esc(S.settings.cut) + '까지).</p>' +
+      '<div class="grid2"><label class="f">배치 유형<select id="dType"' + (lock ? ' disabled' : '') + '><option></option>' + TYPES.map(function(t){ return '<option' + (t === (d.type || '') ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f">배치 사업단<input type="text" id="dTeam" list="teamList" value="' + esc(d.team || p.team || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
+      '<label class="f">배치일(재확인 기준일)<input type="date" id="dDate" value="' + esc(d.date || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
+      '<label class="f">이동 동의<select id="dMove"' + (lock ? ' disabled' : '') + '><option>동의</option>' + (defOk ? '<option' + (d.move === DEFER ? ' selected' : '') + '>' + DEFER + '</option>' : '') + '</select></label>' +
+      '<label class="f">사례회의일<input type="date" id="dMeet" value="' + esc(d.meet || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
+      '<label class="f">참석자<input type="text" id="dAtt" value="' + esc(d.att || '') + '" placeholder="센터장·사례관리팀·사업단 팀장"' + (lock ? ' disabled' : '') + '></label></div>' +
+      '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dChief"' + (d.chief ? ' checked' : '') + (lock ? ' disabled' : '') + '> 센터장 참석(안내문: 필수)</label>' +
+      '<label class="f" style="margin-top:6px">사유·지원계획(유예·유형 내 조정·희망 미반영 등)<textarea id="dNote"' + (lock ? ' disabled' : '') + '>' + esc(d.note || '') + '</textarea></label>' +
+      '<div class="row" style="margin-top:8px">' + (lock ? '<button class="btn pri" id="dRe">재확인 회차 시작</button><button class="btn" id="dUndo">확정 취소</button>' : '<button class="btn pri" id="dSave">확정 저장</button>') + '</div><div class="msg" id="dMsg"></div>';
+  }
+  if(p.rounds.length > 1){
+    h += '<div class="sec">이전 회차</div><div class="tbl"><table><tr><th>회차</th><th>확인일</th><th>총점</th><th>점수 유형</th><th>배치</th><th>배치일</th></tr>' + p.rounds.slice(0,-1).map(function(x){ var s = score(x.ans); return '<tr><td>' + x.n + '(' + esc(x.kind) + ')</td><td>' + esc(x.date) + '</td><td>' + (s.total == null ? '-' : s.total) + '</td><td>' + esc(recOf(x)) + '</td><td>' + esc(x.dec ? x.dec.type + (x.dec.move === DEFER ? '(유예)' : '') : '') + '</td><td>' + esc(x.dec ? x.dec.date : '') + '</td></tr>'; }).join('') + '</table></div>';
+  }
+  $('edBody').innerHTML = h;
+  drawScore();
+  $('edBody').oninput = $('edBody').onchange = function(e){ if(e.target.type === 'radio' && /^Q/.test(e.target.name)){ readEd(); drawScore(); } };
+  if($('eSave')) $('eSave').onclick = function(){ readEd(); save(); msg('eMsg', '저장했어요. 총점 ' + (score(cur(EP).ans).total == null ? '— (남은 문항 있음)' : score(cur(EP).ans).total + '점'), true); renderList(); drawEd(); };
+  $('eBack').onclick = closeEd;
+  if($('dSave')) $('dSave').onclick = decide;
+  if($('dRe')) $('dRe').onclick = function(){ if(!confirm('새 재확인 회차를 시작할까요? 참고지표·희망은 직전 값을 가져오고, 15문항은 새로 고릅니다.')) return; newRound(EP, '재확인'); save(); renderList(); drawEd(); };
+  if($('dUndo')) $('dUndo').onclick = function(){ if(!confirm('이 회차의 확정을 취소할까요? 점수·문항은 남고 배치 기록만 지워집니다.')) return; cur(EP).dec = null; save(); renderList(); drawEd(); };
+}
+function readEd(){
+  var r = cur(EP); if(r.dec && r.dec.type) return;
+  r.date = $('eDate').value; r.agree = $('eAgree').value; r.hope = $('eHope').value; r.trial = $('eTrial').value.trim(); r.opinion = $('eOp').value;
+  DEFS.core.forEach(function(q){ var c = document.querySelector('input[name="' + q.code + '"]:checked'); if(c) r.ans[q.code] = +c.value; else delete r.ans[q.code]; var b = $('b_' + q.code); if(b) b.classList.toggle('miss', !c); });
+  DEFS.refs.forEach(function(x){ var c = document.querySelector('input[name="' + x.code + '"]:checked'); if(c) r.ref[x.code] = c.value; var t = $('rn_' + x.code).value.trim(); if(t) r.refnote[x.code] = t; else delete r.refnote[x.code]; });
+}
+function drawScore(){
+  var r = cur(EP), s = score(r.ans), rec = recOf(r);
+  var h = AREAS.map(function(k){ return '<div class="sc"><b>' + (s.areas[k] == null ? '—' : s.areas[k]) + '</b><small>' + esc(k) + ' (' + s.full[k] + ')</small></div>'; }).join('');
+  h += '<div class="sc tot"><b>' + (r.agree === '미동의' ? '—' : (s.total == null ? s.n + '/15' : s.total + '점')) + '</b><small>' + (r.agree === '미동의' ? '확인 미동의' : (s.total == null ? '문항 입력 중' : '→ ' + esc(rec))) + '</small></div>';
+  if(s.total == null && r.agree !== '미동의') h += '<div class="sc" style="min-width:220px"><b style="font-size:15px">' + s.lo + '~' + s.hi + '점</b><small>남은 문항으로 가능: ' + s.possible.join('·') + (s.need != null && s.possible.length > 1 ? ' · 자립도전형까지 ' + s.need + '점' : '') + '</small></div>';
+  if(s.border) h += '<div class="sc" style="background:var(--red-bg)"><b style="font-size:15px;color:var(--red)">경계점수</b><small>' + s.border + ' — 기관 확인</small></div>';
+  $('edScore').innerHTML = h;
+}
+function msg(id, t, ok){ var m = $(id); m.textContent = t; m.className = 'msg on ' + (ok ? 'ok' : 'err'); }
+function decide(){
+  readEd();
+  var r = cur(EP), s = score(r.ans), rec = recOf(r), t = $('dType').value, move = $('dMove').value, note = $('dNote').value.trim();
+  if(!t) return msg('dMsg', '배치 유형을 고르세요.');
+  if(!$('dDate').value) return msg('dMsg', '배치일을 넣으세요(재확인 기준일).');
+  if(move === DEFER){
+    if(EP.gubun !== '기존') return msg('dMsg', '이동 유예는 기존 참여자만 해당돼요.');
+    if(!note) return msg('dMsg', '이동 미동의(유예) 사유를 적어 주세요.');
+  } else {
+    if(r.agree === '미동의') return msg('dMsg', '확인 미동의자는 점수가 없어요. 기존 참여자라면 「미동의(이동유예)」로 현재 유형을 기록하세요.');
+    if(s.total == null) return msg('dMsg', '15문항을 모두 골라야 확정할 수 있어요.');
+    if(group(t) !== group(rec)) return msg('dMsg', '점수 유형은 ' + rec + '(' + s.total + '점)이에요. 유형을 바꾸려면 핵심지표를 다시 확인해야 해요(참고지표만으로 유형 조정 불가). 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」를 고르세요.');
+  }
+  r.dec = {type:t, team:$('dTeam').value.trim(), date:$('dDate').value, move:move, meet:$('dMeet').value, att:$('dAtt').value.trim(), chief:$('dChief').checked, note:note, rec:rec, total:s.total};
+  save(); renderList(); drawEd();
+  var I = info(EP); msg('dMsg', '확정했어요. 다음 재확인: ' + (I.next || (I.defer ? '유예 종료 ' + S.settings.cut : '필요시')) + (r.dec.chief ? '' : ' · 센터장 참석 기록이 비어 있어요'), true);
+}
+function closeEd(){ $('ov').classList.remove('on'); EP = null; renderList(); }
+$('edClose').onclick = function(){ if(EP && !(cur(EP).dec && cur(EP).dec.type)){ readEd(); save(); } closeEd(); };
+$('edPrint').onclick = function(){ if(EP){ readEd(); save(); printPages([EP]); } };
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('ov').classList.contains('on')) $('edClose').click(); });
+
+/* ── 인쇄 ── */
+function head(t){ return '<h2>' + esc(t) + '</h2><p style="margin:0 0 6px">' + esc(S.center || '') + ' · 기준: ' + esc(DEFS.source) + '</p>'; }
+function blankForm(codes, title, withRefs){
+  var h = '<div class="pp">' + head(title) + '<p>이름: ____________ 생년월일: ____________ 사업단: ____________ 확인일: ____________</p>';
+  DEFS.core.filter(function(q){ return codes.indexOf(q.code) >= 0; }).forEach(function(q){
+    h += '<p style="margin:8px 0 2px"><b>' + q.code + '. ' + esc(q.q) + '</b> <small>(' + esc(q.who) + ')</small></p>' + q.opts.map(function(o, i){ return '<div><span class="box5"></span>' + '①②③④⑤'[i] + ' ' + esc(o) + '</div>'; }).join('');
+  });
+  if(withRefs){ h += '<p style="margin:10px 0 2px"><b>참고지표(점수 미포함)</b></p><table><tr><th>항목</th><th>확인결과</th><th>관련 사항</th></tr>' + DEFS.refs.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + x.opts.map(function(o){ return '<span class="box5"></span>' + esc(o); }).join(' ') + '</td><td style="width:35%"></td></tr>'; }).join('') + '</table>'; }
+  return h + '</div>';
+}
+function resultPage(p){
+  var r = cur(p), s = score(r.ans), rec = recOf(r);
+  var h = '<div class="pp">' + head('사례회의 자료 — 자립역량·환경 확인 결과') + '<p><b>' + esc(p.name) + '</b> (' + esc(p.birth) + ') · ' + esc(p.team) + ' · ' + esc(p.gubun) + ' · ' + r.n + '회차 · 확인일 ' + esc(r.date) + ' · 희망 ' + esc(r.hope || '-') + '</p>';
+  h += '<p style="font-size:13pt">총점 <b>' + (s.total == null ? '-' : s.total) + '</b>점 → <b>' + esc(rec || '-') + '</b>' + (s.border ? ' (경계점수 ' + s.border + ')' : '') + '</p>';
+  h += '<table><tr>' + AREAS.map(function(k){ return '<th>' + esc(k) + '</th>'; }).join('') + '</tr><tr>' + AREAS.map(function(k){ return '<td>' + (s.areas[k] == null ? '-' : s.areas[k]) + ' / ' + s.full[k] + '</td>'; }).join('') + '</tr></table>';
+  h += '<table style="margin-top:6px"><tr><th>문항</th><th>주체</th><th>점</th><th>선택 내용</th></tr>' + DEFS.core.map(function(q){ var v = +r.ans[q.code] || 0; return '<tr><td>' + q.code + ' ' + esc(q.name) + '</td><td>' + esc(q.who) + '</td><td>' + (v || '-') + '</td><td>' + (v ? esc(q.opts[v-1]) : '') + '</td></tr>'; }).join('') + '</table>';
+  h += '<table style="margin-top:6px"><tr><th>참고지표</th><th>확인결과</th><th>관련 사항</th></tr>' + DEFS.refs.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + esc((r.ref||{})[x.code] || '-') + '</td><td>' + esc((r.refnote||{})[x.code] || '') + '</td></tr>'; }).join('') + '</table>';
+  h += '<p>체험 사업단: ' + esc(r.trial || '-') + ' · 담당자 의견: ' + esc(r.opinion || '') + '</p>';
+  var d = r.dec || {};
+  h += '<table><tr><th>배치 유형</th><td>' + esc(d.type || '') + '</td><th>배치 사업단</th><td>' + esc(d.team || '') + '</td></tr><tr><th>배치일</th><td>' + esc(d.date || '') + '</td><th>이동 동의</th><td>' + esc(d.move || '□ 동의 □ 미동의(이동유예)') + '</td></tr><tr><th>사례회의일·참석</th><td colspan="3">' + esc((d.meet || '') + ' ' + (d.att || '')) + (d.chief ? ' (센터장 참석)' : '') + '</td></tr><tr><th>사유·지원계획</th><td colspan="3" style="height:40px">' + esc(d.note || '') + '</td></tr></table></div>';
+  return h;
+}
+function printPages(list){ $('print').innerHTML = list.map(resultPage).join(''); window.print(); }
+$('pBlankP').onclick = function(){ $('print').innerHTML = blankForm(['Q1','Q2','Q3','Q4','Q5','Q6'], '참여자 자립역량·환경 확인표 — 참여자 문항', false); window.print(); };
+$('pBlankS').onclick = function(){ $('print').innerHTML = blankForm(['Q7','Q8','Q9','Q10','Q11','Q12','Q13','Q14','Q15'], '참여자 자립역량·환경 확인표 — 담당자·사례관리팀 문항', true); window.print(); };
+$('pMeet').onclick = function(){ var list = S.people.filter(function(p){ var I = info(p); return I.s && I.s.done && !I.decided; }); if(!list.length){ alert('점수 완료·배치 전인 사람이 없어요.'); return; } printPages(list); };
+
+/* ── 내보내기·백업 ── */
+function download(name, text, type){ var b = new Blob([text], {type:type}); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function csvCell(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+$('xCsv').onclick = function(){
+  var withRef = $('xRef').checked;
+  var head = ['이름','생년월일','사업단','구분','회차','확인일','확인동의','희망 자활경로'].concat(DEFS.core.map(function(q){ return q.code + ' ' + q.name; }), AREAS, ['총점','점수 유형','경계','배치 유형','배치 사업단','배치일','이동 동의','다음 재확인']);
+  if(withRef) head = head.concat(DEFS.refs.map(function(x){ return x.name; }));
+  var rows = [head];
+  S.people.forEach(function(p){ p.rounds.forEach(function(r, i){
+    var s = score(r.ans), d = r.dec || {}, last = i === p.rounds.length - 1, I = info(p);
+    var row = [p.name, p.birth, p.team, p.gubun, r.n, r.date, r.agree, r.hope].concat(DEFS.core.map(function(q){ return r.ans[q.code] || ''; }), AREAS.map(function(k){ return s.areas[k] == null ? '' : s.areas[k]; }), [s.total == null ? '' : s.total, recOf(r), s.border, d.type || '', d.team || '', d.date || '', d.move || '', last ? (I.next || (I.placed ? '필요시' : '')) : '']);
+    if(withRef) row = row.concat(DEFS.refs.map(function(x){ return (r.ref||{})[x.code] || ''; }));
+    rows.push(row);
+  }); });
+  download('확인표_입력용_' + today() + '.csv', '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
+};
+$('bSave').onclick = function(){ download('확인표도우미_백업_' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bNote').textContent = '백업 파일을 저장했어요(' + S.people.length + '명).'; };
+$('bLoad').onchange = function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{ var d = JSON.parse(rd.result); if(!d || !Array.isArray(d.people)) throw 0;
+      var mode = S.people.length ? (confirm('지금 자료에 합칠까요?\n[확인] 합치기(같은 사람은 백업 쪽으로 바꿈) · [취소] 지금 자료를 지우고 백업으로 바꾸기') ? 'merge' : 'replace') : 'replace';
+      if(mode === 'replace'){ S = d; } else { d.people.forEach(function(p){ S.people = S.people.filter(function(x){ return !(x.name === p.name && x.birth === p.birth); }); S.people.push(p); }); }
+      if(!S.settings) S.settings = blank().settings;
+      save(); loadSettings(); renderList(); $('bNote').textContent = '불러왔어요 — ' + S.people.length + '명.';
+    }catch(err){ $('bNote').textContent = '이 도구의 백업 파일이 아니에요.'; }
+    e.target.value = '';
+  };
+  rd.readAsText(f, 'utf-8');
+};
+$('bWipe').onclick = function(){ if(confirm('이 브라우저에 저장된 참여자 자료를 모두 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.') && confirm('정말 지울까요?')){ S = blank(); save(); loadSettings(); renderList(); $('bNote').textContent = '모두 지웠어요.'; } };
+function loadSettings(){ $('sCenter').value = S.center || ''; $('sCut').value = S.settings.cut; $('sSoc1').value = S.settings.soc1; $('sSoc').value = S.settings.soc; $('sGr').value = S.settings.gr; }
+$('sSave').onclick = function(){ S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
+
+/* ── 탭 ── */
+document.querySelector('.tabs').onclick = function(e){ var b = e.target.closest('button[data-tab]'); if(!b) return; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); }); document.querySelectorAll('.tabsec').forEach(function(s){ s.classList.toggle('on', s.id === 't-' + b.dataset.tab); }); };
+
+load(); loadSettings(); renderList();
+window.__CHK = {score:score, S:function(){ return S; }, info:info};
+})();
+</script>
+<script src="https://jahwalktg.github.io/contact.js" defer></script>
+</body>
+</html>
