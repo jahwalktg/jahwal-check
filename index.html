@@ -131,6 +131,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
   <div class="tabs" role="tablist">
     <button data-tab="people" class="on">참여자</button>
     <button data-tab="due">재확인 알림<span class="n" id="nDue" hidden></span></button>
+    <button data-tab="form">구글폼 응답</button>
     <button data-tab="out">인쇄·내보내기</button>
     <button data-tab="set">설정·백업</button>
     <button data-tab="how">사용법</button>
@@ -166,6 +167,27 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
       <div class="empty" id="dueEmpty">재확인 날짜가 잡힌 사람이 없어요(배치 확정과 배치일을 넣으면 생깁니다).</div>
     </section>
 
+    <section class="tabsec" id="t-form">
+      <p class="plain" style="margin-top:0"><b>참여자 문항(Q1~Q6)만 구글폼으로 받는 기관용이에요.</b> 담당자(Q7~Q9)·사례관리팀(Q10~Q15) 문항과 참고지표는 이 도구에서 직접 입력합니다. 구글폼 응답은 <b>기관 구글 계정에 저장</b>되니, 불러온 뒤에는 기관 기준에 맞게 응답 시트를 관리·삭제하세요.</p>
+      <h3 style="margin:4px 0 6px">절차</h3>
+      <ol style="padding-left:20px;line-height:1.75;margin:0 0 14px">
+        <li><b>폼 만들기</b> — 기관 구글 계정으로 <a href="https://script.google.com/home/start" target="_blank" rel="noopener">script.google.com</a> → [새 프로젝트] → 아래 <b>폼 만들기 스크립트</b>를 붙여 넣기 → 맨 위 <code>사업단</code>·<code>담당자</code> 목록만 우리 기관 것으로 고치기 → [실행]. 처음 한 번 Google 권한 승인 창이 뜹니다(직접 만든 스크립트라 「확인되지 않은 앱」이 보이면 [고급] → [이동]).</li>
+        <li><b>확인</b> — 실행 기록에 나온 폼 주소를 열어 문항을 확인합니다. 1쪽 개인정보 동의, 2쪽 기본 정보·확인 동의, 3쪽 Q1~Q6 순서이고, 동의하지 않으면 바로 제출돼요. 동의 문구의 보유 기간 등은 기관 기준으로 고치세요.</li>
+        <li><b>응답 받기</b> — 폼 [보내기]에서 링크·QR을 참여자에게. 글을 읽기 어려운 참여자는 담당자가 읽어 주되 답을 유도하지 않습니다(안내문 유의사항).</li>
+        <li><b>응답 내려받기</b> — 폼 [응답] 탭 → [⋮] → <b>응답 다운로드(.csv)</b>, 또는 응답 시트에서 [파일 › 다운로드 › Microsoft Excel(.xlsx)/CSV].</li>
+        <li><b>불러오기</b> — 아래 [응답 파일 고르기] → 미리보기 확인 → [이대로 반영]. 같은 사람이 여러 번 답했으면 가장 최근 응답만 씁니다. 이름+생년월일로 명단과 맞춥니다.</li>
+      </ol>
+      <div class="cards">
+        <div class="card"><h3>① 폼 만들기 스크립트</h3><p>Apps Script에 그대로 붙여 넣는 코드예요. 문항 제목을 바꾸면 불러오기가 문항을 못 찾을 수 있으니 「Q1.」~「Q6.」 머리는 남겨 두세요.</p>
+          <textarea id="gsCode" readonly style="min-height:120px;font-family:Consolas,monospace;font-size:12.5px"></textarea>
+          <div class="row"><button class="btn pri" id="gsCopy">코드 복사</button><span class="note" id="gsNote" style="margin:0"></span></div></div>
+        <div class="card"><h3>② 응답 불러오기</h3><p>구글폼 응답 파일(.csv 또는 .xlsx). 파일은 이 PC 안에서만 읽고 어디로도 보내지 않아요.</p>
+          <label class="btn pri" style="display:inline-flex;align-items:center">응답 파일 고르기<input type="file" id="fFile" accept=".csv,.xlsx,.xls" hidden></label>
+          <div style="margin-top:8px;font-size:14.5px;line-height:1.7"><label><input type="checkbox" id="fNew" checked> 명단에 없는 사람은 새로 추가</label><br><label><input type="checkbox" id="fOver"> 이미 입력된 참여자 문항도 설문 값으로 바꾸기</label></div></div>
+      </div>
+      <div id="fPrev"></div>
+    </section>
+
     <section class="tabsec" id="t-out">
       <div class="cards">
         <div class="card"><h3>참여자용 빈 확인표</h3><p>참여자 6문항(Q1~Q6)을 종이로 받을 때. 이름 칸이 비어 있어요.</p><button class="btn pri" id="pBlankP">인쇄</button></div>
@@ -197,6 +219,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
         <li><b>참고지표 7항목</b> — 점수에 들어가지 않아요. 확인이 안 되면 「확인불가」.</li>
         <li><b>사례회의 확정</b> — 점수 유형대로 배치 유형·사업단·<b>배치일</b>을 넣습니다. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 현재 유형을 유지합니다(시범사업 기간 한시).</li>
         <li><b>재확인 알림</b> — 배치일로 다음 재확인일이 잡혀요. 재확인할 때는 확인표 창에서 [재확인 회차 시작].</li>
+        <li><b>구글폼으로 받는 기관</b> — [구글폼 응답] 탭에 폼 만들기 스크립트와 절차가 있어요. 응답 파일을 불러오면 참여자 문항(Q1~Q6)이 자동으로 채워집니다.</li>
         <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요.</li>
       </ol>
       <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 「창업」이면 창업도전형, 그 외 취업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74점과 75점 사이·54점과 55점 사이 점수(예: 74.6점)는 안내문 구간표에 없어 「경계」로 표시하고 이상/미만으로 판정합니다 — 기관에서 확인하세요.</p>
@@ -301,7 +324,7 @@ function renderList(){
     h += '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.birth) + '</td><td>' + esc(p.team) + '</td><td>' + esc(p.gubun) + '</td><td>' + (p.rounds.length || '-') + '</td><td>' + inp + '</td>' +
       '<td>' + (s && s.total != null ? '<b>' + s.total + '</b>' + (s.border ? ' <span class="tag warn">경계</span>' : '') : '-') + '</td><td>' + esc(I.rec || (s && s.n ? '가능 ' + s.possible.map(function(x){return x.replace('형','');}).join('·') : '')) + '</td>' +
       '<td>' + (I.placed ? esc(I.placed.type) + (I.defer ? ' <span class="tag warn">유예</span>' : '') : '') + '</td><td>' + esc(I.placed ? I.placed.date : '') + '</td><td>' + esc(I.next || (I.placed ? (I.defer ? '유예 ~' + S.settings.cut : '필요시') : '')) + '</td>' +
-      '<td><button class="btn sm pri" data-ed="' + p.id + '">확인표</button> <button class="btn sm" data-del="' + p.id + '" title="삭제">삭제</button></td></tr>';
+      '<td><button class="btn sm pri" data-ed="' + p.id + '">' + (s && s.n && !s.done && !I.decided ? '이어서 입력' : '확인표') + '</button> <button class="btn sm" data-del="' + p.id + '" title="삭제">삭제</button></td></tr>';
   });
   $('list').innerHTML = h;
   $('listEmpty').hidden = S.people.length > 0;
@@ -387,7 +410,7 @@ function drawEd(){
   });
   h += '<div class="grid2" style="margin-top:10px"><label class="f">체험 사업단(게이트웨이 관찰)<input type="text" id="eTrial" value="' + esc(r.trial||'') + '" placeholder="예: 청소달인, 돌봄나눔"></label></div>';
   h += '<label class="f" style="margin-top:10px">담당자 의견<textarea id="eOp">' + esc(r.opinion||'') + '</textarea></label>';
-  h += '<div class="row" style="margin-top:10px">' + (lock ? '' : '<button class="btn pri" id="eSave">확인표 저장</button>') + '<span class="sp"></span><button class="btn" id="eBack">목록으로</button></div><div class="msg" id="eMsg"></div>';
+  h += '<div class="row" style="margin-top:10px">' + (lock ? '' : '<button class="btn pri" id="eSave">저장</button><span class="note" style="margin:0">고를 때마다 자동 저장돼요. 일부만 골라도 되고, 나중에 [확인표]를 누르면 이어서 입력합니다.</span>') + '<span class="sp"></span><button class="btn" id="eBack">목록으로</button></div><div class="msg" id="eMsg"></div>';
   // 사례회의 확정
   var d = r.dec || {}, rec = recOf(r);
   h += '<div class="sec">사례회의 확정·배치</div>';
@@ -410,8 +433,12 @@ function drawEd(){
   }
   $('edBody').innerHTML = h;
   drawScore();
-  $('edBody').oninput = $('edBody').onchange = function(e){ if(e.target.type === 'radio' && /^Q/.test(e.target.name)){ readEd(); drawScore(); } };
-  if($('eSave')) $('eSave').onclick = function(){ readEd(); save(); msg('eMsg', '저장했어요. 총점 ' + (score(cur(EP).ans).total == null ? '— (남은 문항 있음)' : score(cur(EP).ans).total + '점'), true); renderList(); drawEd(); };
+  $('edBody').oninput = $('edBody').onchange = function(e){
+    if(lock || /^d[A-Z]/.test(e.target.id || '')) return;              // 확정 칸은 [확정 저장]으로만
+    readEd(); drawScore();
+    if(e.type === 'change'){ save(); renderList(); }                    // 고를 때마다 자동 저장
+  };
+  if($('eSave')) $('eSave').onclick = function(){ readEd(); save(); renderList(); drawEd(); var s = score(cur(EP).ans); msg('eMsg', '저장했어요. ' + (s.total == null ? s.n + '/15문항 입력 — 나머지는 나중에 [확인표]를 눌러 이어서 입력하세요.' : '총점 ' + s.total + '점'), true); $('eMsg').scrollIntoView({block:'nearest'}); };
   $('eBack').onclick = closeEd;
   if($('dSave')) $('dSave').onclick = decide;
   if($('dRe')) $('dRe').onclick = function(){ if(!confirm('새 재확인 회차를 시작할까요? 참고지표·희망은 직전 값을 가져오고, 15문항은 새로 고릅니다.')) return; newRound(EP, '재확인'); save(); renderList(); drawEd(); };
@@ -515,6 +542,149 @@ $('bLoad').onchange = function(e){
 $('bWipe').onclick = function(){ if(confirm('이 브라우저에 저장된 참여자 자료를 모두 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.') && confirm('정말 지울까요?')){ S = blank(); save(); loadSettings(); renderList(); $('bNote').textContent = '모두 지웠어요.'; } };
 function loadSettings(){ $('sCenter').value = S.center || ''; $('sCut').value = S.settings.cut; $('sSoc1').value = S.settings.soc1; $('sSoc').value = S.settings.soc; $('sGr').value = S.settings.gr; }
 $('sSave').onclick = function(){ S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
+
+/* ── 구글폼 응답 ── */
+var QKW = {Q1:'신체적 건강 상태는', Q2:'장애로 인한 작업', Q3:'마음만 먹으면', Q4:'경제적 자활을 이룰', Q5:'내 강점', Q6:'목표를 실현하는'};
+var PQ = DEFS.core.filter(function(q){ return q.who === '참여자' || /^Q[1-6]$/.test(q.code); });
+function genGs(){
+  var qs = PQ.map(function(q){ return [q.code + '. ' + q.q, q.opts]; });
+  var L = [];
+  L.push('// 참여자 자립역량·환경 확인표(2차) — 참여자 문항(Q1~Q6) 구글폼 만들기');
+  L.push('// 기준: ' + DEFS.source + ' · 자립역량·환경 확인표 도우미(jahwalktg.github.io/jahwal-check)에서 받은 코드');
+  L.push('// 쓰는 법: 아래 사업단·담당자 목록만 우리 기관 것으로 고친 뒤 [실행]. 폼과 응답 시트가 내 드라이브에 생깁니다.');
+  L.push('// 「Q1.」~「Q6.」 머리는 지우지 마세요(도우미가 이 머리로 문항을 찾습니다).');
+  L.push("var 사업단 = ['(사업단 이름)', '(사업단 이름)', '게이트웨이', '기타'];");
+  L.push("var 담당자 = ['(담당자 이름)', '기타'];");
+  L.push('var 문항 = ' + JSON.stringify(qs) + ';');
+  L.push('function 만들기() {');
+  L.push("  var f = FormApp.create('참여자 자립역량·환경 확인표 (2차)');");
+  L.push("  f.setDescription(['이 확인표는 필요한 지원과 알맞은 사업단을 찾기 위한 것입니다. 점수가 낮다고 참여가 제한되지 않습니다.', '맞고 틀린 답이 없으니 지금 느끼는 대로 골라 주세요. 어려우면 담당자가 읽어 드립니다.'].join(String.fromCharCode(10)));");
+  L.push('  f.setCollectEmail(false);');
+  L.push("  var 안내 = ['[수집·이용 목적] 자활사업 참여자의 자립역량·환경 확인, 사업단 배치와 사례관리', '[수집 항목] 이름, 생년월일, 소속 사업단, 담당자, 확인표 응답, 희망 자활경로', '[민감정보] 건강 상태(신체적 건강, 장애로 인한 작업 제약)에 관한 응답', '[보유 기간] (기관 기준으로 고쳐 주세요)', '[동의 거부] 동의하지 않을 수 있으며, 동의하지 않아도 자활사업 참여에는 불이익이 없습니다. 이 경우 담당자와 상담으로 확인합니다.'].join(String.fromCharCode(10));");
+  L.push("  var 동의 = f.addMultipleChoiceItem().setTitle('개인정보 수집·이용 및 민감정보 처리 동의').setHelpText(안내).setRequired(true);");
+  L.push("  var 기본 = f.addPageBreakItem().setTitle('기본 정보');");
+  L.push("  f.addTextItem().setTitle('참여자 이름').setRequired(true);");
+  L.push("  f.addDateItem().setTitle('생년월일(주민등록상의 생일)').setRequired(true);");
+  L.push("  f.addMultipleChoiceItem().setTitle('구분').setChoiceValues(['기존참여자', '신규참여자']).setRequired(true);");
+  L.push("  f.addListItem().setTitle('평가자(담당자명)').setChoiceValues(담당자).setRequired(true);");
+  L.push("  f.addListItem().setTitle('소속 사업단').setChoiceValues(사업단).setRequired(true);");
+  L.push("  var 확인 = f.addMultipleChoiceItem().setTitle('확인 동의 여부').setHelpText('동의하지 않으면 여기서 제출되며, 담당자와 상담으로 확인합니다.').setRequired(true);");
+  L.push("  var 질문쪽 = f.addPageBreakItem().setTitle('나에 대한 질문 (6문항)');");
+  L.push('  문항.forEach(function (q) { f.addMultipleChoiceItem().setTitle(q[0]).setChoiceValues(q[1]).setRequired(true); });');
+  L.push("  f.addMultipleChoiceItem().setTitle('희망 자활경로').setChoiceValues(['취업', '창업', '미정']).setRequired(true);");
+  L.push("  동의.setChoices([동의.createChoice('모두 동의합니다', 기본), 동의.createChoice('동의하지 않습니다', FormApp.PageNavigationType.SUBMIT)]);");
+  L.push("  확인.setChoices([확인.createChoice('동의합니다', 질문쪽), 확인.createChoice('동의하지 않습니다', FormApp.PageNavigationType.SUBMIT)]);");
+  L.push("  var ss = SpreadsheetApp.create('참여자 자립역량·환경 확인표 (2차) 응답');");
+  L.push('  f.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());');
+  L.push("  Logger.log('폼 수정: ' + f.getEditUrl());");
+  L.push("  Logger.log('참여자 응답 주소: ' + f.getPublishedUrl());");
+  L.push("  Logger.log('응답 시트: ' + ss.getUrl());");
+  L.push('}');
+  return L.join('\n');
+}
+$('gsCode').value = genGs();
+$('gsCopy').onclick = function(){ var ta = $('gsCode'); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function(){ $('gsNote').textContent = '복사했어요. Apps Script 편집기에 붙여 넣으세요.'; }, function(){}); $('gsNote').textContent = ok ? '복사했어요. Apps Script 편집기에 붙여 넣으세요.' : '코드 칸을 눌러 전체 선택 후 Ctrl+C 하세요.'; };
+
+var CIRC = '①②③④⑤';
+function sq(s){ return String(s == null ? '' : s).replace(/[\s"'“”‘’]/g, ''); }
+function parseAns(v, q){
+  if(v == null || v === '') return 0;
+  if(typeof v === 'number') return (v >= 1 && v <= 5 && v === Math.round(v)) ? v : 0;
+  var s = String(v).trim(); if(!s) return 0;
+  var i = CIRC.indexOf(s[0]); if(i >= 0) return i + 1;
+  var m = s.match(/^([1-5])(?:\.0)?(?:$|\s|점|[.)·:])/); if(m) return +m[1];
+  var k = sq(s); for(var j = 0; j < q.opts.length; j++) if(sq(q.opts[j]) === k) return j + 1;
+  return 0;
+}
+function parseCSV(text){
+  var rows = [], row = [], f = '', q = false;
+  for(var i = 0; i < text.length; i++){
+    var c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"') q = true;
+    else if(c === ','){ row.push(f); f = ''; }
+    else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if(f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(x){ return String(x).trim(); }); });
+}
+function ymd(v){ if(v instanceof Date && !isNaN(v)) return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0'); return normBirth(v); }
+function tsKey(v){ if(v instanceof Date && !isNaN(v)) return v.toISOString(); var s = String(v||''); var m = s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*(오전|오후)?\s*(\d{1,2})?:?(\d{2})?:?(\d{2})?/); if(!m) return s; var h = +(m[5]||0); if(m[4] === '오후' && h < 12) h += 12; if(m[4] === '오전' && h === 12) h = 0; return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0') + 'T' + String(h).padStart(2,'0') + ':' + (m[6]||'00') + ':' + (m[7]||'00'); }
+var XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function loadXlsx(){ return new Promise(function(ok, no){ if(window.XLSX) return ok(); var s = document.createElement('script'); s.src = XLSX_URL; s.onload = ok; s.onerror = function(){ no(new Error('엑셀 읽기 도구를 불러오지 못했어요(인터넷 연결 확인). CSV로 내려받아 불러오면 인터넷 없이도 됩니다.')); }; document.head.appendChild(s); }); }
+function readRows(file){
+  var isX = /\.xlsx?$/i.test(file.name);
+  return new Promise(function(ok, no){
+    var rd = new FileReader();
+    rd.onerror = function(){ no(new Error('파일을 읽지 못했어요.')); };
+    rd.onload = function(){
+      if(isX){ loadXlsx().then(function(){ var wb = XLSX.read(new Uint8Array(rd.result), {type:'array', cellDates:true}); var best = []; wb.SheetNames.forEach(function(n){ var r = XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:''}); if(!best.length || findHead(r) >= 0 && findHead(best) < 0) best = r; }); ok(best); }, no); return; }
+      var buf = new Uint8Array(rd.result), txt = new TextDecoder('utf-8').decode(buf);
+      if(txt.indexOf('�') >= 0){ try{ txt = new TextDecoder('euc-kr').decode(buf); }catch(e){} }
+      ok(parseCSV(txt.replace(/^﻿/, '')));
+    };
+    rd.readAsArrayBuffer(file);
+  });
+}
+function findHead(rows){ for(var i = 0; i < Math.min(rows.length, 10); i++){ var j = rows[i].map(function(x){ return sq(x); }).join('|'); if(/이름|성명/.test(j) && PQ.some(function(q){ return j.indexOf(sq(q.code + '.')) >= 0 || j.indexOf(sq(QKW[q.code]||'@@')) >= 0; })) return i; } return -1; }
+var FPEND = null;
+$('fFile').onchange = function(e){
+  var file = e.target.files[0]; if(!file) return; e.target.value = '';
+  $('fPrev').innerHTML = '<p class="note">읽는 중…</p>';
+  readRows(file).then(function(rows){
+    var hi = findHead(rows);
+    if(hi < 0){ $('fPrev').innerHTML = '<div class="msg on err">이름 칸과 Q1~Q6 문항 칸을 찾지 못했어요. 이 도우미의 폼 만들기 스크립트로 만든 폼의 응답 파일인지 확인하세요(문항 제목의 「Q1.」~「Q6.」 머리를 지웠다면 다시 넣어 주세요).</div>'; return; }
+    var H = rows[hi].map(function(x){ return String(x).trim(); });
+    var col = function(test){ for(var k = 0; k < H.length; k++) if(test(H[k], sq(H[k]))) return k; return -1; };
+    var C = {name: col(function(h){ return /이름|성명/.test(h) && !/사업단|담당|평가자/.test(h); }), birth: col(function(h){ return /생년월일/.test(h); }), team: col(function(h){ return /사업단/.test(h); }),
+             gubun: col(function(h){ return /^구분$|참여자\s*구분/.test(h); }), agree: col(function(h){ return /확인\s*동의/.test(h); }), priv: col(function(h){ return /개인정보/.test(h); }),
+             hope: col(function(h){ return /희망\s*자활경로|희망경로/.test(h); }), ts: col(function(h){ return /타임스탬프|timestamp|제출/i.test(h); })};
+    var QC = {}; PQ.forEach(function(q){ QC[q.code] = col(function(h, s){ return s.indexOf(sq(q.code + '.')) === 0 || (QKW[q.code] && s.indexOf(sq(QKW[q.code])) >= 0); }); });
+    var miss = PQ.filter(function(q){ return QC[q.code] < 0; }).map(function(q){ return q.code; });
+    var latest = {}, skipped = 0, bad = 0;
+    rows.slice(hi + 1).forEach(function(r){
+      var g = function(k){ return k >= 0 ? r[k] : ''; };
+      var name = String(g(C.name)).trim();
+      if(!name || /동의하지/.test(String(g(C.priv)))){ skipped++; return; }
+      var it = {name:name, birth:ymd(g(C.birth)), team:String(g(C.team)).trim(), gubun:String(g(C.gubun)), ts:tsKey(g(C.ts)), agree: /동의하지|미동의/.test(String(g(C.agree))) ? '미동의' : (String(g(C.agree)).trim() ? '동의' : ''), hope:String(g(C.hope)), ans:{}, unread:[]};
+      PQ.forEach(function(q){ var v = g(QC[q.code]), a = parseAns(v, q); if(a) it.ans[q.code] = a; else if(String(v).trim()){ it.unread.push(q.code); bad++; } });
+      var k = it.name + '|' + it.birth;
+      if(!latest[k] || it.ts >= latest[k].ts) latest[k] = it;
+    });
+    var items = Object.keys(latest).map(function(k){ return latest[k]; });
+    items.forEach(function(it){
+      var p = S.people.filter(function(x){ return x.name === it.name && x.birth === it.birth; })[0], r = p && cur(p);
+      it.pid = p ? p.id : '';
+      it.state = !p ? '새 참여자' : (r && r.dec && r.dec.type ? '확정된 회차 — 건너뜀' : '명단에 있음');
+    });
+    FPEND = items;
+    var hopeOf = function(h){ return /창업/.test(h) ? '창업' : (/취업/.test(h) ? '취업' : (h ? '미정' : '')); };
+    var h = '<h3 style="margin:16px 0 6px">미리보기 — ' + esc(file.name) + '</h3><p class="note" style="margin-top:0">응답 ' + (rows.length - hi - 1) + '줄 → 사람 ' + items.length + '명(같은 사람은 최근 응답만) · 개인정보 동의 거부·이름 없음 ' + skipped + '줄 제외' + (miss.length ? ' · <b style="color:var(--red)">찾지 못한 문항: ' + miss.join(', ') + '</b>' : '') + (bad ? ' · 읽지 못한 답 ' + bad + '개(빨간 표시)' : '') + '</p>';
+    h += '<div class="tbl"><table><tr><th>이름</th><th>생년월일</th><th>사업단</th><th>확인 동의</th><th>희망</th>' + PQ.map(function(q){ return '<th>' + q.code + '</th>'; }).join('') + '<th>처리</th></tr>' +
+      items.map(function(it){ return '<tr><td><b>' + esc(it.name) + '</b></td><td>' + esc(it.birth) + '</td><td>' + esc(it.team) + '</td><td>' + esc(it.agree) + '</td><td>' + esc(hopeOf(it.hope)) + '</td>' + PQ.map(function(q){ return '<td>' + (it.ans[q.code] || (it.unread.indexOf(q.code) >= 0 ? '<span class="tag bad">?</span>' : '-')) + '</td>'; }).join('') + '<td><span class="tag ' + (it.state === '새 참여자' ? 'warn' : (it.state === '명단에 있음' ? 'ok' : 'bad')) + '">' + esc(it.state) + '</span></td></tr>'; }).join('') + '</table></div>';
+    h += '<div class="row" style="margin-top:10px"><button class="btn pri" id="fGo">이대로 반영</button><button class="btn" id="fCancel">취소</button></div><div class="msg" id="fMsg"></div>';
+    $('fPrev').innerHTML = h;
+    $('fCancel').onclick = function(){ FPEND = null; $('fPrev').innerHTML = ''; };
+    $('fGo').onclick = function(){
+      var addNew = $('fNew').checked, over = $('fOver').checked, n = {fill:0, add:0, skipDec:0, skipNew:0};
+      FPEND.forEach(function(it){
+        var p = it.pid ? byId(it.pid) : null;
+        if(!p){ if(!addNew){ n.skipNew++; return; } addPerson(it.name, it.birth, it.team, it.gubun); p = S.people[S.people.length - 1]; n.add++; }
+        var r = cur(p); if(!r) r = newRound(p, '최초');
+        if(r.dec && r.dec.type){ n.skipDec++; return; }
+        PQ.forEach(function(q){ if(it.ans[q.code] && (over || !r.ans[q.code])) r.ans[q.code] = it.ans[q.code]; });
+        if(it.agree && (over || !r.agree)) r.agree = it.agree;
+        var hp = hopeOf(it.hope); if(hp && (over || !r.hope)) r.hope = hp;
+        r.survey = {ts: it.ts, file: file.name};
+        n.fill++;
+      });
+      save(); renderList();
+      msg('fMsg', '반영했어요 — ' + n.fill + '명 채움(새로 추가 ' + n.add + '명)' + (n.skipDec ? ' · 확정된 회차라 건너뜀 ' + n.skipDec + '명([재확인 회차 시작] 후 다시 불러오기)' : '') + (n.skipNew ? ' · 명단에 없어 건너뜀 ' + n.skipNew + '명' : '') + '. 이제 [참여자] 탭에서 [이어서 입력]으로 담당자·사례관리팀 문항을 채우세요.', true);
+      $('fGo').disabled = true; FPEND = null;
+    };
+  }, function(err){ $('fPrev').innerHTML = '<div class="msg on err">' + esc(err.message || err) + '</div>'; });
+};
 
 /* ── 탭 ── */
 document.querySelector('.tabs').onclick = function(e){ var b = e.target.closest('button[data-tab]'); if(!b) return; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); }); document.querySelectorAll('.tabsec').forEach(function(s){ s.classList.toggle('on', s.id === 't-' + b.dataset.tab); }); };
