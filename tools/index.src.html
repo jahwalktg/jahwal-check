@@ -107,6 +107,56 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 .foot{margin-top:14px;font-size:14px;color:var(--muted)}
 .foot p{margin:4px 0}
 #print{display:none}
+/* 가상 예시·시연 */
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--blue-bg);border:1.5px solid var(--line)}
+.demo p{margin:0;flex:1 1 260px;font-size:15px;line-height:1.6}
+.demobar{position:sticky;top:0;z-index:40;display:none;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 14px;margin:-20px -2px 12px;background:#FFD166;color:#1A2B50;font-weight:700;font-size:15px;border-radius:0 0 12px 12px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.demobar.on{display:flex}
+.demobar button{min-height:36px;padding:0 14px;border-radius:8px;border:0;background:#1A2B50;color:#fff;font-weight:700}
+.scene{margin:0 0 14px;padding:16px 12px;border-radius:14px;background:var(--bg);border:1.5px dashed var(--line)}
+.scene .cap0{margin:0 0 10px;text-align:center;font-size:13px;color:var(--muted)}
+.mk{max-width:640px;margin:0 auto;background:#fff;color:#1f2937;border-radius:12px;border:1px solid #cfd6e4;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;font-size:14px;line-height:1.5}
+.mk .mb{display:flex;gap:6px;align-items:center;padding:7px 10px;background:#eef1f6;border-bottom:1px solid #d9dee8}
+.mk .mb i{width:10px;height:10px;border-radius:50%;background:#d0d5df;flex:none}
+.mk .mb span{flex:1;margin-left:6px;padding:3px 10px;border-radius:999px;background:#fff;font-size:12.5px;color:#475569;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mk .mc{padding:12px 14px;min-height:160px}
+.mk .mt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.mk .mbtn{display:inline-block;padding:6px 12px;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;font-size:13.5px}
+.mk .mbtn.g{background:#fff;color:#2563eb;border:1px solid #93b4f5}
+.mk .mtab{padding:6px 12px;border-bottom:3px solid transparent;font-weight:700;color:#64748b}
+.mk .mtab.on{border-color:#2563eb;color:#1f2937}
+.mk pre{margin:0;padding:10px 12px;background:#1e293b;color:#e2e8f0;border-radius:8px;font:12.5px/1.65 Consolas,"D2Coding",monospace;white-space:pre-wrap;word-break:break-all;min-height:120px}
+.mk pre .cm{color:#94a3b8}.mk pre .hi{background:#854d0e;color:#fff;border-radius:3px}
+.mk .dlg{margin:12px auto 4px;max-width:380px;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#fff}
+.mk .dlg b{display:block;margin-bottom:4px}.mk .dlg p{margin:0 0 10px;font-size:13px;color:#475569}
+.mk .lnk{color:#2563eb;text-decoration:underline;font-size:13px}
+.mk .log{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5f9;font:12.5px/1.7 Consolas,monospace;color:#0f172a;word-break:break-all}
+.mk .mlist{display:inline-block;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.14);background:#fff;font-size:13.5px}
+.mk .mlist div{padding:7px 14px}.mk .mlist div+div{border-top:1px solid #eef1f6}
+.phone{width:260px;margin:0 auto;border:9px solid #1A2B50;border-radius:28px;background:#fff;color:#1f2937;padding:14px 12px;font-size:13px;line-height:1.5;min-height:340px}
+.phone h4{margin:0 0 8px;font-size:14px}
+.phone .po{display:flex;gap:7px;align-items:flex-start;padding:7px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-top:6px}
+.phone .po::before{content:"";flex:none;width:13px;height:13px;margin-top:2px;border-radius:50%;border:2px solid #94a3b8}
+.phone .po.sel{border-color:#2563eb;background:#e8f0ff}.phone .po.sel::before{border-color:#2563eb;background:radial-gradient(#2563eb 45%,transparent 50%)}
+.phone .pb{margin-top:12px;text-align:right}
+.fchip{display:inline-flex;gap:6px;align-items:center;margin-top:10px;padding:7px 14px;border-radius:999px;background:#ecfdf3;border:1px solid #a7e3bd;color:#0b6b2e;font-weight:700;font-size:13.5px}
+.pop{animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.dm-cur{position:absolute;left:0;top:0;width:28px;height:28px;z-index:90;pointer-events:none;transition:transform .8s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.dm-cur.fast{transition:none}
+.dm-click{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid #FFB800;border-radius:50%;z-index:89;pointer-events:none;animation:dmc .55s ease-out forwards}
+@keyframes dmc{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.dm-ring{position:absolute;z-index:88;pointer-events:none;border:3px solid #FFB800;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,20,45,.28);transition:all .45s ease}
+.dm-cap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;width:min(740px,calc(100vw - 24px));background:#1A2B50;color:#fff;border-radius:14px;padding:12px 16px 10px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:16px;line-height:1.6}
+.dm-cap b{color:#FFD166}
+.dm-cap .dm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.dm-cap .dm-dots{display:flex;gap:5px}.dm-cap .dm-dots i{width:8px;height:8px;border-radius:50%;background:#56688f}.dm-cap .dm-dots i.on{background:#FFD166}
+.dm-cap .dm-n{font-size:13px;color:#cfd8ef}.dm-cap .dm-btns{display:flex;gap:8px;flex-wrap:wrap}
+.dm-cap button{background:#fff;color:#1A2B50;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.dm-cap button.main{background:#FFD166}.dm-cap button.ghost{background:transparent;color:#cfd8ef;border:1px solid #56688f;font-weight:600}
+.dm-cap button:disabled{opacity:.5;cursor:default}
+body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지 않게, 시연 중에만 */
+@media (prefers-reduced-motion: reduce){.dm-cur,.dm-ring{transition:none}.pop{animation:none}}
 @media (max-width:640px){ .maker{grid-template-columns:1fr;text-align:center} .maker img{margin:0 auto} .ref{grid-template-columns:1fr} h1{font-size:23px} .stage{padding:12px} }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
@@ -123,6 +173,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 </head>
 <body>
 <div class="page">
+  <div class="demobar" id="demoBar" role="status"><span>가상 예시를 보는 중이에요 — 여기서 넣고 고친 것은 저장되지 않고, 내 자료는 그대로 있어요.</span><span class="sp"></span><button type="button" id="demoExit">예시 끝내고 내 자료로</button></div>
   <p class="crumb">맞춤형 자활지원체계 2차 시범사업 · 실무용</p>
   <h1>자립역량·환경 확인표 도우미</h1>
   <div class="notice" role="note"><span class="ic" aria-hidden="true">!</span><b class="t">시범사업 기간에 쓰는 참고용 도구예요</b>
@@ -158,7 +209,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
         <span class="sp"></span><span class="note" id="cnt"></span>
       </div>
       <div class="tbl"><table><thead><tr><th>이름</th><th>생년월일</th><th>사업단</th><th>구분</th><th>회차</th><th>입력</th><th>총점</th><th>점수 유형</th><th>배치</th><th>배치일</th><th>다음 재확인</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
-      <div class="empty" id="listEmpty">아직 참여자가 없어요. 위에서 추가하거나 엑셀에서 붙여 넣으세요.</div>
+      <div class="empty" id="listEmpty">아직 참여자가 없어요. 위에서 추가하거나 엑셀에서 붙여 넣으세요.<br>처음이면 <button class="btn sm pri" id="tourUse2" style="margin-top:8px">▶ 단계별로 보기 (시연)</button> 또는 <button class="btn sm" id="sampleIn2" style="margin-top:8px">가상 예시 넣어 보기</button></div>
     </section>
 
     <section class="tabsec" id="t-due">
@@ -168,6 +219,8 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
     </section>
 
     <section class="tabsec" id="t-form">
+      <div class="demo"><p><b>폼 만들기부터 불러오기까지</b> 움직이는 장면으로 보여 드려요. 구글 쪽 화면은 그림으로, 마지막 불러오기는 이 도구에서 가상 응답으로 직접 해 봅니다. 내 자료는 바뀌지 않아요.</p><button class="btn pri" id="tourForm">▶ 장면으로 보기</button><button class="btn" id="sampleCsvGo">가상 응답 파일로 해 보기</button><button class="btn" id="sampleCsvDl">예시 응답 파일 받기</button></div>
+      <div class="scene" id="gfScene" hidden></div>
       <p class="plain" style="margin-top:0"><b>참여자 문항(Q1~Q6)만 구글폼으로 받는 기관용이에요.</b> 담당자(Q7~Q9)·사례관리팀(Q10~Q15) 문항과 참고지표는 이 도구에서 직접 입력합니다. 구글폼 응답은 <b>기관 구글 계정에 저장</b>되니, 불러온 뒤에는 기관 기준에 맞게 응답 시트를 관리·삭제하세요.</p>
       <h3 style="margin:4px 0 6px">절차</h3>
       <ol style="padding-left:20px;line-height:1.75;margin:0 0 14px">
@@ -213,6 +266,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
     </section>
 
     <section class="tabsec" id="t-how">
+      <div class="demo"><p><b>처음이면 먼저 보세요.</b> 실제 화면 위에서 커서가 움직이며 한 단계씩 보여 드려요(참여자 추가 → 확인표 → 점수 → 사례회의 확정 → 재확인 알림). 가상 참여자로 하니 내 자료는 바뀌지 않아요.</p><button class="btn pri" id="tourUse">▶ 단계별로 보기 (시연)</button><button class="btn" id="sampleIn">가상 예시 넣어 보기</button></div>
       <ol style="padding-left:20px;line-height:1.8">
         <li><b>참여자 추가</b> — 이름·생년월일·사업단·구분(기존/신규). 엑셀 명단은 4칸을 복사해 [엑셀에서 여러 명 붙여넣기].</li>
         <li><b>[확인표]</b> — 참여자 문항(Q1~Q6)은 종이로 받은 답을 옮기거나 함께 고르고, 담당자(Q7~Q9)·사례관리팀(Q10~Q15)을 고릅니다. 고를 때마다 점수가 바로 계산돼요. 문항이 남아 있으면 <b>남은 문항으로 갈 수 있는 유형 범위</b>도 보여 줍니다.</li>
@@ -260,7 +314,8 @@ $('src').textContent = DEFS.source;
 var S;
 function blank(){ return {v:1, center:'', settings:{cut:'2027-12-31', soc1:6, soc:12, gr:6}, people:[]}; }
 function load(){ try{ var t = localStorage.getItem(KEY); S = t ? JSON.parse(t) : blank(); }catch(e){ S = blank(); } if(!S.settings) S.settings = blank().settings; }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ alert('브라우저에 저장하지 못했어요. 저장 공간이 꽉 찼거나 저장이 막혀 있을 수 있어요. 백업 파일을 먼저 저장하세요.'); return false; } }
+var DEMO = false;   // 가상 예시·시연 중: 화면만 바뀌고 브라우저에 저장하지 않음(내 자료 보호)
+function save(){ if(DEMO) return true; try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ alert('브라우저에 저장하지 못했어요. 저장 공간이 꽉 찼거나 저장이 막혀 있을 수 있어요. 백업 파일을 먼저 저장하세요.'); return false; } }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
 /* ── 점수 (가중치를 100배 정수로 계산해 소수 오차 없음) ── */
@@ -524,9 +579,11 @@ $('xCsv').onclick = function(){
   }); });
   download('확인표_입력용_' + today() + '.csv', '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
 };
-$('bSave').onclick = function(){ download('확인표도우미_백업_' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bNote').textContent = '백업 파일을 저장했어요(' + S.people.length + '명).'; };
+function demoBlock(){ if(!DEMO) return false; alert('가상 예시를 보는 중이에요. 맨 위 [예시 끝내고 내 자료로]를 누른 뒤 해 주세요.'); return true; }
+$('bSave').onclick = function(){ if(demoBlock()) return; download('확인표도우미_백업_' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bNote').textContent = '백업 파일을 저장했어요(' + S.people.length + '명).'; };
 $('bLoad').onchange = function(e){
   var f = e.target.files[0]; if(!f) return;
+  if(demoBlock()){ e.target.value = ''; return; }
   var rd = new FileReader();
   rd.onload = function(){
     try{ var d = JSON.parse(rd.result); if(!d || !Array.isArray(d.people)) throw 0;
@@ -539,9 +596,9 @@ $('bLoad').onchange = function(e){
   };
   rd.readAsText(f, 'utf-8');
 };
-$('bWipe').onclick = function(){ if(confirm('이 브라우저에 저장된 참여자 자료를 모두 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.') && confirm('정말 지울까요?')){ S = blank(); save(); loadSettings(); renderList(); $('bNote').textContent = '모두 지웠어요.'; } };
+$('bWipe').onclick = function(){ if(demoBlock()) return; if(confirm('이 브라우저에 저장된 참여자 자료를 모두 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.') && confirm('정말 지울까요?')){ S = blank(); save(); loadSettings(); renderList(); $('bNote').textContent = '모두 지웠어요.'; } };
 function loadSettings(){ $('sCenter').value = S.center || ''; $('sCut').value = S.settings.cut; $('sSoc1').value = S.settings.soc1; $('sSoc').value = S.settings.soc; $('sGr').value = S.settings.gr; }
-$('sSave').onclick = function(){ S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
+$('sSave').onclick = function(){ if(demoBlock()) return; S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
 
 /* ── 구글폼 응답 ── */
 var QKW = {Q1:'신체적 건강 상태는', Q2:'장애로 인한 작업', Q3:'마음만 먹으면', Q4:'경제적 자활을 이룰', Q5:'내 강점', Q6:'목표를 실현하는'};
@@ -632,7 +689,11 @@ var FPEND = null;
 $('fFile').onchange = function(e){
   var file = e.target.files[0]; if(!file) return; e.target.value = '';
   $('fPrev').innerHTML = '<p class="note">읽는 중…</p>';
-  readRows(file).then(function(rows){
+  readRows(file).then(function(rows){ showImport(rows, file.name); }, function(err){ $('fPrev').innerHTML = '<div class="msg on err">' + esc(err.message || err) + '</div>'; });
+};
+function showImport(rows, fname){
+  var file = {name: fname};
+  (function(){
     var hi = findHead(rows);
     if(hi < 0){ $('fPrev').innerHTML = '<div class="msg on err">이름 칸과 Q1~Q6 문항 칸을 찾지 못했어요. 이 도우미의 폼 만들기 스크립트로 만든 폼의 응답 파일인지 확인하세요(문항 제목의 「Q1.」~「Q6.」 머리를 지웠다면 다시 넣어 주세요).</div>'; return; }
     var H = rows[hi].map(function(x){ return String(x).trim(); });
@@ -683,14 +744,293 @@ $('fFile').onchange = function(e){
       msg('fMsg', '반영했어요 — ' + n.fill + '명 채움(새로 추가 ' + n.add + '명)' + (n.skipDec ? ' · 확정된 회차라 건너뜀 ' + n.skipDec + '명([재확인 회차 시작] 후 다시 불러오기)' : '') + (n.skipNew ? ' · 명단에 없어 건너뜀 ' + n.skipNew + '명' : '') + '. 이제 [참여자] 탭에서 [이어서 입력]으로 담당자·사례관리팀 문항을 채우세요.', true);
       $('fGo').disabled = true; FPEND = null;
     };
-  }, function(err){ $('fPrev').innerHTML = '<div class="msg on err">' + esc(err.message || err) + '</div>'; });
-};
+  })();
+}
 
 /* ── 탭 ── */
-document.querySelector('.tabs').onclick = function(e){ var b = e.target.closest('button[data-tab]'); if(!b) return; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); }); document.querySelectorAll('.tabsec').forEach(function(s){ s.classList.toggle('on', s.id === 't-' + b.dataset.tab); }); };
+function showTab(t){ document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x.dataset.tab === t); }); document.querySelectorAll('.tabsec').forEach(function(s){ s.classList.toggle('on', s.id === 't-' + t); }); }
+document.querySelector('.tabs').onclick = function(e){ var b = e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab); };
+
+/* ── 가상 예시 (저장하지 않는 보기 모드) ──
+   예시·시연 중에는 S를 메모리의 가상 자료로 바꾸고 save()가 아무것도 쓰지 않는다.
+   [예시 끝내고 내 자료로] 또는 새로 고침이면 브라우저에 저장된 원래 자료가 그대로 돌아온다. */
+function dstr(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function ago(n){ var d = new Date(); d.setDate(d.getDate() - n); return dstr(d); }
+function exAns(arr){ var a = {}; DEFS.core.forEach(function(q, i){ if(arr[i]) a[q.code] = arr[i]; }); return a; }
+function exRefs(){ var r = {}; DEFS.refs.forEach(function(x){ r[x.code] = x.code === 'R4' ? '확인불가' : x.opts[x.opts.length > 3 ? 1 : 0]; }); return r; }
+function sampleData(){
+  var d = blank(); d.center = '예시 지역자활센터';
+  var A4 = [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4], A3 = [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3], A2 = [2,2,3,2,2,2,2,2,2,2,2,2,2,2,2];
+  var att = '센터장·사례관리팀·사업단 팀장';
+  var add = function(name, birth, team, gubun, date, arr, hope, dec, trial){
+    var r = {n:1, kind:'최초', date:date, ans:exAns(arr), ref: arr.length === 15 ? exRefs() : {}, refnote:{}, agree:'동의', hope:hope, trial:trial || '', opinion:'', dec:null};
+    if(dec){ var s = score(r.ans); dec.rec = recOf(r); dec.total = s.total; dec.meet = dec.date; dec.att = att; dec.chief = true; dec.move = dec.move || '동의'; dec.note = dec.note || ''; r.dec = dec; }
+    d.people.push({id:uid(), name:name, birth:birth, team:team, gubun:gubun, rounds:[r]});
+  };
+  add('예시 이여름', '1981-07-02', '햇살카페', '기존', ago(45), A4, '창업', {type:'창업도전형', team:'햇살카페', date:ago(40)});
+  add('예시 박가을', '1969-10-21', '돌봄나눔', '기존', ago(170), A3, '미정', {type:'사회서비스형', team:'돌봄나눔', date:ago(165)});
+  add('예시 최겨울', '1963-01-15', '푸른청소', '기존', ago(195), A2, '미정', {type:'근로준비형', team:'푸른청소', date:ago(190)});
+  add('예시 정하늘', '1977-03-09', '돌봄나눔', '기존', ago(25), A4, '취업', {type:'사회서비스형', team:'돌봄나눔', date:ago(20), move:DEFER, note:'지금 사업단에서 계속 일하기를 희망 — 유예 기간 안에 취업 지원 상담을 이어 가기로 함'});
+  add('예시 한바다', '1990-05-30', '게이트웨이', '신규', ago(3), [4,4,3,4,4,4,3,3,3,3,3,4,3,3,4], '미정', null, '햇살카페');
+  add('예시 윤솔', '1985-12-08', '게이트웨이', '신규', ago(1), [5,4,4,5,4,4], '취업');
+  return d;
+}
+function enterDemo(data){
+  DEMO = true; S = data || blank(); if(!S.center) S.center = '예시 지역자활센터';
+  $('ov').classList.remove('on'); EP = null; $('fPrev').innerHTML = ''; FPEND = null;
+  $('demoBar').classList.add('on'); loadSettings(); renderList();
+}
+function exitDemo(){
+  if(window._tour) window._tour.close();
+  DEMO = false; $('ov').classList.remove('on'); EP = null; $('fPrev').innerHTML = ''; FPEND = null; $('gfScene').hidden = true;
+  $('demoBar').classList.remove('on'); load(); loadSettings(); renderList();
+}
+$('demoExit').onclick = exitDemo;
+function sampleIn(){ enterDemo(sampleData()); showTab('people'); $('list').scrollIntoView({behavior:'smooth', block:'center'}); }
+$('sampleIn').onclick = sampleIn; $('sampleIn2').onclick = sampleIn;
+
+/* 가상 구글폼 응답 파일 — 실제 폼 만들기 스크립트가 만드는 폼의 응답 CSV와 같은 모양 */
+function sampleCsv(){
+  var head = ['타임스탬프','개인정보 수집·이용 및 민감정보 처리 동의','참여자 이름','생년월일(주민등록상의 생일)','구분','평가자(담당자명)','소속 사업단','확인 동의 여부'].concat(PQ.map(function(q){ return q.code + '. ' + q.q; }), ['희망 자활경로']);
+  var row = function(ts, priv, name, birth, gubun, team, agree, arr, hope){ return [ts, priv, name, birth, gubun, name ? '예시 담당자' : '', team, agree].concat(PQ.map(function(q, i){ return arr[i] ? q.opts[arr[i]-1] : ''; }), [hope]); };
+  var Y = '모두 동의합니다', OK = '동의합니다';
+  var rows = [head,
+    row('2027. 1. 4 오전 10:12:03', Y, '예시 김봄', '1975-04-12', '기존참여자', '햇살카페', OK, [3,4,3,3,3,4], '미정'),
+    row('2027. 1. 4 오전 10:20:41', Y, '예시 서다온', '1988-09-03', '신규참여자', '게이트웨이', OK, [4,5,3,4,4,3], '취업'),
+    row('2027. 1. 4 오전 10:31:10', Y, '예시 서다온', '1988-09-03', '신규참여자', '게이트웨이', OK, [4,5,4,4,4,4], '취업'),
+    row('2027. 1. 4 오전 11:02:55', Y, '예시 문하람', '1972-02-27', '기존참여자', '푸른청소', OK, [2,3,2,3,3,2], '미정'),
+    row('2027. 1. 4 오후 2:15:30', Y, '예시 강이슬', '1979-11-11', '기존참여자', '돌봄나눔', '동의하지 않습니다', [], ''),
+    row('2027. 1. 4 오후 3:40:12', '동의하지 않습니다', '예시 오누리', '', '', '', '', [], '')
+  ];
+  return '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+}
+function sampleImport(){ if(!DEMO) enterDemo(blank()); showImport(parseCSV(sampleCsv().replace(/^﻿/, '')), '가상_확인표_응답.csv'); }
+$('sampleCsvGo').onclick = function(){ sampleImport(); $('fPrev').scrollIntoView({behavior:'smooth', block:'start'}); };
+$('sampleCsvDl').onclick = function(){ download('가상_확인표_응답_예시.csv', sampleCsv(), 'text/csv;charset=utf-8'); };
+
+/* ── 화면 안 단계별 시연 (영상 대신) ──
+   실제 도구 위에서 커서가 한 단계의 동작을 보여 준 뒤 멈추고, 「다음 ▶」(Enter·→)을 눌러야 넘어간다.
+   「◀ 이전」은 그 단계 직전까지 빠르게 다시 채운 뒤 보여 준다. 멈추기: 「그만 보기」 또는 Esc.
+   인쇄·내려받기·클립보드 복사는 누르지 않는다. 화면을 고쳐도 다시 찍을 필요가 없다. */
+window._tour = (function(){
+  var Q = function(s){ return typeof s === 'string' ? document.querySelector(s) : s; };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var running = false, stopFlag = false, fast = false, cur, cap, ring, name = '', steps = [], nextOk = null;
+  function ensure(){
+    document.body.classList.add('touring');
+    if(cur) return;
+    cur = document.createElement('div'); cur.className = 'dm-cur'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 2l15 9-6.5 1.6L9.6 19z" fill="#fff" stroke="#1A2B50" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    ring = document.createElement('div'); ring.className = 'dm-ring'; ring.hidden = true;
+    cap = document.createElement('div'); cap.className = 'dm-cap'; cap.setAttribute('role', 'status'); cap.setAttribute('aria-live', 'polite');
+    document.body.appendChild(ring); document.body.appendChild(cur); document.body.appendChild(cap);
+  }
+  function wait(ms){ return new Promise(function(ok, no){ if(stopFlag){ no('stop'); return; } if(fast){ ok(); return; } setTimeout(function(){ stopFlag ? no('stop') : ok(); }, reduce ? Math.min(ms, 350) : ms); }); }
+  function box(el){ var r = el.getBoundingClientRect(); return {x:r.left + scrollX, y:r.top + scrollY, w:r.width, h:r.height}; }
+  function show(el){ el = Q(el); if(!el) return wait(0); el.scrollIntoView({behavior: reduce || fast ? 'auto' : 'smooth', block:'center'}); return wait(650); }
+  function moveTo(el){ el = Q(el); if(!el || fast) return wait(0); var b = box(el); cur.style.transform = 'translate(' + Math.round(b.x + Math.min(b.w * 0.5, 60)) + 'px,' + Math.round(b.y + b.h * 0.55) + 'px)'; return wait(800); }
+  function tap(el){
+    el = Q(el); if(!el || fast) return wait(0);
+    var b = box(el), c = document.createElement('div'); c.className = 'dm-click'; c.style.left = (b.x + Math.min(b.w * 0.5, 60)) + 'px'; c.style.top = (b.y + b.h * 0.55) + 'px';
+    document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 600);
+    return wait(250);
+  }
+  function hl(el, pad){ el = Q(el); if(fast) return; if(!el){ ring.hidden = true; return; } var b = box(el), p = pad == null ? 6 : pad; ring.hidden = false; ring.style.left = (b.x - p) + 'px'; ring.style.top = (b.y - p) + 'px'; ring.style.width = (b.w + p*2) + 'px'; ring.style.height = (b.h + p*2) + 'px'; }
+  function noHl(){ if(ring) ring.hidden = true; }
+  function point(el){ return show(el).then(function(){ return moveTo(el); }).then(function(){ return tap(el); }); }                       // 누르는 모습만(실제로는 누르지 않음)
+  function press(el){ el = Q(el); return point(el).then(function(){ if(el) el.click(); return wait(450); }); }
+  function typeIn(el, text){ el = Q(el); return point(el).then(function(){ el.value = ''; var p = Promise.resolve(); text.split('').forEach(function(ch){ p = p.then(function(){ el.value += ch; el.dispatchEvent(new Event('input', {bubbles:true})); return wait(70); }); }); return p; }).then(function(){ return wait(250); }); }
+  function setVal(el, v){ el = Q(el); return point(el).then(function(){ el.value = v; el.dispatchEvent(new Event('change', {bubbles:true})); return wait(350); }); }
+  function typeText(el, text){ el = Q(el); if(!el) return wait(0); if(fast){ el.textContent = text; return wait(0); } el.textContent = ''; var p = Promise.resolve(); text.split('').forEach(function(ch){ p = p.then(function(){ el.textContent += ch; return wait(55); }); }); return p; }
+  function bar(i, ready){
+    var N = steps.length, dots = ''; for(var k = 0; k < N; k++) dots += '<i class="' + (k <= i ? 'on' : '') + '"></i>';
+    cap.innerHTML = '<div>' + steps[i].t + '</div><div class="dm-row"><span style="display:flex;gap:10px;align-items:center"><span class="dm-dots">' + dots + '</span><span class="dm-n">' + (i+1) + ' / ' + N + '</span></span>' +
+      '<span class="dm-btns"><button type="button" class="ghost" id="dmStop">그만 보기</button>' + (i > 0 ? '<button type="button" class="ghost" id="dmPrev"' + (ready ? '' : ' disabled') + '>◀ 이전</button>' : '') +
+      '<button type="button" class="main" id="dmNext"' + (ready ? '' : ' disabled') + '>' + (ready ? (i === N-1 ? '마치기 ▶' : '다음 ▶') : '보여 주는 중…') + '</button></span></div>';
+    $('dmStop').onclick = stop;
+    if(ready){ $('dmNext').onclick = goNext; $('dmNext').focus({preventScroll:true}); if($('dmPrev')) $('dmPrev').onclick = function(){ location.replace(location.pathname + '?tour=' + name + '&s=' + (i-1)); }; }
+  }
+  function goNext(){ var f = nextOk; nextOk = null; if(f) f(); }
+  function playStep(i){
+    if(stopFlag) return Promise.reject('stop');
+    noHl(); cur.hidden = false; bar(i, false);
+    return Promise.resolve(steps[i].act ? steps[i].act() : wait(200)).then(function(){ if(stopFlag) throw 'stop'; bar(i, true); return new Promise(function(ok){ nextOk = ok; }); });
+  }
+  function catchUp(upto){ fast = true; var p = Promise.resolve(); for(var i = 0; i < upto; i++) (function(k){ p = p.then(function(){ return steps[k].act ? steps[k].act() : null; }); })(i); return p.then(function(){ fast = false; }, function(e){ fast = false; throw e; }); }
+  function run(nm, from){
+    if(running) return; if(!TOURS[nm]) return;
+    running = true; stopFlag = false; name = nm; steps = TOURS[nm]; ensure();
+    document.addEventListener('keydown', onKey);
+    from = Math.max(0, Math.min(steps.length - 1, from || 0));
+    cur.classList.add('fast'); cur.style.transform = 'translate(' + Math.round(innerWidth / 2) + 'px,' + Math.round(scrollY + 120) + 'px)'; cur.hidden = false;
+    setTimeout(function(){ cur.classList.remove('fast'); }, 50);
+    var p = Promise.resolve();
+    if(from){ cap.innerHTML = '<div>앞 단계를 다시 채우는 중…</div>'; p = catchUp(from); }
+    for(var i = from; i < steps.length; i++) (function(k){ p = p.then(function(){ return playStep(k); }); })(i);
+    p.then(function(){
+      noHl(); cur.hidden = true; running = false; document.removeEventListener('keydown', onKey);
+      var extra = nm === 'use' ? '<button type="button" class="ghost" id="dmMore">예시 6명 더 넣고 둘러보기</button>' : '';
+      cap.innerHTML = '<div><b>여기까지예요.</b> 지금 화면은 가상 예시라 저장되지 않았어요. 그대로 눌러 보셔도 되고, 끝내면 내 자료로 돌아갑니다.</div><div class="dm-row"><span></span><span class="dm-btns"><button type="button" class="ghost" id="dmAgain">처음부터 다시 보기</button>' + extra + '<button type="button" class="ghost" id="dmKeep">이 예시 그대로 둘러보기</button><button type="button" class="main" id="dmEnd">끝내고 내 자료로</button></span></div>';
+      $('dmAgain').onclick = function(){ location.replace(location.pathname + '?tour=' + nm); };
+      if($('dmMore')) $('dmMore').onclick = function(){ S.people = S.people.concat(sampleData().people); renderList(); showTab('people'); close(); $('list').scrollIntoView({behavior:'smooth', block:'center'}); };
+      $('dmKeep').onclick = close; $('dmEnd').onclick = exitDemo;
+    }).catch(function(){ finish(); });
+  }
+  function onKey(e){ if(e.key === 'Escape'){ stop(); return; } if((e.key === 'Enter' || e.key === 'ArrowRight') && nextOk){ e.preventDefault(); goNext(); } }
+  function stop(){ stopFlag = true; nextOk = null; finish(); }
+  function close(){ document.body.classList.remove('touring'); if(cap) cap.remove(); if(cur) cur.remove(); if(ring) ring.remove(); cap = cur = ring = null; running = false; stopFlag = true; nextOk = null; document.removeEventListener('keydown', onKey); }
+  function finish(){
+    running = false; document.removeEventListener('keydown', onKey); noHl(); if(cur) cur.hidden = true;
+    if(cap){ cap.innerHTML = '<div>시연을 멈췄어요. 넣어 둔 예시는 그대로 두었으니(저장 안 됨) 이어서 눌러 보셔도 돼요.</div><div class="dm-row"><span></span><span class="dm-btns"><button type="button" class="ghost" id="dmClose">닫기</button><button type="button" class="main" id="dmEnd2">끝내고 내 자료로</button></span></div>'; $('dmClose').onclick = close; $('dmEnd2').onclick = exitDemo; }
+  }
+
+  /* 그림 장면(구글 쪽 화면) */
+  function scene(html, url){ var s = $('gfScene'); s.hidden = false; s.innerHTML = '<p class="cap0">그림으로 보는 장면이에요 — 실제 구글 화면과 조금 다를 수 있어요</p>' + (url ? '<div class="mk pop"><div class="mb"><i></i><i></i><i></i><span>' + url + '</span></div><div class="mc">' + html + '</div></div>' : html); return s; }
+  function opt(code, v){ var i = document.querySelector('#edBody input[name="' + code + '"][value="' + v + '"]'); return i && i.closest('label'); }
+  function pick(code, v, slow){ var l = opt(code, v); if(!l) return wait(0); if(!slow){ l.click(); return wait(140); } return point(l).then(function(){ l.click(); return wait(350); }); }
+  var KIMBOM = [3,4,3,3,3,4, 3,3,3, 3,3,3, 3,4,3];
+  var CODES = DEFS.core.map(function(q){ return q.code; });
+  function codeLines(){
+    var L = genGs().split('\n'), out = [];
+    L.slice(0, 4).forEach(function(l){ out.push('<span class="cm">' + esc(l.length > 64 ? l.slice(0, 62) + '…' : l) + '</span>'); });
+    out.push("var 사업단 = [<span id=\"mkT1\">'(사업단 이름)', '(사업단 이름)'</span>, '게이트웨이', '기타'];");
+    out.push("var 담당자 = [<span id=\"mkT2\">'(담당자 이름)'</span>, '기타'];");
+    out.push('var 문항 = [["Q1. ' + esc(PQ[0].q.slice(0, 18)) + '…", …], …];');
+    out.push('function 만들기() {', '  var f = FormApp.create(\'참여자 자립역량·환경 확인표 (2차)\');', '  …', '}');
+    return out.join('\n');
+  }
+
+  var TOURS = {
+    use: [
+      {t:'<b>자립역량·환경 확인표 도우미</b> — 실제 화면 위에서 한 단계씩 보여 드려요. <b>가상 참여자</b>로 하니 내 자료는 바뀌지 않아요. 읽고 나서 <b>「다음 ▶」</b>을 누르세요(Enter·→ 키도 돼요).',
+        act:function(){ showTab('people'); return show('.tabs').then(function(){ hl('.tabs', 4); }); }},
+      {t:'<b>① 참여자 추가</b> — 이름·생년월일·사업단·구분을 넣고 [참여자 추가]를 누릅니다. 생년월일은 <b>750412</b>처럼 넣어도 1975-04-12로 바꿔 줘요. 엑셀 명단이 있으면 [엑셀에서 여러 명 붙여넣기]로 한 번에 넣어요.',
+        act:function(){ showTab('people'); return typeIn('#aName', '예시 김봄').then(function(){ return typeIn('#aBirth', '750412'); }).then(function(){ return typeIn('#aTeam', '햇살카페'); }).then(function(){ return press('#aAdd'); }).then(function(){ var r = Q('#list tr'); return show(r).then(function(){ hl(r, 3); }); }); }},
+      {t:'<b>② [확인표] 열기</b> — 줄 끝의 [확인표]를 누르면 15문항 창이 열려요. 맨 위 띠에 <b>영역별 점수와 총점</b>이 고를 때마다 바로 계산됩니다.',
+        act:function(){ return press('#list button[data-ed]').then(function(){ hl('#edScore', 2); return wait(300); }); }},
+      {t:'<b>③ 참여자 문항(Q1~Q6)</b> — 종이로 받은 답을 옮기거나 함께 고릅니다. 일부만 골라도 <b>남은 문항으로 갈 수 있는 점수·유형 범위</b>가 보여요. 구글폼으로 받았다면 이 칸은 자동으로 채워져요.',
+        act:function(){
+          return setVal('#eAgree', '동의').then(function(){ return setVal('#eHope', '미정'); })
+            .then(function(){ return pick('Q1', KIMBOM[0], true); }).then(function(){ return pick('Q2', KIMBOM[1], true); })
+            .then(function(){ var p = Promise.resolve(); [2,3,4,5].forEach(function(i){ p = p.then(function(){ return pick(CODES[i], KIMBOM[i], false); }); }); return p; })
+            .then(function(){ var c = Q('#edScore').lastElementChild; return show('#edScore').then(function(){ hl(c, 3); }); });
+        }},
+      {t:'<b>④ 담당자·사례관리팀 문항(Q7~Q15)</b> — 나머지를 고르면 총점과 점수 유형이 나와요. <b>75점 이상 자립도전형, 55점 이상 사회서비스형, 55점 미만 근로준비형.</b> [저장]을 누르면 아래에 확정 칸이 열립니다.',
+        act:function(){
+          return pick('Q7', KIMBOM[6], true)
+            .then(function(){ var p = Promise.resolve(); for(var i = 7; i < 15; i++) (function(k){ p = p.then(function(){ return show(opt(CODES[k], KIMBOM[k])).then(function(){ return pick(CODES[k], KIMBOM[k], false); }); }); })(i); return p; })
+            .then(function(){ return press('#eSave'); })
+            .then(function(){ var t = Q('#edScore .sc.tot'); return show('#edScore').then(function(){ hl(t, 3); }); });
+        }},
+      {t:'<b>⑤ 참고지표 7항목</b> — 점수에는 들어가지 않고, 유형 안에서 사업단을 정할 때 참고해요. 확인이 안 되면 「확인불가」. 범죄경력 같은 민감정보는 근거·동의가 정리되기 전에는 「확인불가」로 두세요.',
+        act:function(){
+          var first = Q('#edBody .ref');
+          return show(first).then(function(){ hl(first, 4); var l = document.querySelector('#edBody input[name="R1"][value="어려움 없음"]'); return l ? point(l.closest('label')).then(function(){ l.click(); return wait(300); }) : null; })
+            .then(function(){ var rf = exRefs(); DEFS.refs.forEach(function(x){ var i = document.querySelector('#edBody input[name="' + x.code + '"][value="' + rf[x.code] + '"]'); if(i) i.click(); }); return wait(500); });
+        }},
+      {t:'<b>⑥ 사례회의 확정</b> — 배치 유형·사업단·<b>배치일</b>과 사례회의 기록(회의일·참석자·센터장 참석)을 넣고 [확정 저장]. 점수 유형과 다른 유형은 막혀요. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 지금 유형을 유지합니다.',
+        act:function(){
+          return setVal('#dType', '사회서비스형').then(function(){ return setVal('#dDate', today()); }).then(function(){ return setVal('#dMeet', today()); })
+            .then(function(){ return typeIn('#dAtt', '센터장·사례관리팀·사업단 팀장'); }).then(function(){ return press('#dChief'); })
+            .then(function(){ return press('#dSave'); }).then(function(){ return show('#dMsg').then(function(){ hl('#dMsg', 4); }); });
+        }},
+      {t:'<b>⑦ 재확인 알림</b> — 배치일로 다음 재확인일이 잡혀요(사회서비스형 최초 6개월·이후 1년, 근로준비형 6개월). 30일 안으로 다가오면 탭에 빨간 숫자가 떠요. 재확인 때는 확인표 창의 [재확인 회차 시작]을 누릅니다.',
+        act:function(){ return press('#edClose').then(function(){ return press('.tabs button[data-tab="due"]'); }).then(function(){ var r = Q('#dueList tr'); return show(r).then(function(){ hl(r, 3); }); }); }},
+      {t:'<b>⑧ 인쇄·내보내기</b> — 빈 확인표(참여자용·담당자용), 사례회의 결과지(1인 1장), 자활정보시스템 입력용 표(엑셀)를 만들어요. <b>공식 입력은 자활정보시스템</b>에서 해 주세요.',
+        act:function(){ return press('.tabs button[data-tab="out"]').then(function(){ return show('#t-out .cards').then(function(){ hl('#t-out .cards', 6); }); }); }},
+      {t:'<b>⑨ 백업</b> — 자료는 <b>이 PC 이 브라우저에만</b> 있어요. 브라우저 기록을 지우거나 PC를 바꾸면 사라질 수 있으니, [설정·백업]에서 주 1회 이상 백업 파일을 저장하세요.',
+        act:function(){ return press('.tabs button[data-tab="set"]').then(function(){ return show('#bSave').then(function(){ return moveTo('#bSave'); }).then(function(){ hl('#bSave', 5); }); }); }}
+    ],
+    form: [
+      {t:'<b>구글폼으로 참여자 문항(Q1~Q6) 받기</b> — 폼 만들기부터 이 도구로 불러오기까지 보여 드려요. 구글 쪽 화면은 <b>그림</b>으로, 마지막 불러오기는 <b>가상 응답 파일</b>로 실제 화면에서 해 봅니다. 읽고 나서 <b>「다음 ▶」</b>.',
+        act:function(){ showTab('form'); $('gfScene').hidden = true; var ol = Q('#t-form ol'); return show(ol).then(function(){ hl(ol, 6); }); }},
+      {t:'<b>① 스크립트 편집기 열기</b> — 기관 구글 계정으로 <b>script.google.com</b>에 들어가 [새 프로젝트]를 누릅니다.',
+        act:function(){
+          scene('<div class="mt"><b style="font-size:16px">Apps Script</b><span class="sp"></span><span class="mbtn" id="mkNew">+ 새 프로젝트</span></div><p style="margin:0;color:#64748b">내 프로젝트가 여기에 보여요.</p>', 'script.google.com/home');
+          return show('#gfScene').then(function(){ return point('#mkNew'); }).then(function(){
+            scene('<div class="mt"><b>제목 없는 프로젝트</b><span class="sp"></span><span class="mbtn g">▶ 실행</span></div><pre id="mkCode"><span class="cm">function myFunction() {\n\n}</span></pre>', 'script.google.com/d/…/edit');
+            return wait(600);
+          }).then(function(){ hl('#mkCode', 4); });
+        }},
+      {t:'<b>② 코드 붙여넣기</b> — 이 탭의 [코드 복사]로 복사해 편집기에 붙여 넣고, 맨 위 <b>사업단·담당자 목록만</b> 우리 기관 것으로 고칩니다. 문항 제목의 「Q1.」~「Q6.」 머리는 그대로 두세요.',
+        act:function(){
+          return point('#gsCopy').then(function(){
+            scene('<div class="mt"><b>제목 없는 프로젝트</b><span class="sp"></span><span class="mbtn g">▶ 실행</span></div><pre id="mkCode" class="pop">' + codeLines() + '</pre>', 'script.google.com/d/…/edit');
+            return show('#gfScene');
+          }).then(function(){ var t1 = Q('#mkT1'); t1.className = 'hi'; hl('#mkCode', 4); return wait(500).then(function(){ return typeText(t1, "'햇살카페', '푸른청소', '돌봄나눔'"); }); })
+            .then(function(){ var t2 = Q('#mkT2'); t2.className = 'hi'; return wait(300).then(function(){ return typeText(t2, "'예시 담당자'"); }); });
+        }},
+      {t:'<b>③ 실행하고 권한 승인</b> — 함수 「만들기」를 고르고 [▶ 실행]. 처음 한 번 권한 창이 떠요. 직접 만든 스크립트라 「확인되지 않은 앱」이 보이면 [고급] → [이동] → [허용]. 실행 기록에 <b>폼 주소</b>가 나옵니다.',
+        act:function(){
+          var top = '<div class="mt"><b>제목 없는 프로젝트</b><span class="sp"></span><span class="mbtn g">만들기 ▾</span><span class="mbtn" id="mkRun">▶ 실행</span></div>';
+          scene(top + '<pre>' + codeLines().replace(/'\(사업단 이름\)', '\(사업단 이름\)'/, "'햇살카페', '푸른청소', '돌봄나눔'").replace(/'\(담당자 이름\)'/, "'예시 담당자'").replace(/ id="mkT\d"/g, '') + '</pre>', 'script.google.com/d/…/edit');
+          return show('#gfScene').then(function(){ return point('#mkRun'); }).then(function(){
+            scene(top + '<div class="dlg pop"><b>권한 검토 필요</b><p>이 프로젝트가 내 구글 계정의 데이터에 접근하려면 권한이 필요합니다.</p><span class="mbtn" id="mkD1">권한 검토</span></div>', 'script.google.com/d/…/edit');
+            return point('#mkD1');
+          }).then(function(){
+            scene(top + '<div class="dlg pop"><b>확인되지 않은 앱</b><p>직접 만든 스크립트라 이 창이 떠요.</p><span class="lnk" id="mkD2">고급</span></div>', 'script.google.com/d/…/edit');
+            return point('#mkD2');
+          }).then(function(){
+            scene(top + '<div class="dlg pop"><b>확인되지 않은 앱</b><p>개발자(나)를 신뢰하는 경우에만 계속하세요.</p><span class="lnk" id="mkD3">제목 없는 프로젝트(으)로 이동(안전하지 않음)</span></div>', 'script.google.com/d/…/edit');
+            return point('#mkD3');
+          }).then(function(){
+            scene(top + '<div class="dlg pop"><b>내 구글 계정에 접근하려고 합니다</b><p>설문지·스프레드시트 만들기와 보기</p><span class="mbtn" id="mkD4">허용</span></div>', 'script.google.com/d/…/edit');
+            return point('#mkD4');
+          }).then(function(){
+            scene(top + '<b style="font-size:13px">실행 로그</b><div class="log pop" id="mkLog">정보 폼 수정: https://docs.google.com/forms/d/…/edit<br>정보 <b>참여자 응답 주소: https://docs.google.com/forms/d/e/…/viewform</b><br>정보 응답 시트: https://docs.google.com/spreadsheets/d/…</div>', 'script.google.com/d/…/edit');
+            return wait(400);
+          }).then(function(){ hl('#mkLog', 4); });
+        }},
+      {t:'<b>④ 참여자가 응답</b> — 폼 [보내기]에서 링크나 QR을 참여자에게 보냅니다. 1쪽 개인정보 동의 → 2쪽 기본 정보·확인 동의 → 3쪽 Q1~Q6. 글을 읽기 어려운 분은 담당자가 읽어 드리되 <b>답을 유도하지 않아요</b>.',
+        act:function(){
+          scene('<div class="phone pop"><h4>참여자 자립역량·환경 확인표 (2차)</h4><p style="margin:0 0 6px;color:#64748b">개인정보 수집·이용 및 민감정보 처리 동의 *</p><div class="po" id="mkP1">모두 동의합니다</div><div class="po">동의하지 않습니다</div><div class="pb"><span class="mbtn" id="mkPn">다음</span></div></div>');
+          return show('#gfScene').then(function(){ return point('#mkP1'); }).then(function(){ Q('#mkP1').classList.add('sel'); return wait(300); }).then(function(){ return point('#mkPn'); }).then(function(){
+            var q = PQ[0];
+            scene('<div class="phone pop"><h4>나에 대한 질문 (6문항)</h4><p style="margin:0 0 4px;font-weight:700">' + esc(q.code + '. ' + q.q) + '</p>' + q.opts.map(function(o, i){ return '<div class="po"' + (i === 2 ? ' id="mkPq"' : '') + '>' + esc(o.length > 30 ? o.slice(0, 29) + '…' : o) + '</div>'; }).join('') + '<div class="pb"><span class="mbtn" id="mkPs">제출</span></div></div>');
+            return wait(500);
+          }).then(function(){ return point('#mkPq'); }).then(function(){ Q('#mkPq').classList.add('sel'); return wait(400); }).then(function(){ return point('#mkPs'); }).then(function(){
+            scene('<div class="phone pop"><h4>참여자 자립역량·환경 확인표 (2차)</h4><p style="margin-top:40px;text-align:center;font-size:15px" id="mkDone">응답이 기록되었습니다.<br><span style="color:#64748b;font-size:13px">고맙습니다.</span></p></div>');
+            return wait(300);
+          }).then(function(){ hl('#mkDone', 8); });
+        }},
+      {t:'<b>⑤ 응답 내려받기</b> — 폼 편집 화면의 [응답] 탭 → [⋮] → <b>응답 다운로드(.csv)</b>. 응답 시트에서 [파일 › 다운로드 › Microsoft Excel(.xlsx)]로 받아도 돼요.',
+        act:function(){
+          var tabs = function(on){ return '<div class="mt" style="border-bottom:1px solid #e2e8f0"><span class="mtab">질문</span><span class="mtab' + (on ? ' on' : '') + '" id="mkTab">응답 6</span><span class="mtab">설정</span></div>'; };
+          scene(tabs(false) + '<p style="color:#64748b">질문 화면</p>', 'docs.google.com/forms/d/…/edit');
+          return show('#gfScene').then(function(){ return point('#mkTab'); }).then(function(){
+            scene(tabs(true) + '<div class="mt"><b>응답 6개</b><span class="sp"></span><span class="mbtn g" id="mkMore">⋮</span></div>', 'docs.google.com/forms/d/…/edit#responses');
+            return point('#mkMore');
+          }).then(function(){
+            scene(tabs(true) + '<div class="mt"><b>응답 6개</b><span class="sp"></span><span class="mbtn g">⋮</span></div><div style="text-align:right"><div class="mlist pop"><div id="mkDl">응답 다운로드(.csv)</div><div>응답 시트에 연결</div><div>응답 받기 중지</div></div></div>', 'docs.google.com/forms/d/…/edit#responses');
+            return point('#mkDl');
+          }).then(function(){
+            scene(tabs(true) + '<div class="mt"><b>응답 6개</b><span class="sp"></span><span class="mbtn g">⋮</span></div><div style="text-align:center"><span class="fchip pop" id="mkFile">⬇ 참여자 자립역량·환경 확인표 (2차).csv</span></div>', 'docs.google.com/forms/d/…/edit#responses');
+            return wait(400);
+          }).then(function(){ hl('#mkFile', 5); });
+        }},
+      {t:'<b>⑥ 이 도구로 불러오기</b> — 아래 [응답 파일 고르기]로 받은 파일을 고르면 미리보기가 나와요. 같은 사람이 여러 번 냈으면 <b>가장 최근 응답만</b>, 개인정보 동의를 안 한 줄은 빼요. 여기서는 <b>가상 응답 파일</b>로 해 봅니다.',
+        act:function(){
+          var lb = Q('#fFile').parentNode;
+          return point(lb).then(function(){ $('gfScene').hidden = true; sampleImport(); return wait(300); }).then(function(){ var t = Q('#fPrev .tbl'); return show(t).then(function(){ hl(Q('#fPrev'), 6); }); });
+        }},
+      {t:'<b>⑦ 이대로 반영</b> — 참여자 문항(Q1~Q6)이 채워지고, 명단에 없던 사람은 새로 들어와요. 다음은 [참여자] 탭에서 <b>[이어서 입력]</b>으로 담당자·사례관리팀 문항을 채우면 됩니다.',
+        act:function(){ return press('#fGo').then(function(){ return show('#fMsg').then(function(){ hl('#fMsg', 4); return wait(1600); }); }).then(function(){ return press('.tabs button[data-tab="people"]'); }).then(function(){ var t = Q('#list').closest('.tbl'); return show(t).then(function(){ hl(t, 4); }); }); }}
+    ]
+  };
+  function begin(nm){ if(running) return; enterDemo(blank()); window.scrollTo(0, 0); run(nm, 0); }
+  $('tourUse').onclick = function(){ begin('use'); }; $('tourUse2').onclick = function(){ begin('use'); }; $('tourForm').onclick = function(){ begin('form'); };
+  return {run:run, begin:begin, stop:stop, close:close, next:goNext, steps:function(nm){ return TOURS[nm].length; }};
+})();
 
 load(); loadSettings(); renderList();
-window.__CHK = {score:score, S:function(){ return S; }, info:info};
+(function(){   // 주소 ?tour=use|form(&s=단계) — 「◀ 이전」·「처음부터 다시 보기」
+  var m = /[?&]tour=(use|form)(?:&s=(\d+))?/.exec(location.search);
+  if(!m) return;
+  history.replaceState(null, '', location.pathname);
+  enterDemo(blank()); showTab(m[1] === 'form' ? 'form' : 'people');
+  setTimeout(function(){ window._tour.run(m[1], m[2] ? +m[2] : 0); }, 500);
+})();
+window.__CHK = {score:score, S:function(){ return S; }, info:info, demo:function(){ return DEMO; }};
 })();
 </script>
 <script src="https://jahwalktg.github.io/contact.js" defer></script>
