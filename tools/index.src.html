@@ -99,6 +99,7 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 .maker img{width:100px;height:auto;border-radius:14px}
 .maker h2{margin:0 0 6px;font-size:18px;color:#fff}
 .maker p{margin:0;font-size:15px;line-height:1.65;opacity:.92}
+.must{grid-column:1/-1;color:#1A2B50;font-size:15px;margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFF8E1;border:2px solid #FFB800}.must>b{display:block;margin-bottom:4px}.must ul{margin:0;padding-left:20px;line-height:1.7}.must a{color:#0B57D0;font-weight:700}
 .notice{margin:0 0 12px;padding:14px 16px;border-radius:14px;border:2px solid var(--navy);background:var(--surface);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
 .notice .ic{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
 .notice b.t{font-size:17px}
@@ -177,8 +178,14 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
   <p class="crumb">맞춤형 자활지원체계 2차 시범사업 · 실무용</p>
   <h1>자립역량·환경 확인표 도우미</h1>
   <div class="notice" role="note"><span class="ic" aria-hidden="true">!</span><b class="t">시범사업 기간에 쓰는 참고용 도구예요</b>
-    <p>맞춤형 자활지원체계 시범사업 동안 현장 실무자가 확인표를 정리하고 재확인 시점을 챙기도록 <b>실무자 개인이 만든</b> 도구입니다. <strong>한국자활복지개발원·보건복지부의 공식 도구가 아니며, 자활정보시스템과 개발원의 안내·매뉴얼을 대신하지 않습니다.</strong> 점수·유형·재확인 기준은 공식 안내가 우선이고, 공식 입력과 결과는 자활정보시스템, 배치 결정은 기관 사례회의에서 해 주세요.</p></div>
-  <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 개정안이 바뀌면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
+    <p>맞춤형 자활지원체계 시범사업 동안 현장 실무자가 확인표를 정리하고 재확인 시점을 챙기도록 <b>실무자 개인이 만든</b> 도구입니다. <strong>한국자활복지개발원·보건복지부의 공식 도구가 아니며, 자활정보시스템과 개발원의 안내·매뉴얼을 대신하지 않습니다.</strong> 점수·유형·재확인 기준은 공식 안내가 우선이고, 공식 입력과 결과는 자활정보시스템, 배치 결정은 기관 사례회의에서 해 주세요.</p>
+    <div class="must"><b>꼭 읽어 주세요</b>
+      <ul>
+        <li><b>지금은 확인표 개정(안)과 2차 시범사업 세부추진계획(2026.12.) 기준</b>입니다. 2차 시범사업 최종 매뉴얼이나 세부 내용이 확정되면 그에 맞춰 고치고, 고친 내용은 이 주소에 바로 반영됩니다(따로 받을 필요 없음).</li>
+        <li>각 기관 담당자께서 <b>참고로 써 보시고</b>, ① 쓰기 어려운 점 ② 우리 기관 상황에 맞춰 넣고 싶은 기능 ③ 오류나 계산이 이상한 기능이 있으면 꼭 알려 주세요 — <a href="mailto:jahwalktg@gmail.com?subject=%ED%99%95%EC%9D%B8%ED%91%9C%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EB%AC%B8%EC%9D%98">jahwalktg@gmail.com</a> (기관명·어떤 화면에서·무엇을 했는지 함께 적어 주시면 빨리 고칠 수 있어요. 참여자 실명 등 개인정보는 보내지 마세요).</li>
+      </ul>
+    </div></div>
+  <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 최종 매뉴얼이 나오면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
   <div class="tabs" role="tablist">
     <button data-tab="people" class="on">참여자</button>
     <button data-tab="due">재확인 알림<span class="n" id="nDue" hidden></span></button>
@@ -214,6 +221,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
 
     <section class="tabsec" id="t-due">
       <p class="note" style="margin-top:0">배치일 기준 재확인 시점입니다(안내문: 사회서비스형 최초 배치 후 6개월·이후 1년, 근로준비형 6개월, 자립도전형은 사례관리팀 판단 — 이의제기·부적응 등). 이동 유예자는 유예 종료일을 함께 봅니다.</p>
+      <p class="plain" id="finNote"></p>
       <div class="tbl"><table><thead><tr><th>이름</th><th>사업단</th><th>배치 유형</th><th>배치일</th><th>재확인 기준</th><th>다음 재확인</th><th>남은 날</th><th></th></tr></thead><tbody id="dueList"></tbody></table></div>
       <div class="empty" id="dueEmpty">재확인 날짜가 잡힌 사람이 없어요(배치 확정과 배치일을 넣으면 생깁니다).</div>
     </section>
@@ -253,7 +261,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
     <section class="tabsec" id="t-set">
       <div class="grid2">
         <label class="f">기관명(인쇄물에 표시)<input type="text" id="sCenter"></label>
-        <label class="f">이동 유예 종료일<input type="date" id="sCut"></label>
+        <label class="f">시범사업 종료일(이동 유예 종료일 — 1개월 전이 최종 재확인 기한)<input type="date" id="sCut"></label>
         <label class="f">사회서비스형 최초 배치 후 재확인(개월)<input type="text" id="sSoc1"></label>
         <label class="f">사회서비스형 이후 재확인(개월)<input type="text" id="sSoc"></label>
         <label class="f">근로준비형 재확인(개월)<input type="text" id="sGr"></label>
@@ -276,7 +284,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <li><b>구글폼으로 받는 기관</b> — [구글폼 응답] 탭에 폼 만들기 스크립트와 절차가 있어요. 응답 파일을 불러오면 참여자 문항(Q1~Q6)이 자동으로 채워집니다.</li>
         <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요.</li>
       </ol>
-      <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 「창업」이면 창업도전형, 그 외 취업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74점과 75점 사이·54점과 55점 사이 점수(예: 74.6점)는 안내문 구간표에 없어 「경계」로 표시하고 이상/미만으로 판정합니다 — 기관에서 확인하세요.</p>
+      <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 자활경로 「취업」이면 취업도전형, 「창업」이면 창업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74.6점처럼 소수가 나오면 세부추진계획(2026.12.)의 「75점 이상 자립도전형, 55점~74점 사회서비스형, 55점 미만 근로준비형」에 따라 74.6점은 사회서비스형, 54.6점은 근로준비형입니다(목록에 「경계」 표시). 희망 자활경로가 「미정」이면 취업·창업을 정한 뒤 확정합니다.</p>
     </section>
   </div>
 
@@ -333,7 +341,7 @@ function score(ans){
   AREAS.forEach(function(k){ var ok = (cnt[k]||0) === tot[k]; if(!ok) done = false; areas[k] = ok ? a[k]/100 : null; });
   var total = done ? got/100 : null;
   var border = '';
-  if(total != null){ if(total > 74 && total < 75) border = '74~75점 사이'; if(total > 54 && total < 55) border = '54~55점 사이'; }
+  if(total != null){ if(total > 74 && total < 75) border = '75점 미만 → 사회서비스형'; if(total > 54 && total < 55) border = '55점 미만 → 근로준비형'; }
   var L = (got+lo)/100, H = (got+hi)/100;
   var order = ['근로준비형','사회서비스형','자립도전형'];
   var possible = order.slice(order.indexOf(grp3(L)), order.indexOf(grp3(H)) + 1);
@@ -341,12 +349,15 @@ function score(ans){
   return {areas:areas, full:AREAS.reduce(function(o,k){ o[k] = full[k]/100; return o; },{}), total:total, done:done, border:border, n:n, lo:L, hi:H, possible:possible, need:need, got:got/100};
 }
 function grp3(x){ return x >= 75 ? '자립도전형' : (x >= 55 ? '사회서비스형' : '근로준비형'); }
-function group(t){ return (t === '취업도전형' || t === '창업도전형') ? '자립도전형' : t; }
-function recOf(r){ var s = score(r.ans); if(r.agree === '미동의' || s.total == null) return ''; var g = grp3(s.total); return g === '자립도전형' ? (/창업/.test(r.hope||'') ? '창업도전형' : '취업도전형') : g; }
+function group(t){ return /도전형/.test(t || '') ? '자립도전형' : t; }
+var HOPE_TBD = '자립도전형(희망 경로 확인)';
+function recOf(r){ var s = score(r.ans); if(r.agree === '미동의' || s.total == null) return ''; var g = grp3(s.total); return g === '자립도전형' ? (/창업/.test(r.hope||'') ? '창업도전형' : (/취업/.test(r.hope||'') ? '취업도전형' : HOPE_TBD)) : g; }
 
 /* ── 날짜 ── */
 function addMonths(d, m){ if(!d) return ''; var p = d.split('-').map(Number); var y = p[0], mo = p[1]-1+m, day = p[2]; y += Math.floor(mo/12); mo = ((mo%12)+12)%12; var last = new Date(y, mo+1, 0).getDate(); return y + '-' + String(mo+1).padStart(2,'0') + '-' + String(Math.min(day,last)).padStart(2,'0'); }
 function today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function addDays(d, n){ var x = new Date(d+'T00:00:00'); x.setDate(x.getDate()+n); return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0'); }
+function finalDue(){ return addMonths(S.settings.cut || '2027-12-31', -1); }   // 시범사업 종료 1개월 전 최종 재확인(세부추진계획)
 function daysTo(d){ return Math.round((new Date(d+'T00:00:00') - new Date(today()+'T00:00:00'))/864e5); }
 
 /* ── 한 사람 상태 ── */
@@ -360,6 +371,8 @@ function info(p){
     if(placed.type === '근로준비형'){ next = addMonths(placed.date, +S.settings.gr||6); basis = '근로준비형 ' + (S.settings.gr||6) + '개월'; }
     else if(placed.type === '사회서비스형'){ var m = soc <= 1 ? (+S.settings.soc1||6) : (+S.settings.soc||12); next = addMonths(placed.date, m); basis = '사회서비스형 ' + (soc <= 1 ? '최초 ' : '') + m + '개월'; }
     else { basis = '자립도전형 — 필요시(이의제기·부적응 등)'; }
+    var fin = finalDue();
+    if(placed.date < fin && (!next || next > fin)){ next = fin; basis += ' → 시범사업 종료 1개월 전 최종 재확인'; }
   }
   return {r:r, s:s, rec: r ? recOf(r) : '', placed:placed, defer:defer, next:next, basis:basis, decided: !!(r && r.dec && r.dec.type)};
 }
@@ -425,6 +438,8 @@ function renderDue(){
     var left = d == null ? '' : (d < 0 ? '<span class="tag bad">' + (-d) + '일 지남</span>' : (d <= 30 ? '<span class="tag warn">D-' + d + '</span>' : 'D-' + d));
     return '<tr><td><b>' + esc(x.p.name) + '</b></td><td>' + esc(x.p.team) + '</td><td>' + esc(x.I.placed.type) + (x.I.defer ? ' <span class="tag warn">유예 ~' + esc(S.settings.cut) + '</span>' : '') + '</td><td>' + esc(x.I.placed.date) + '</td><td class="w">' + esc(x.I.basis) + '</td><td>' + esc(x.I.next || '필요시') + '</td><td>' + left + '</td><td><button class="btn sm" data-ed="' + x.p.id + '">확인표</button></td></tr>';
   }).join('');
+  var fin = finalDue(), fd = daysTo(fin);
+  $('finNote').innerHTML = '<b>시범사업 종료 1개월 전(' + esc(fin) + ')까지 배치된 참여자 모두 최종 재확인</b>하고 필요하면 재배치합니다(세부추진계획 — 자립도전형·유예자 포함). 다음 재확인이 이날보다 늦은 사람은 이날로 잡았어요.' + (fd >= 0 ? ' 남은 날 D-' + fd : '') + ' <small>(설정의 「시범사업 종료일(이동 유예 종료일)」 기준)</small>';
   $('dueEmpty').hidden = rows.length > 0;
   $('nDue').hidden = !soon; $('nDue').textContent = soon;
 }
@@ -481,6 +496,7 @@ function drawEd(){
       '<label class="f">참석자<input type="text" id="dAtt" value="' + esc(d.att || '') + '" placeholder="센터장·사례관리팀·사업단 팀장"' + (lock ? ' disabled' : '') + '></label></div>' +
       '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dChief"' + (d.chief ? ' checked' : '') + (lock ? ' disabled' : '') + '> 센터장 참석(안내문: 필수)</label>' +
       '<label class="f" style="margin-top:6px">사유·지원계획(유예·유형 내 조정·희망 미반영 등)<textarea id="dNote"' + (lock ? ' disabled' : '') + '>' + esc(d.note || '') + '</textarea></label>' +
+      '<p class="note">' + periodNote(d) + '</p>' +
       '<div class="row" style="margin-top:8px">' + (lock ? '<button class="btn pri" id="dRe">재확인 회차 시작</button><button class="btn" id="dUndo">확정 취소</button>' : '<button class="btn pri" id="dSave">확정 저장</button>') + '</div><div class="msg" id="dMsg"></div>';
   }
   if(p.rounds.length > 1){
@@ -510,7 +526,7 @@ function drawScore(){
   var h = AREAS.map(function(k){ return '<div class="sc"><b>' + (s.areas[k] == null ? '—' : s.areas[k]) + '</b><small>' + esc(k) + ' (' + s.full[k] + ')</small></div>'; }).join('');
   h += '<div class="sc tot"><b>' + (r.agree === '미동의' ? '—' : (s.total == null ? s.n + '/15' : s.total + '점')) + '</b><small>' + (r.agree === '미동의' ? '확인 미동의' : (s.total == null ? '문항 입력 중' : '→ ' + esc(rec))) + '</small></div>';
   if(s.total == null && r.agree !== '미동의') h += '<div class="sc" style="min-width:220px"><b style="font-size:15px">' + s.lo + '~' + s.hi + '점</b><small>남은 문항으로 가능: ' + s.possible.join('·') + (s.need != null && s.possible.length > 1 ? ' · 자립도전형까지 ' + s.need + '점' : '') + '</small></div>';
-  if(s.border) h += '<div class="sc" style="background:var(--red-bg)"><b style="font-size:15px;color:var(--red)">경계점수</b><small>' + s.border + ' — 기관 확인</small></div>';
+  if(s.border) h += '<div class="sc" style="background:var(--red-bg)"><b style="font-size:15px;color:var(--red)">' + s.border + '</b><small>세부추진계획: 75점 이상 자립도전형, 55점 미만 근로준비형</small></div>';
   $('edScore').innerHTML = h;
 }
 function msg(id, t, ok){ var m = $(id); m.textContent = t; m.className = 'msg on ' + (ok ? 'ok' : 'err'); }
@@ -525,11 +541,22 @@ function decide(){
   } else {
     if(r.agree === '미동의') return msg('dMsg', '확인 미동의자는 점수가 없어요. 기존 참여자라면 「미동의(이동유예)」로 현재 유형을 기록하세요.');
     if(s.total == null) return msg('dMsg', '15문항을 모두 골라야 확정할 수 있어요.');
+    if(rec === HOPE_TBD) return msg('dMsg', '점수는 자립도전형(' + s.total + '점)이에요. 위 「희망 자활경로」를 취업 또는 창업으로 정한 뒤 확정하세요(취업 → 취업도전형, 창업 → 창업도전형).');
+    if(group(rec) === '자립도전형' && group(t) === '자립도전형' && t !== rec) return msg('dMsg', '희망 자활경로가 「' + r.hope + '」이라 ' + rec + '이에요. 경로가 바뀌었으면 위 「희망 자활경로」를 먼저 고치세요.');
     if(group(t) !== group(rec)) return msg('dMsg', '점수 유형은 ' + rec + '(' + s.total + '점)이에요. 유형을 바꾸려면 핵심지표를 다시 확인해야 해요(참고지표만으로 유형 조정 불가). 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」를 고르세요.');
   }
   r.dec = {type:t, team:$('dTeam').value.trim(), date:$('dDate').value, move:move, meet:$('dMeet').value, att:$('dAtt').value.trim(), chief:$('dChief').checked, note:note, rec:rec, total:s.total};
   save(); renderList(); drawEd();
   var I = info(EP); msg('dMsg', '확정했어요. 다음 재확인: ' + (I.next || (I.defer ? '유예 종료 ' + S.settings.cut : '필요시')) + (r.dec.chief ? '' : ' · 센터장 참석 기록이 비어 있어요'), true);
+}
+/* 참여기간(세부추진계획 2026.12.): 자립도전형은 ’27년부터 배치 시 3년 새로 부여, 그 외·유예·확인 미동의는 기존 잔여기간 */
+function periodNote(d){
+  var base = '참여기간(세부추진계획): 자립도전형(취업·창업)은 ’27년부터 배치하면 <b>3년(36개월) 새로 부여</b> — 확인 미동의·이동 유예자는 기존 잔여기간. 사업단 참여 제한기간 취업·창업도전형 3년, 사회서비스형 5년, 근로준비형 1년(필요 시 1년 연장, 최대 2년) — 자활준비형은 기존 잔여기간으로 계산.';
+  if(!d || !d.type || !d.date) return base;
+  if(group(d.type) === '자립도전형' && d.move !== DEFER && d.date >= '2027-01-01') return '<b>참여기간 3년 새로 부여: ' + esc(d.date) + ' ~ ' + esc(addDays(addMonths(d.date, 36), -1)) + '</b> (세부추진계획 — 자립도전형 ’27년 배치). 사업단 참여 제한기간 3년.';
+  if(d.move === DEFER) return '이동 유예라 참여기간은 <b>기존 잔여기간</b>으로 계산해요(세부추진계획).';
+  if(group(d.type) === '자립도전형') return '’27.1.1. 전 배치예요. 세부추진계획은 <b>’27년부터</b> 자립도전형 배치 시 3년을 새로 준다고 해서, 이 배치일로는 새로 부여되지 않을 수 있어요 — ’27년 재확인·배치 때 다시 보세요.';
+  return '참여기간은 <b>기존 잔여기간</b>으로 계산해요(자활준비형). 사업단 참여 제한기간: ' + (d.type === '사회서비스형' ? '사회서비스형 5년' : (d.type === '근로준비형' ? '근로준비형 1년(필요 시 1년 연장, 최대 2년)' : '3년')) + '(세부추진계획).';
 }
 function closeEd(){ $('ov').classList.remove('on'); EP = null; renderList(); }
 $('edClose').onclick = function(){ if(EP && !(cur(EP).dec && cur(EP).dec.type)){ readEd(); save(); } closeEd(); };
@@ -549,13 +576,13 @@ function blankForm(codes, title, withRefs){
 function resultPage(p){
   var r = cur(p), s = score(r.ans), rec = recOf(r);
   var h = '<div class="pp">' + head('사례회의 자료 — 자립역량·환경 확인 결과') + '<p><b>' + esc(p.name) + '</b> (' + esc(p.birth) + ') · ' + esc(p.team) + ' · ' + esc(p.gubun) + ' · ' + r.n + '회차 · 확인일 ' + esc(r.date) + ' · 희망 ' + esc(r.hope || '-') + '</p>';
-  h += '<p style="font-size:13pt">총점 <b>' + (s.total == null ? '-' : s.total) + '</b>점 → <b>' + esc(rec || '-') + '</b>' + (s.border ? ' (경계점수 ' + s.border + ')' : '') + '</p>';
+  h += '<p style="font-size:13pt">총점 <b>' + (s.total == null ? '-' : s.total) + '</b>점 → <b>' + esc(rec || '-') + '</b>' + (s.border ? ' (' + s.border + ' — 세부추진계획 기준)' : '') + '</p>';
   h += '<table><tr>' + AREAS.map(function(k){ return '<th>' + esc(k) + '</th>'; }).join('') + '</tr><tr>' + AREAS.map(function(k){ return '<td>' + (s.areas[k] == null ? '-' : s.areas[k]) + ' / ' + s.full[k] + '</td>'; }).join('') + '</tr></table>';
   h += '<table style="margin-top:6px"><tr><th>문항</th><th>주체</th><th>점</th><th>선택 내용</th></tr>' + DEFS.core.map(function(q){ var v = +r.ans[q.code] || 0; return '<tr><td>' + q.code + ' ' + esc(q.name) + '</td><td>' + esc(q.who) + '</td><td>' + (v || '-') + '</td><td>' + (v ? esc(q.opts[v-1]) : '') + '</td></tr>'; }).join('') + '</table>';
   h += '<table style="margin-top:6px"><tr><th>참고지표</th><th>확인결과</th><th>관련 사항</th></tr>' + DEFS.refs.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + esc((r.ref||{})[x.code] || '-') + '</td><td>' + esc((r.refnote||{})[x.code] || '') + '</td></tr>'; }).join('') + '</table>';
   h += '<p>체험 사업단: ' + esc(r.trial || '-') + ' · 담당자 의견: ' + esc(r.opinion || '') + '</p>';
   var d = r.dec || {};
-  h += '<table><tr><th>배치 유형</th><td>' + esc(d.type || '') + '</td><th>배치 사업단</th><td>' + esc(d.team || '') + '</td></tr><tr><th>배치일</th><td>' + esc(d.date || '') + '</td><th>이동 동의</th><td>' + esc(d.move || '□ 동의 □ 미동의(이동유예)') + '</td></tr><tr><th>사례회의일·참석</th><td colspan="3">' + esc((d.meet || '') + ' ' + (d.att || '')) + (d.chief ? ' (센터장 참석)' : '') + '</td></tr><tr><th>사유·지원계획</th><td colspan="3" style="height:40px">' + esc(d.note || '') + '</td></tr></table></div>';
+  h += '<table><tr><th>배치 유형</th><td>' + esc(d.type || '') + '</td><th>배치 사업단</th><td>' + esc(d.team || '') + '</td></tr><tr><th>배치일</th><td>' + esc(d.date || '') + '</td><th>이동 동의</th><td>' + esc(d.move || '□ 동의 □ 미동의(이동유예)') + '</td></tr><tr><th>사례회의일·참석</th><td colspan="3">' + esc((d.meet || '') + ' ' + (d.att || '')) + (d.chief ? ' (센터장 참석)' : '') + '</td></tr><tr><th>사유·지원계획</th><td colspan="3" style="height:40px">' + esc(d.note || '') + '</td></tr></table>' + (d.type ? '<p style="margin:4px 0 0">' + periodNote(d) + '</p>' : '') + '</div>';
   return h;
 }
 function printPages(list){ $('print').innerHTML = list.map(resultPage).join(''); window.print(); }
