@@ -40,6 +40,7 @@ h1{margin:2px 0 12px;font-size:28px;line-height:1.25}
 .tabs button.on{background:var(--surface);color:var(--text);position:relative;top:1.5px}
 .tabs .n{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:12px}
 .tabs .n[hidden]{display:none}
+.resp{color:#b00020;font-size:13px;border-left:3px solid #b00020;padding:4px 8px;background:#fff5f5}
 .stage{background:var(--surface);border:1.5px solid var(--line);border-radius:0 16px 16px 16px;padding:18px}
 .tabsec{display:none}.tabsec.on{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -270,7 +271,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <div class="row"><select id="f3Who"><option value="todo">아직 확인표를 시작하지 않은 사람</option><option value="all">명단 전체</option><option value="blank">빈 동의서 1장</option></select><button class="btn pri" id="f3Go">인쇄</button></div></div>
       <div class="card" id="f10Box" hidden style="margin-top:12px"><h3>서식10 자활장벽 완화 프로그램 서비스 제공 확인서</h3><p>근로준비형 참여자가 외부 기관(정신건강복지센터 등)에서 받은 상담·치료를 근무시간으로 인정받을 때 증빙(매뉴얼 p.30·34). 수혜자에 참여자 이름을 넣어 인쇄해요. 제공기관이 자체 양식을 쓰면 이 내용이 다 들어 있으면 돼요.</p>
         <div class="row"><select id="f10Who"><option value="gr">근로준비형으로 배치된 사람</option><option value="blank">빈 확인서 1장</option></select><button class="btn pri" id="f10Go">인쇄</button></div></div>
-      <div class="card" id="f11Box" hidden style="margin-top:12px"><h3>서식4·서식11 「확인 및 배치 주요 특이사항」 문안</h3><p>서식4(매월)는 그 달, 서식11(종료 후 1개월 안)은 한 해 전체로 만들어요.</p>
+      <div class="card" id="f11Box" hidden style="margin-top:12px"><h3>서식4·서식11 「확인 및 배치 주요 특이사항」 문안</h3><p>서식4(매월)는 그 달, 서식11(종료 후 1개월 안)은 한 해 전체로 만들어요.</p><p class="resp">⚠ 만들어지는 것은 <b>초안</b>입니다. 제출 전 반드시 담당자·센터장이 원자료와 대조해 확인하세요. 【직접 입력】·【확인 필요】 표시가 남아 있으면 제출하지 마세요. <b>사용 여부와 제출 내용의 책임은 사용자(작성 기관)에게 있습니다.</b></p>
         <div class="row"><select id="f11Rng"><option value="m">이번 달(서식4)</option><option value="y">시범사업 한 해 전체(서식11)</option></select><button class="btn pri" id="f11Go">문안 만들기</button></div><textarea id="f11Out" readonly hidden style="min-height:180px;margin-top:8px"></textarea></div>
     </section>
 
@@ -279,7 +280,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <div class="card"><h3>참여자용 빈 확인표</h3><p>참여자 6문항(Q1~Q6)을 종이로 받을 때. 이름 칸이 비어 있어요.</p><button class="btn pri" id="pBlankP">인쇄</button></div>
         <div class="card"><h3>담당자·사례관리팀용 빈 확인표</h3><p>담당자 3문항(Q7~Q9)·사례관리팀 6문항(Q10~Q15)과 참고지표 7항목.</p><button class="btn pri" id="pBlankS">인쇄</button></div>
         <div class="card"><h3>사례회의 결과지 (1인 1장)</h3><p>점수 완료·배치 전인 사람 전체. 영역별 점수·문항·참고지표·결정 칸.</p><button class="btn pri" id="pMeet">인쇄</button></div>
-        <div class="card"><h3>운영현황보고서(서식4) 특이사항 문안</h3><p>그 달에 확정한 배치 중 <b>점수 유형과 다르게 배치</b>(이동 유예 등)·<b>재확인으로 유형이 바뀐 사람</b>의 사유와 <b>사례회의 목록</b>을 서식4에 옮겨 적을 글로 만들어요. 이름은 넣지 않아요.</p><div class="row"><input type="month" id="r4Month" style="width:160px"><button class="btn pri" id="r4Go">문안 만들기</button></div><textarea id="r4Out" readonly hidden style="min-height:180px;margin-top:8px"></textarea><div class="row"><button class="btn" id="r4Copy" hidden>복사</button></div></div>
+        <div class="card"><h3>운영현황보고서(서식4) 특이사항 문안</h3><p class="resp">⚠ 초안입니다 — 제출 전 반드시 사람이 확인하세요. 사용 여부와 책임은 사용자(작성 기관)에게 있습니다.</p><p>그 달에 확정한 배치 중 <b>점수 유형과 다르게 배치</b>(이동 유예 등)·<b>재확인으로 유형이 바뀐 사람</b>의 사유와 <b>사례회의 목록</b>을 서식4에 옮겨 적을 글로 만들어요. 이름은 넣지 않아요.</p><div class="row"><input type="month" id="r4Month" style="width:160px"><button class="btn pri" id="r4Go">문안 만들기</button></div><textarea id="r4Out" readonly hidden style="min-height:180px;margin-top:8px"></textarea><div class="row"><button class="btn" id="r4Copy" hidden>복사</button></div></div>
         <div class="card"><h3>자활정보시스템 입력용 표</h3><p>문항별 원점수(1~5)·영역 점수·총점·유형을 한 줄에 1명. 엑셀로 열립니다(CSV).</p><button class="btn pri" id="xCsv">엑셀(CSV) 저장</button><details class="help"><summary>참고지표 값도 넣을까요?</summary><label><input type="checkbox" id="xRef"> 참고지표 포함(범죄경력·신용채무 등 민감정보가 들어갑니다)</label></details></div>
       </div>
     </section>
@@ -316,7 +317,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <li><b>구글폼으로 받는 기관</b> — [구글폼 응답] 탭에 폼 만들기 스크립트와 절차가 있어요. 응답 파일을 불러오면 참여자 문항(Q1~Q6)이 자동으로 채워집니다.</li>
         <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요. 매월 말까지 입력해야 운영현황보고에 반영돼요.</li>
         <li><b>[매뉴얼·서식] 탭</b> — 2차 매뉴얼 내용을 낱말로 찾아보고(쪽수 표시), 주요 일정과 서식 1~12를 봅니다. 서식3 동의서·서식10 확인서는 이름을 넣어 인쇄, 서식4·11 특이사항은 문안으로 만들어요.</li>
-        <li><b>누구를 확인하나요?</b>(2차 매뉴얼 p.7) — <b>1차 시범사업 참여기관</b>: 신규 참여자 + 기존 참여자 중 재확인 주기가 된 사람·사례관리팀이 재확인이 필요하다고 판단한 사람. <b>1차 미참여기관</b>: 신규·기존 참여자 전체. 신규 참여자는 게이트웨이 종료 후 IAP/ISP 수립 때(배치 전) 확인하고, 참고지표는 게이트웨이 초기상담 때 확인해요.</li>
+        <li><b>누구를 확인하나요?</b>(2차 매뉴얼 p.7) — <b>1차 시범사업 참여기관</b>: 신규 참여자 + 기존 참여자 중 재확인 주기가 된 사람·사례관리팀이 재확인이 필요하다고 판단한 사람. <b>1차 미참여기관</b>: 신규·기존 참여자 전체. <b style="color:#b00020">권장: 1차 참여기관도 연속참여자까지 전원 확인</b> — 2차 확인표(15문항)가 1차와 달라졌으니, 모두 새 확인표로 다시 확인해야 한 기준으로 비교·배치할 수 있어요(매뉴얼 기준은 최소 범위). 신규 참여자는 게이트웨이 종료 후 IAP/ISP 수립 때(배치 전) 확인하고, 참고지표는 게이트웨이 초기상담 때 확인해요.</li>
         <li><b>사례회의</b>(p.9) — 센터장 참석 필수 + 사례관리팀(실장·자활사례관리사·게이트웨이 전담관리자 등) + 사업단 담당 팀장. 핵심·참고지표 확인 뒤, 배치 전에 엽니다.</li>
         <li><b>운영현황보고서(서식4)</b>(p.40) — 매월 첫째 주 금요일까지 시·군·구에 제출. 배치 비율 등은 자활정보시스템에서 뽑으니, 센터는 「확인·배치 주요 특이사항」과 「사례회의 운영 현황」을 씁니다 → [인쇄·내보내기]의 <b>서식4 특이사항 문안</b>.</li>
       </ol>
@@ -650,7 +651,7 @@ function csvCell(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '
 var YN = {'동의':'Y', '미동의':'N', '미동의(이동유예)':'N'};
 /* ── 매뉴얼·서식 탭 (2차 시범사업 운영 매뉴얼 2026.12.21. 요약 — 쪽수는 본문 쪽) ── */
 var MAN = [
- {c:'확인', t:'누구를 확인하나요 (확인 대상)', p:'7', b:'<b>1차 시범사업 참여기관</b>: ① 신규 참여자 ② 기존 참여자 중 재확인 주기가 된 사람(자활준비형 의무 재확인)·사례관리팀이 재확인이 필요하다고 판단한 사람(사업단 적응도, 자립역량·환경 변화 등). <b>1차 미참여기관</b>: 신규·기존 참여자 전체. 확인 도구는 서식2 확인표 개정안.'},
+ {c:'확인', t:'누구를 확인하나요 (확인 대상)', p:'7', b:'<b>1차 시범사업 참여기관</b>: ① 신규 참여자 ② 기존 참여자 중 재확인 주기가 된 사람(자활준비형 의무 재확인)·사례관리팀이 재확인이 필요하다고 판단한 사람(사업단 적응도, 자립역량·환경 변화 등). <b>1차 미참여기관</b>: 신규·기존 참여자 전체. 확인 도구는 서식2 확인표 개정안. <b>이 도구의 권장</b>: 확인표가 바뀌었으므로 1차 참여기관도 연속참여자까지 전원 새 확인표로 확인(매뉴얼 기준은 최소 범위).'},
  {c:'확인', t:'확인 순서: 참고지표 → 핵심지표 → 사례회의', p:'8', b:'① 참고지표 7항목(신규는 게이트웨이 초기상담 때, 초기 기본면접기록지 활용) ② 핵심지표 15문항(신규는 게이트웨이 종료 후 IAP/ISP 수립 때·배치 전, 게이트웨이 중도 종결자는 제외) ③ 사례관리팀 사례회의로 최종 사업단 결정.'},
  {c:'확인', t:'핵심지표 4영역 15문항 · 100점 · 누가 확인', p:'8', b:'근로역량(건강상태) 20점 — 참여자 / 자활의지: 자활심리 20점 — 참여자, 자활태도 10점 — 사례관리담당자 / 자활가능성 30점 — 사례관리팀 / 자활환경(자활장벽) 20점 — 사례관리팀. 이 도구: Q1~Q6 참여자, Q7~Q9 담당자, Q10~Q15 사례관리팀.'},
  {c:'확인', t:'참고지표 7항목 — 점수에 안 들어감', p:'8·10', b:'장애요인: 연령·학력(문해력)·신용채무·범죄경력 / 직무적합: 자격증·근로경력·정보활용역량(참여자 자기보고). 배치 조정·서비스 연계 참고자료. 연령은 숫자가 아니라 배정 사업단 직무 요구와 대비, 학력은 최종학력이 아니라 문해력, 범죄경력은 직무 관련성과 법령상 취업 제한 기준.'},
@@ -762,7 +763,7 @@ $('f10Go').onclick = function(){
   if(!list.length){ alert('근로준비형으로 배치된 사람이 없어요.'); return; }
   $('print').innerHTML = list.map(form10).join(''); window.print();
 };
-$('f11Go').onclick = function(){ var y = $('f11Rng').value === 'y'; var t = report4(y ? (S.settings.cut || '2027-12-31').slice(0,4) : today().slice(0,7)); if(y) t = t.replace('운영현황보고서(서식4)', '최종결과보고서(서식11)').replace('□ 자립역량·환경 확인 및 사업단 배치 현황', '□ 자립역량·환경 확인 및 사업단 배치 결과'); $('f11Out').value = t; $('f11Out').hidden = false; };
+$('f11Go').onclick = function(){ var y = $('f11Rng').value === 'y'; var t = draft4(y ? (S.settings.cut || '2027-12-31').slice(0,4) : today().slice(0,7)); if(t == null) return; if(y) t = t.replace('운영현황보고서(서식4)', '최종결과보고서(서식11)').replace('□ 자립역량·환경 확인 및 사업단 배치 현황', '□ 자립역량·환경 확인 및 사업단 배치 결과'); $('f11Out').value = t; $('f11Out').hidden = false; };
 renderMan();
 
 /* 서식4(2차 매뉴얼 p.40·서식 p.81) 「확인 및 배치 주요 특이사항」「사례회의 운영 현황」 문안 — 이름 없이 */
@@ -806,6 +807,39 @@ function report4(ym){
   rest4(L, ym);
   return L.join('\n');
 }
+var TODO = '【직접 입력】', CHK = '【확인 필요】';
+var RESP = ['※※ 반드시 읽어 주세요 ※※', '이 문안은 도구에 넣은 기록으로 자동으로 만든 「초안」입니다. 그대로 제출하는 서류가 아닙니다.',
+  '제출 전에 담당자와 센터장이 원자료(자활정보시스템·사례회의록·회계장부)와 대조해 직접 확인해야 합니다.',
+  TODO + '은 사람이 채워야 할 곳, ' + CHK + '은 도구 값이 맞는지 사람이 확인해야 할 곳입니다. 두 표시가 남아 있으면 제출하지 마세요.',
+  '이 초안을 사용할지 여부와 제출 내용의 정확성에 대한 책임은 사용자(작성 기관)에게 있습니다.'];
+function draft4(ym){
+  if(!confirm('【제출 전 반드시 읽어 주세요】\n\n· 만들어지는 것은 「초안」입니다. 그대로 제출하는 서류가 아닙니다.\n· 제출 전 담당자·센터장이 원자료(자활정보시스템·사례회의록·회계장부)와 대조해 확인해야 합니다.\n· 【직접 입력】·【확인 필요】 표시가 남아 있으면 제출하지 마세요.\n· 이 초안의 사용 여부와 제출 내용의 책임은 사용자(작성 기관)에게 있습니다.\n\n이해했고 직접 확인하겠습니다 → [확인]')) return null;
+  var t = report4(ym);
+  t = t.replace(/(: |\) )$/gm, '$1' + TODO).replace(/장소: $/gm, '장소: ' + TODO).replace(/____원/g, TODO + '원').replace(/\(미기록\)/g, TODO)
+       .replace(' ❍ 확인 및 배치 주요 특이사항', ' ❍ 확인 및 배치 주요 특이사항 ' + CHK + '(사례회의록·자정시 입력과 대조)')
+       .replace(/( ❍ \[총괄\][^\n]*)/, '$1 ' + CHK + '(실제 운영 사업단과 대조)')
+       .replace(/( ❍ \(취업도전형\)[^\n]*)/, '$1 ' + CHK)
+       .replace(/( ○ [0-9-]+ 재확인 도래[^\n]*)/, '$1 ' + CHK)
+       .replace(/(센터장 참석 미기록 있음)/g, '$1 ' + CHK + '(센터장 참석 필수, 회의록 확인)');
+  var need = [], chk = [], annual = ym.length === 4, mo = annual ? 12 : +ym.slice(5,7);
+  if(!lines(S.settings.teams).length) need.push('설정 탭 「사업단 목록」이 비어 있어요 — 사업단 개편 현황(개수)을 채울 수 없어요.');
+  if((annual || mo === 1) && !lines(S.settings.staff).length) need.push('설정 탭 「사업 수행 인력」이 비어 있어요(3번 — 1월·연간 필수).');
+  if(/이 달 사례회의 기록 없음/.test(t)) need.push('이 기간 확정 기록이 없어요 — 사례회의를 했다면 확정 기록을 넣으세요.');
+  chk.push('배치 인원·비율은 자활정보시스템 일괄 추출값이 공식 — 이 문안 수치는 참고용.');
+  chk.push('다르게 배치·재배치 사유가 사례회의록과 같은지, 센터장 참석 여부.');
+  chk.push('제출 문서에 참여자 이름이 없는지(개인정보).');
+  if(annual || mo % 3 === 0) chk.push('분기 항목(2번 인센티브·4번 예산 집행·5번 보장기관 지원) 작성 — 예산은 회계장부와 대조.');
+  var nT = t.split(TODO).length - 1, nC = t.split(CHK).length - 1;
+  var head = RESP.concat(['=' .repeat(56)]).join('\n');
+  var tail = ['', '=' .repeat(56), '【제출 전 확인표】',
+    '[A. 꼭 필요한 자료 ' + need.length + '건]'].concat(need.length ? need.map(function(x, i){ return ' ☐ ' + (i + 1) + '. ' + x; }) : [' (없음)'],
+    ['[B. 사람이 확인할 것 ' + chk.length + '건]'], chk.map(function(x, i){ return ' ☐ ' + (i + 1) + '. ' + x; }),
+    ['[C. 문서 안 표시] ' + TODO + ' ' + nT + '곳 · ' + CHK + ' ' + nC + '곳 — 모두 지운 뒤 제출',
+     '확인한 사람: 담당자 ________ (날짜 ____)  센터장 ________ (날짜 ____)',
+     '※ 이 초안의 사용 여부와 제출 내용의 책임은 사용자(작성 기관)에게 있습니다.']).join('\n');
+  alert('초안을 만들었어요.\n\n꼭 필요한 자료 ' + need.length + '건 · 확인할 것 ' + chk.length + '건\n' + TODO + ' ' + nT + '곳 · ' + CHK + ' ' + nC + '곳\n\n문안 맨 아래 「제출 전 확인표」를 하나씩 확인하세요.\n사용 여부와 책임은 사용자에게 있습니다.');
+  return '=' .repeat(56) + '\n' + head + '\n' + t + tail;
+}
 function lines(t){ return String(t || '').split(/\n/).map(function(x){ return x.split('/').map(function(y){ return y.trim(); }); }).filter(function(a){ return a[0]; }); }
 function rest4(L, ym){
   var annual = ym.length === 4, mo = annual ? 12 : +ym.slice(5,7), q = annual || mo % 3 === 0;
@@ -845,7 +879,7 @@ function rest4(L, ym){
   L.push('6. 사업 추진 애로사항 및 개선 제안사항: ');
 }
 $('r4Month').value = today().slice(0,7);
-$('r4Go').onclick = function(){ var ym = $('r4Month').value || today().slice(0,7); $('r4Out').value = report4(ym); $('r4Out').hidden = false; $('r4Copy').hidden = false; };
+$('r4Go').onclick = function(){ var ym = $('r4Month').value || today().slice(0,7); var t = draft4(ym); if(t == null) return; $('r4Out').value = t; $('r4Out').hidden = false; $('r4Copy').hidden = false; };
 $('r4Copy').onclick = function(){ $('r4Out').select(); try{ navigator.clipboard.writeText($('r4Out').value); }catch(e){ document.execCommand('copy'); } $('r4Copy').textContent = '복사했어요'; setTimeout(function(){ $('r4Copy').textContent = '복사'; }, 1500); };
 $('xCsv').onclick = function(){
   var withRef = $('xRef').checked;
