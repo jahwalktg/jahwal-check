@@ -292,6 +292,12 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <label class="f">사회서비스형 이후 재확인(개월)<input type="text" id="sSoc"></label>
         <label class="f">근로준비형 재확인(개월)<input type="text" id="sGr"></label>
       </div>
+      <h3 style="margin:18px 0 4px">제출서류(서식4·11)용 — 한 번만 적어 두기</h3>
+      <p class="note">적어 두면 [인쇄·내보내기]·[매뉴얼·서식]의 서식4·11 문안에 사업단 개편 현황(개수)·사업 수행 인력 표가 채워집니다. 이름은 이 브라우저에만 저장됩니다.</p>
+      <div class="grid2">
+        <label class="f">사업단 목록 — 한 줄에 하나: 사업단명 / 개편유형 / 전환·신설 / 기존 유형<textarea id="sTeams" rows="6" placeholder="청소달인 / 취업도전형 / 전환 / 시장진입형&#10;돌봄나눔 / 사회서비스형 / 신설"></textarea></label>
+        <label class="f">사업 수행 인력 — 한 줄에 한 명: 이름 / 소속·직위 / 역할<textarea id="sStaff" rows="6" placeholder="홍길동 / 센터장 / 사업 및 사례관리 슈퍼바이저"></textarea></label>
+      </div>
       <div class="row" style="margin-top:10px"><button class="btn pri" id="sSave">설정 저장</button><span class="note" id="sNote"></span></div>
       <h3 style="margin:22px 0 6px">백업</h3>
       <p class="note" style="margin-top:0">자료는 이 브라우저에만 있어요. 브라우저 기록 지우기·PC 교체 때 사라질 수 있으니 <b>주 1회 이상 백업 파일</b>을 저장하세요. 백업 파일에는 참여자 이름·점수·참고지표가 들어 있으니 기관 보관 기준에 맞게 다루세요.</p>
@@ -797,7 +803,46 @@ function report4(ym){
     L.push('   - (회의 내용) 자립역량·환경 확인 결과 검토 및 사업단 배치 결정 ' + m.n + '명' + (Object.keys(m.acts).length ? ' · 참고지표 조치 ' + Object.keys(m.acts).map(function(a){ return a + ' ' + m.acts[a]; }).join(', ') : ''));
   });
   L.push(' ❍ (운영 결과 사후조치 사항) ');
+  rest4(L, ym);
   return L.join('\n');
+}
+function lines(t){ return String(t || '').split(/\n/).map(function(x){ return x.split('/').map(function(y){ return y.trim(); }); }).filter(function(a){ return a[0]; }); }
+function rest4(L, ym){
+  var annual = ym.length === 4, mo = annual ? 12 : +ym.slice(5,7), q = annual || mo % 3 === 0;
+  var tm = lines(S.settings.teams), ty = ['창업도전형','취업도전형','사회서비스형','근로준비형'];
+  var cnt = function(f){ return ty.map(function(t){ return t + ' ' + tm.filter(function(a){ return a[1] === t && f(a); }).length + '개'; }).join(', '); };
+  var conv = function(a){ return /전환/.test(a[2] || ''); }, nw = function(a){ return /신설/.test(a[2] || ''); };
+  L.push('');
+  L.push('□ 사업단 개편 운영 ' + (annual ? '결과' : '현황') + '  [붙임 엑셀: 사업단 세부운영' + (annual ? '결과' : '현황') + ']');
+  if(!tm.length){ L.push(' ❍ (설정 탭 「사업단 목록」을 적으면 개수가 채워집니다)'); }
+  else {
+    L.push(' ❍ [총괄] 맞춤형 사업단 운영 : 총 ' + tm.length + '개 — ' + cnt(function(){ return true; }));
+    L.push(' ❍ [기존] 기존 사업단 개편 : 총 ' + tm.filter(conv).length + '개 전환 — ' + cnt(conv));
+    tm.filter(conv).forEach(function(a){ L.push('   · ' + a[0] + ' : ' + (a[3] || '기존 유형?') + ' → ' + a[1] + ' / 전환 사유: '); });
+    L.push(' ❍ [신설] 신규 사업단 신설 : 총 ' + tm.filter(nw).length + '개 — ' + cnt(nw));
+  }
+  L.push(' ❍ 사업단 운영상 주요 특이사항: ');
+  L.push('');
+  L.push('2. 참여자 인센티브 지원 ' + (q ? '' : '— 분기(3·6·9·12월)에만 작성'));
+  if(q){ L.push(' □ 사업단 매출액 관리(자립도전형 / 자활준비형): '); L.push(' □ 사업단 유형별 인센티브 세부 지원(취업·창업·사회서비스·근로준비): '); }
+  L.push('');
+  L.push('3. 사업 수행 인력 ' + (annual || mo === 1 ? '' : '— 1월·변동 시에만 작성'));
+  var st = lines(S.settings.staff);
+  if(st.length) st.forEach(function(a){ L.push('   ' + a[0] + ' | ' + (a[1] || '') + ' | ' + (a[2] || '')); });
+  else L.push('   (설정 탭 「사업 수행 인력」을 적으면 표가 채워집니다)');
+  var nj = 0, ng = 0; S.people.forEach(function(p){ var I = info(p); if(I.placed && I.placed.type === '취업도전형') nj++; if(I.placed && I.placed.type === '근로준비형') ng++; });
+  L.push(' ❍ (취업도전형) 이 도구 기준 취업도전형 ' + nj + '명 → 전담관리자 추가 ' + (nj < 10 ? 0 : nj < 25 ? 1 : 2) + '명 가능(10명 이상 1인, 25명 이상 최대 2인, 매뉴얼 p.21)');
+  if(ng) L.push(' ❍ (근로준비형) ' + ng + '명 — 게이트웨이 전담관리자 1인 추가·신규 배치 가능(매뉴얼 p.31)');
+  L.push('');
+  L.push('4. 자립도전형 지원 사업비 예산 집행' + (q ? ' : 집행예산 ____원 / 산출내역(서식12 현금출납부 세목별 합계)' : ' — 분기에만 작성'));
+  L.push('5. 보장기관 지원 ' + (q ? ': ' : '— 분기에만 작성'));
+  if(!annual){
+    var y = +ym.slice(0,4), nx = (mo === 12 ? (y + 1) + '-01' : y + '-' + ('0' + (mo + 1)).slice(-2)), due = {}, nd = 0;
+    S.people.forEach(function(p){ var I = info(p); if(I.next && I.next.indexOf(nx) === 0){ nd++; due[I.placed.type] = (due[I.placed.type] || 0) + 1; } });
+    L.push('5. 향후 추진 일정');
+    L.push(' ○ ' + nx + ' 재확인 도래 ' + nd + '명' + (nd ? '(' + Object.keys(due).map(function(k){ return k + ' ' + due[k]; }).join(', ') + ')' : '') + ' — 자립역량·환경 재확인 및 필요 시 재배치 예정');
+  }
+  L.push('6. 사업 추진 애로사항 및 개선 제안사항: ');
 }
 $('r4Month').value = today().slice(0,7);
 $('r4Go').onclick = function(){ var ym = $('r4Month').value || today().slice(0,7); $('r4Out').value = report4(ym); $('r4Out').hidden = false; $('r4Copy').hidden = false; };
@@ -833,8 +878,8 @@ $('bLoad').onchange = function(e){
   rd.readAsText(f, 'utf-8');
 };
 $('bWipe').onclick = function(){ if(demoBlock()) return; if(confirm('이 브라우저에 저장된 참여자 자료를 모두 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.') && confirm('정말 지울까요?')){ S = blank(); save(); loadSettings(); renderList(); $('bNote').textContent = '모두 지웠어요.'; } };
-function loadSettings(){ $('sCenter').value = S.center || ''; $('sCut').value = S.settings.cut; $('sSoc1').value = S.settings.soc1; $('sSoc').value = S.settings.soc; $('sGr').value = S.settings.gr; }
-$('sSave').onclick = function(){ if(demoBlock()) return; S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
+function loadSettings(){ $('sTeams').value = S.settings.teams || ''; $('sStaff').value = S.settings.staff || ''; $('sCenter').value = S.center || ''; $('sCut').value = S.settings.cut; $('sSoc1').value = S.settings.soc1; $('sSoc').value = S.settings.soc; $('sGr').value = S.settings.gr; }
+$('sSave').onclick = function(){ if(demoBlock()) return; S.center = $('sCenter').value.trim(); S.settings = {cut:$('sCut').value || '2027-12-31', soc1:+$('sSoc1').value || 6, soc:+$('sSoc').value || 12, gr:+$('sGr').value || 6, teams:$('sTeams').value.trim(), staff:$('sStaff').value.trim()}; save(); renderList(); $('sNote').textContent = '저장했어요.'; };
 
 /* ── 구글폼 응답 ── */
 var QKW = {Q1:'신체적 건강 상태는', Q2:'장애로 인한 작업', Q3:'마음만 먹으면', Q4:'경제적 자활을 이룰', Q5:'내 강점', Q6:'목표를 실현하는'};
