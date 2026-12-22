@@ -228,6 +228,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <div class="row"><button class="btn pri" id="pasteGo">붙여넣은 명단 추가</button><span class="note" id="pasteNote"></span></div>
       </div>
       <datalist id="teamList"></datalist>
+      <p class="plain" id="bkWarn" hidden></p>
       <div class="row" style="margin-top:14px">
         <input type="text" id="q" placeholder="이름·사업단 찾기" style="width:200px">
         <select id="fStat"><option value="">전체</option><option value="todo">확인 전·입력 중</option><option value="done">점수 완료·배치 전</option><option value="placed">배치 완료</option><option value="defer">이동 유예</option></select>
@@ -371,6 +372,9 @@ var S;
 function blank(){ return {v:1, center:'', settings:{cut:'2027-12-31', soc1:6, soc:12, gr:6}, people:[]}; }
 function load(){ try{ var t = localStorage.getItem(KEY); S = t ? JSON.parse(t) : blank(); }catch(e){ S = blank(); } if(!S.settings) S.settings = blank().settings; }
 var DEMO = false;   // 가상 예시·시연 중: 화면만 바뀌고 브라우저에 저장하지 않음(내 자료 보호)
+function bkWarn(){ var el = $('bkWarn'); if(!el) return; var last = ''; try{ last = localStorage.getItem(KEY + '.bk') || ''; }catch(e){}
+  var days = last ? -daysTo(last) : null, show = !DEMO && S.people.length > 0 && (days === null || days >= 7);
+  el.hidden = !show; if(show) el.innerHTML = '<b>백업을 해 두세요.</b> ' + (days === null ? '이 브라우저에서 아직 백업 파일을 저장한 적이 없어요.' : '마지막 백업이 ' + days + '일 전(' + esc(last) + ')이에요.') + ' 자료는 이 브라우저에만 있어서 방문 기록을 지우거나 PC를 바꾸면 사라져요 — [설정·백업] 탭에서 <b>백업 파일 저장</b>을 눌러 주세요.'; }
 function save(){ if(DEMO) return true; try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ alert('브라우저에 저장하지 못했어요. 저장 공간이 꽉 찼거나 저장이 막혀 있을 수 있어요. 백업 파일을 먼저 저장하세요.'); return false; } }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
@@ -408,7 +412,7 @@ function addDays(d, n){ var x = new Date(d+'T00:00:00'); x.setDate(x.getDate()+n
 function finalDue(){ return addMonths(S.settings.cut || '2027-12-31', -1); }
 /* 2차 매뉴얼 p.11: 가장 최근 확인일~최종 재확인 기한이 6개월 미만이면 최종 재확인 생략 가능 (예: 기한 11.30. → 6.1. 이후 확인했으면 생략 가능) */
 function finalSkipFrom(){ return addMonths(addDays(finalDue(), 1), -6); }
-function lastCheck(p){ var m = ''; p.rounds.forEach(function(x){ if(x.date && x.date > m) m = x.date; if(x.dec && x.dec.date && x.dec.date > m) m = x.dec.date; }); return m; }   // 시범사업 종료 1개월 전 최종 재확인(2차 매뉴얼)
+function lastCheck(p){ var m = ''; p.rounds.forEach(function(x){ if(x.date && x.date > m) m = x.date; }); if(!m) p.rounds.forEach(function(x){ if(x.dec && x.dec.date && x.dec.date > m) m = x.dec.date; }); return m; }   // 생략 판단은 「가장 최근 확인일」만(배치일 아님, 2차 매뉴얼 p.11) — 확인일이 하나도 없을 때만 배치일   // 시범사업 종료 1개월 전 최종 재확인(2차 매뉴얼)
 function daysTo(d){ return Math.round((new Date(d+'T00:00:00') - new Date(today()+'T00:00:00'))/864e5); }
 
 /* ── 한 사람 상태 ── */
@@ -420,7 +424,7 @@ function info(p){
   var next = '', basis = '';
   if(placed && placed.date){
     if(placed.type === '근로준비형'){ next = addMonths(placed.date, +S.settings.gr||6); basis = '근로준비형 ' + (S.settings.gr||6) + '개월'; }
-    else if(placed.type === '사회서비스형'){ var m = soc <= 1 ? (+S.settings.soc1||6) : (+S.settings.soc||12); next = addMonths(placed.date, m); basis = '사회서비스형 ' + (soc <= 1 ? '최초 ' : '') + m + '개월'; }
+    else if(placed.type === '사회서비스형'){ var first = soc <= 1 && !placed.socPrev; var m = first ? (+S.settings.soc1||6) : (+S.settings.soc||12); next = addMonths(placed.date, m); basis = '사회서비스형 ' + (first ? '최초 ' : '') + m + '개월' + (placed.socPrev && soc <= 1 ? '(1차 때 이미 사회서비스형)' : ''); }
     else { basis = '자립도전형 — 필요시(이의제기·부적응 등)'; }
     var fin = finalDue(), lc = lastCheck(p), skip = lc >= finalSkipFrom();
     if(placed.date < fin && (!next || next > fin)){
@@ -434,6 +438,7 @@ function info(p){
 /* ── 참여자 목록 ── */
 function teams(){ var t = {}; S.people.forEach(function(p){ if(p.team) t[p.team] = 1; }); return Object.keys(t).sort(); }
 function renderList(){
+  bkWarn();
   var q = $('q').value.trim(), f = $('fStat').value, h = '', n = 0;
   $('teamList').innerHTML = teams().map(function(t){ return '<option value="'+esc(t)+'">'; }).join('');
   S.people.forEach(function(p){
@@ -533,6 +538,7 @@ function drawEd(){
       (x.code === 'R4' ? '<p class="note" style="color:var(--red)">범죄경력은 민감정보예요. 수집 근거·동의가 정리되기 전에는 「확인불가」로 두고 죄명 등 상세는 적지 마세요.</p>' : '') + '</div></div>';
   });
   h += '<div class="grid2" style="margin-top:10px"><label class="f">체험 사업단(게이트웨이 관찰)<input type="text" id="eTrial" value="' + esc(r.trial||'') + '" placeholder="예: 청소달인, 돌봄나눔"></label></div>';
+  if(p.gubun === '기존') h += '<label class="f" style="margin-top:10px">사업단 팀장 의견 <span class="note" style="margin:0">— 기존 참여자는 팀장 의견을 반드시 반영해 평가해요(서식2 유의사항)</span><textarea id="eTeamOp"' + (lock ? ' disabled' : '') + '>' + esc(r.teamOp||'') + '</textarea></label>';
   h += '<label class="f" style="margin-top:10px">담당자 의견<textarea id="eOp">' + esc(r.opinion||'') + '</textarea></label>';
   h += '<div class="row" style="margin-top:10px">' + (lock ? '' : '<button class="btn pri" id="eSave">저장</button><span class="note" style="margin:0">고를 때마다 자동 저장돼요. 일부만 골라도 되고, 나중에 [확인표]를 누르면 이어서 입력합니다.</span>') + '<span class="sp"></span><button class="btn" id="eBack">목록으로</button></div><div class="msg" id="eMsg"></div>';
   // 사례회의 확정
@@ -546,9 +552,12 @@ function drawEd(){
       '<label class="f">배치 사업단<input type="text" id="dTeam" list="teamList" value="' + esc(d.team || p.team || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
       '<label class="f">배치일(재확인 기준일)<input type="date" id="dDate" value="' + esc(d.date || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
       '<label class="f">배정 동의(이동 동의)<select id="dMove"' + (lock ? ' disabled' : '') + '><option>동의</option>' + (defOk ? '<option' + (d.move === DEFER ? ' selected' : '') + '>' + DEFER + '</option>' : '') + '</select></label>' +
-      '<label class="f">사례회의일<input type="date" id="dMeet" value="' + esc(d.meet || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
+      '<label class="f">사례회의일 <b style="color:var(--red)">(필수)</b><input type="date" id="dMeet" value="' + esc(d.meet || '') + '"' + (lock ? ' disabled' : '') + '></label>' +
       '<label class="f">참석자<input type="text" id="dAtt" value="' + esc(d.att || '') + '" placeholder="센터장·사례관리팀·사업단 팀장"' + (lock ? ' disabled' : '') + '></label></div>' +
-      '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dChief"' + (d.chief ? ' checked' : '') + (lock ? ' disabled' : '') + '> 센터장 참석(안내문: 필수)</label>' +
+      '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dChief"' + (d.chief ? ' checked' : '') + (lock ? ' disabled' : '') + '> 센터장 참석(2차 매뉴얼 p.9: 필수)</label>' +
+      (defOk ? '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dSocPrev"' + (d.socPrev ? ' checked' : '') + (lock ? ' disabled' : '') + '> 1차 시범사업 때 이미 사회서비스형으로 배치됐던 사람(체크하면 재확인을 최초 6개월이 아니라 1년 주기로 계산 — 매뉴얼은 「최초 배치 후 6개월」이라고만 하니, 확실하지 않으면 비워 두세요)</label>' : '') +
+      '<p class="note" style="margin:6px 0 0">날짜 쓰임 — <b>확인일</b>(맨 위): 종료 전 최종 재확인 생략 판단 · <b>사례회의일</b>: 서식4·11 문안의 기간 · <b>배치일</b>: 재확인 주기(6개월·1년) 계산</p>' +
+      (defOk ? '<p class="note" style="margin:4px 0 0">「미동의(이동유예)」를 고르면 <b>배치 유형에는 점수 유형이 아니라 지금 일하는 사업단의 유형</b>을 고르세요.</p>' : '') +
       '<label class="f" style="margin-top:6px">참고지표 조치(자정시 「참고지표 확인결과 › 조치」)<select id="dAct"' + (lock ? ' disabled' : '') + '>' + REF_ACTS.map(function(o){ return '<option' + (o === (d.act || '해당없음') ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
       '<label class="f" style="margin-top:6px">조치 내용·사유·지원계획(자정시 「내용」에 옮겨 적을 글 — 유예·유형 내 조정·핵심지표 재확인·희망 미반영 때 필수)<textarea id="dNote"' + (lock ? ' disabled' : '') + '>' + esc(d.note || '') + '</textarea></label>' +
       '<p class="note" id="dPeriod">' + periodNote(d, p) + '</p>' +
@@ -573,7 +582,7 @@ function drawEd(){
 }
 function readEd(){
   var r = cur(EP); if(r.dec && r.dec.type) return;
-  r.date = $('eDate').value; r.writer = $('eWriter').value.trim(); r.agree = $('eAgree').value; r.hope = $('eHope').value; r.trial = $('eTrial').value.trim(); r.opinion = $('eOp').value;
+  r.date = $('eDate').value; r.writer = $('eWriter').value.trim(); r.agree = $('eAgree').value; r.hope = $('eHope').value; r.trial = $('eTrial').value.trim(); r.opinion = $('eOp').value; if($('eTeamOp')) r.teamOp = $('eTeamOp').value;
   DEFS.core.forEach(function(q){ var c = document.querySelector('input[name="' + q.code + '"]:checked'); if(c) r.ans[q.code] = +c.value; else delete r.ans[q.code]; var b = $('b_' + q.code); if(b) b.classList.toggle('miss', !c); });
   DEFS.refs.forEach(function(x){ var c = document.querySelector('input[name="' + x.code + '"]:checked'); if(c) r.ref[x.code] = c.value; var t = $('rn_' + x.code).value.trim(); if(t) r.refnote[x.code] = t; else delete r.refnote[x.code]; });
 }
@@ -592,12 +601,15 @@ function decide(){
   var r = cur(EP), s = score(r.ans), rec = recOf(r), t = $('dType').value, move = $('dMove').value, note = $('dNote').value.trim();
   if(!t) return msg('dMsg', '배치 유형을 고르세요.');
   if(!$('dDate').value) return msg('dMsg', '배치일을 넣으세요(재확인 기준일).');
-  var act = $('dAct').value;
+  var meet = $('dMeet').value, act = $('dAct').value;
+  if(!meet) return msg('dMsg', '사례회의일을 넣으세요 — 사례회의는 핵심·참고지표 확인 뒤, 배치 전에 꼭 여는 절차예요(2차 매뉴얼 p.9).');
   if((act === '유형 내 사업단 조정' || act === '핵심지표 재확인 필요') && !note) return msg('dMsg', '참고지표 조치 「' + act + '」는 사유와 사례회의 결과를 적어야 해요(안내문).');
   if(move === DEFER){
     if(EP.gubun !== '기존') return msg('dMsg', '이동 유예는 기존 참여자만 해당돼요.');
     if(!note) return msg('dMsg', '이동 미동의(유예) 사유를 적어 주세요.');
+    if(rec && rec !== HOPE_TBD && group(t) === group(rec)) return msg('dMsg', '고른 배치 유형이 점수 유형(' + rec + ')과 같아요. 이동 유예는 점수 유형으로 옮기지 않고 「지금 유형」에 남는 경우예요 — 지금 유형을 고르거나, 점수 유형대로 가면 「동의」로 기록하세요.');
   } else {
+    if(r.agree === '미동의' && EP.gubun !== '기존') return msg('dMsg', '신규 참여자의 확인 미동의는 2차 매뉴얼에 처리 규정이 없어요. 다시 상담해 동의를 받거나 시·군·구·개발원에 질의한 뒤 진행하세요(상담 내용은 「담당자 의견」에 적어 두세요).');
     if(r.agree === '미동의') return msg('dMsg', '확인 미동의자는 점수가 없어요. 기존 참여자라면 「미동의(이동유예)」로 현재 유형을 기록하세요.');
     if(s.total == null) return msg('dMsg', '15문항을 모두 골라야 확정할 수 있어요.');
     if(rec === HOPE_TBD) return msg('dMsg', '점수는 자립도전형(' + s.total + '점)이에요. 위 「희망 자활경로」를 취업 또는 창업으로 정한 뒤 확정하세요(취업 → 취업도전형, 창업 → 창업도전형).');
@@ -605,7 +617,11 @@ function decide(){
     if(group(t) !== group(rec)) return msg('dMsg', '점수 유형은 ' + rec + '(' + s.total + '점)이에요. 유형을 바꾸려면 핵심지표를 다시 확인해야 해요(참고지표만으로 유형 조정 불가). 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」를 고르세요.');
   }
   if(t === '근로준비형' && !confirm('근로준비형은 자활역량평가 70점 이상이면 참여할 수 없어요(2차 매뉴얼 p.30).\n자활정보시스템에서 이 참여자의 자활역량평가 점수가 70점 미만인지 확인했나요?')) return msg('dMsg', '자활역량평가 점수를 확인한 뒤 다시 확정하세요.');
-  r.dec = {type:t, team:$('dTeam').value.trim(), date:$('dDate').value, move:move, act:act, meet:$('dMeet').value, att:$('dAtt').value.trim(), chief:$('dChief').checked, note:note, rec:rec, total:s.total};
+  if(!$('dChief').checked && !confirm('센터장 참석이 체크되어 있지 않아요.\n사례회의는 센터장 참석이 필수예요(2차 매뉴얼 p.9).\n\n[취소] 돌아가서 체크하기 · [확인] 참석 기록 없이 저장')) return msg('dMsg', '센터장 참석을 확인한 뒤 다시 확정하세요.');
+  if(r.date && meet < r.date && !confirm('사례회의일(' + meet + ')이 확인일(' + r.date + ')보다 빨라요.\n사례회의는 확인을 마친 뒤에 열어요. 날짜를 확인하세요.\n\n[확인] 그대로 저장')) return msg('dMsg', '날짜를 확인하세요.');
+  if(meet > $('dDate').value && !confirm('사례회의일(' + meet + ')이 배치일(' + $('dDate').value + ')보다 늦어요.\n사례회의는 배치 전에 열어요. 날짜를 확인하세요.\n\n[확인] 그대로 저장')) return msg('dMsg', '날짜를 확인하세요.');
+  if(EP.gubun === '기존' && !(r.teamOp||'').trim() && !confirm('기존 참여자는 사업단 팀장 의견을 반드시 반영해 평가해요(서식2 유의사항).\n「사업단 팀장 의견」 칸이 비어 있어요 — 팀장 의견을 반영했나요?\n\n[취소] 돌아가서 적기 · [확인] 그대로 저장')) return msg('dMsg', '팀장 의견을 적은 뒤 다시 확정하세요.');
+  r.dec = {type:t, team:$('dTeam').value.trim(), date:$('dDate').value, move:move, act:act, socPrev: !!($('dSocPrev') && $('dSocPrev').checked), meet:$('dMeet').value, att:$('dAtt').value.trim(), chief:$('dChief').checked, note:note, rec:rec, total:s.total};
   save(); renderList(); drawEd();
   var I = info(EP); msg('dMsg', '확정했어요. 다음 재확인: ' + (I.next || (I.defer ? '유예 종료 ' + S.settings.cut : '필요시')) + (r.dec.chief ? '' : ' · 센터장 참석 기록이 비어 있어요'), true);
 }
@@ -646,7 +662,7 @@ function resultPage(p){
   h += '<table><tr>' + AREAS.map(function(k){ return '<th>' + esc(k) + '</th>'; }).join('') + '</tr><tr>' + AREAS.map(function(k){ return '<td>' + (s.areas[k] == null ? '-' : s.areas[k]) + ' / ' + s.full[k] + '</td>'; }).join('') + '</tr></table>';
   h += '<table style="margin-top:6px"><tr><th>문항</th><th>주체</th><th>점</th><th>선택 내용</th></tr>' + DEFS.core.map(function(q){ var v = +r.ans[q.code] || 0; return '<tr><td>' + q.code + ' ' + esc(q.name) + '</td><td>' + esc(q.who) + '</td><td>' + (v || '-') + '</td><td>' + (v ? esc(q.opts[v-1]) : '') + '</td></tr>'; }).join('') + '</table>';
   h += '<table style="margin-top:6px"><tr><th>참고지표</th><th>확인결과</th><th>관련 사항</th></tr>' + DEFS.refs.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + esc((r.ref||{})[x.code] || '-') + '</td><td>' + esc((r.refnote||{})[x.code] || '') + '</td></tr>'; }).join('') + '</table>';
-  h += '<p>체험 사업단: ' + esc(r.trial || '-') + ' · 담당자 의견: ' + esc(r.opinion || '') + '</p>';
+  h += '<p>체험 사업단: ' + esc(r.trial || '-') + ' · 담당자 의견: ' + esc(r.opinion || '') + (r.teamOp ? ' · 사업단 팀장 의견: ' + esc(r.teamOp) : '') + '</p>';
   var d = r.dec || {};
   h += '<table><tr><th>배치 유형</th><td>' + esc(d.type || '') + '</td><th>배치 사업단</th><td>' + esc(d.team || '') + '</td></tr><tr><th>배치일</th><td>' + esc(d.date || '') + '</td><th>배정(이동) 동의</th><td>' + esc(d.move || '□ 동의 □ 미동의(이동유예)') + '</td></tr><tr><th>참고지표 조치</th><td colspan="3">' + esc(d.act || '□ 해당없음 □ 배치유지+서비스 연계 □ 유형 내 사업단 조정 □ 핵심지표 재확인 필요') + '</td></tr><tr><th>사례회의일·참석</th><td colspan="3">' + esc((d.meet || '') + ' ' + (d.att || '')) + (d.chief ? ' (센터장 참석)' : '') + '</td></tr><tr><th>조치 내용·사유</th><td colspan="3" style="height:40px">' + esc(d.note || '') + '</td></tr></table>' + (d.type ? '<p style="margin:4px 0 0">' + periodNote(d) + '</p>' : '') + '</div>';
   return h;
@@ -825,7 +841,7 @@ var RESP = ['※※ 반드시 읽어 주세요 ※※', '이 문안은 도구에
   TODO + '은 사람이 채워야 할 곳, ' + CHK + '은 도구 값이 맞는지 사람이 확인해야 할 곳입니다. 두 표시가 남아 있으면 제출하지 마세요.',
   '이 초안을 사용할지 여부와 제출 내용의 정확성에 대한 책임은 사용자(작성 기관)에게 있습니다.'];
 function draft4(ym){
-  if(!confirm('【제출 전 반드시 읽어 주세요】\n\n· 만들어지는 것은 「초안」입니다. 그대로 제출하는 서류가 아닙니다.\n· 제출 전 담당자·센터장이 원자료(자활정보시스템·사례회의록·회계장부)와 대조해 확인해야 합니다.\n· 【직접 입력】·【확인 필요】 표시가 남아 있으면 제출하지 마세요.\n· 이 초안의 사용 여부와 제출 내용의 책임은 사용자(작성 기관)에게 있습니다.\n\n이해했고 직접 확인하겠습니다 → [확인]')) return null;
+  if(!confirm('【제출 전 반드시 읽어 주세요】\n\n· 만들어지는 것은 「초안」입니다. 그대로 제출하는 서류가 아닙니다.\n· 사업단 개수·인원·전담관리자 칸은 지나간 달 것이 아니라 「오늘」 기준 값입니다.\n· 제출 전 담당자·센터장이 원자료(자활정보시스템·사례회의록·회계장부)와 대조해 확인해야 합니다.\n· 【직접 입력】·【확인 필요】 표시가 남아 있으면 제출하지 마세요.\n· 이 초안의 사용 여부와 제출 내용의 책임은 사용자(작성 기관)에게 있습니다.\n\n이해했고 직접 확인하겠습니다 → [확인]')) return null;
   var t = report4(ym);
   t = t.replace(/(: |\) )$/gm, '$1' + TODO).replace(/장소: $/gm, '장소: ' + TODO).replace(/____원/g, TODO + '원').replace(/\(미기록\)/g, TODO)
        .replace(' ❍ 확인 및 배치 주요 특이사항', ' ❍ 확인 및 배치 주요 특이사항 ' + CHK + '(사례회의록·자정시 입력과 대조)')
@@ -907,7 +923,7 @@ $('xCsv').onclick = function(){
   download('확인표_입력용_' + today() + '.csv', '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
 };
 function demoBlock(){ if(!DEMO) return false; alert('가상 예시를 보는 중이에요. 맨 위 [예시 끝내고 내 자료로]를 누른 뒤 해 주세요.'); return true; }
-$('bSave').onclick = function(){ if(demoBlock()) return; download('확인표도우미_백업_' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bNote').textContent = '백업 파일을 저장했어요(' + S.people.length + '명).'; };
+$('bSave').onclick = function(){ if(demoBlock()) return; try{ localStorage.setItem(KEY + '.bk', today()); }catch(e){} bkWarn(); download('확인표도우미_백업_' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bNote').textContent = '백업 파일을 저장했어요(' + S.people.length + '명).'; };
 $('bLoad').onchange = function(e){
   var f = e.target.files[0]; if(!f) return;
   if(demoBlock()){ e.target.value = ''; return; }
@@ -1255,9 +1271,9 @@ window._tour = (function(){
           return show(first).then(function(){ hl(first, 4); var l = document.querySelector('#edBody input[name="R1"][value="어려움 없음"]'); return l ? point(l.closest('label')).then(function(){ l.click(); return wait(300); }) : null; })
             .then(function(){ var rf = exRefs(); DEFS.refs.forEach(function(x){ var i = document.querySelector('#edBody input[name="' + x.code + '"][value="' + rf[x.code] + '"]'); if(i) i.click(); }); return wait(500); });
         }},
-      {t:'<b>⑥ 사례회의 확정</b> — 배치 유형·사업단·<b>배치일</b>과 사례회의 기록(회의일·참석자·센터장 참석)을 넣고 [확정 저장]. 점수 유형과 다른 유형은 막혀요. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 지금 유형을 유지합니다.',
+      {t:'<b>⑥ 사례회의 확정</b> — 배치 유형·사업단·<b>배치일</b>과 사례회의 기록(<b>회의일은 필수</b>·참석자·센터장 참석)을 넣고 [확정 저장]. 기존 참여자는 「사업단 팀장 의견」도 적어요. 점수 유형과 다른 유형은 막혀요. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 지금 유형을 유지합니다.',
         act:function(){
-          return setVal('#dType', '사회서비스형').then(function(){ return setVal('#dDate', today()); }).then(function(){ return setVal('#dMeet', today()); })
+          return (document.querySelector('#eTeamOp') ? typeIn('#eTeamOp', '성실하게 근무하고 동료와 협업이 원만함') : Promise.resolve()).then(function(){ return setVal('#dType', '사회서비스형'); }).then(function(){ return setVal('#dDate', today()); }).then(function(){ return setVal('#dMeet', today()); })
             .then(function(){ return typeIn('#dAtt', '센터장·사례관리팀·사업단 팀장'); }).then(function(){ return press('#dChief'); })
             .then(function(){ return press('#dSave'); }).then(function(){ return show('#dMsg').then(function(){ hl('#dMsg', 4); }); });
         }},
