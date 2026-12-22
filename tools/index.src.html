@@ -214,6 +214,8 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
   </div>
   <div class="stage">
     <section class="tabsec on" id="t-people">
+      <p class="note" style="margin-top:0"><b>이 화면에서:</b> 참여자를 추가하고 [확인표]를 눌러 15문항·참고지표를 넣은 뒤, <b>사례회의를 거쳐</b> 배치를 확정합니다(순서: 참고지표 → 핵심지표 → 사례회의 → 배치, 2차 매뉴얼 p.8~9). 이름 옆 <span class="tag warn">확인 N</span>은 매뉴얼과 어긋나거나 빠진 기록이 있다는 뜻이에요.</p>
+      <p class="plain" id="chkSum" hidden></p>
       <div class="row">
         <label class="f">이름<input type="text" id="aName" style="width:110px"></label>
         <label class="f">생년월일<input type="text" id="aBirth" placeholder="1970-01-01" style="width:130px"></label>
@@ -239,6 +241,8 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
     </section>
 
     <section class="tabsec" id="t-due">
+      <div id="chkBox" hidden><h3 style="margin:0 0 6px">매뉴얼 확인 필요</h3><p class="note" style="margin-top:0">기록이 2차 매뉴얼과 어긋나거나 빠진 곳이 있는 사람이에요. [확인표]를 눌러 고치거나, 사정이 있으면 「조치 내용·사유」에 적어 두세요. 이 표시는 참고용이고 판단은 사례관리팀이 합니다.</p>
+        <div class="tbl"><table><thead><tr><th>이름</th><th>사업단</th><th>확인이 필요한 점</th><th></th></tr></thead><tbody id="chkList"></tbody></table></div><h3 style="margin:18px 0 6px">재확인 시점</h3></div>
       <p class="note" style="margin-top:0">배치일 기준 재확인 시점입니다(안내문: 사회서비스형 최초 배치 후 6개월·이후 1년, 근로준비형 6개월, 자립도전형은 사례관리팀 판단 — 이의제기·부적응 등). 이동 유예자는 유예 종료일을 함께 봅니다.</p>
       <p class="plain" id="finNote"></p>
       <div class="tbl"><table><thead><tr><th>이름</th><th>사업단</th><th>배치 유형</th><th>배치일</th><th>재확인 기준</th><th>다음 재확인</th><th>남은 날</th><th></th></tr></thead><tbody id="dueList"></tbody></table></div>
@@ -288,6 +292,7 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
     </section>
 
     <section class="tabsec" id="t-out">
+      <p class="note" style="margin-top:0"><b>이 화면에서:</b> 사례회의에 들고 갈 결과지와 자활정보시스템 입력용 표를 만듭니다. <b>공식 입력은 매월 말까지 자활정보시스템에</b> 직접 하고, 서식4는 <b>매월 첫째 주 금요일까지</b> 시·군·구에 냅니다(2차 매뉴얼 p.40). 여기서 만든 문안은 초안이에요.</p>
       <div class="cards">
         <div class="card"><h3>참여자용 빈 확인표</h3><p>참여자 6문항(Q1~Q6)을 종이로 받을 때. 이름 칸이 비어 있어요.</p><button class="btn pri" id="pBlankP">인쇄</button></div>
         <div class="card"><h3>담당자·사례관리팀용 빈 확인표</h3><p>담당자 3문항(Q7~Q9)·사례관리팀 6문항(Q10~Q15)과 참고지표 7항목.</p><button class="btn pri" id="pBlankS">인쇄</button></div>
@@ -298,6 +303,8 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
     </section>
 
     <section class="tabsec" id="t-set">
+      <p class="note" style="margin-top:0"><b>이 화면에서:</b> 기관명·종료일·재확인 주기를 정하고 백업합니다. 주기와 종료일은 2차 매뉴얼 값(사회서비스형 6개월→1년, 근로준비형 6개월, 종료 2027-12-31)이 기본이에요 — <b>공문으로 바뀐 때만</b> 고치세요. 매뉴얼과 다른 값이면 아래에 표시됩니다.</p>
+      <p class="plain" id="setWarn" hidden></p>
       <div class="grid2">
         <label class="f">기관명(인쇄물에 표시)<input type="text" id="sCenter"></label>
         <label class="f">시범사업 종료일(이동 유예 종료일 — 1개월 전이 최종 재확인 기한)<input type="date" id="sCut"></label>
@@ -448,7 +455,8 @@ function renderList(){
     if(f && f !== st && !(f === 'placed' && st === 'defer')) return;
     n++;
     var inp = s ? s.n + '/15' + ((I.r.agree === '미동의') ? ' <span class="tag bad">미동의</span>' : '') : '-';
-    h += '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.birth) + '</td><td>' + esc(p.team) + '</td><td>' + esc(p.gubun) + '</td><td>' + (p.rounds.length || '-') + '</td><td>' + inp + '</td>' +
+    var isu = issues(p);
+    h += '<tr><td><b>' + esc(p.name) + '</b>' + (isu.length ? ' <span class="tag warn" title="' + esc(isu.join(' / ')) + '">확인 ' + isu.length + '</span>' : '') + '</td><td>' + esc(p.birth) + '</td><td>' + esc(p.team) + '</td><td>' + esc(p.gubun) + '</td><td>' + (p.rounds.length || '-') + '</td><td>' + inp + '</td>' +
       '<td>' + (s && s.total != null ? '<b>' + s.total + '</b>' + (s.border ? ' <span class="tag warn">경계</span>' : '') : '-') + '</td><td>' + esc(I.rec || (s && s.n ? '가능 ' + s.possible.map(function(x){return x.replace('형','');}).join('·') : '')) + '</td>' +
       '<td>' + (I.placed ? esc(I.placed.type) + (I.defer ? ' <span class="tag warn">유예</span>' : '') : '') + '</td><td>' + esc(I.placed ? I.placed.date : '') + '</td><td>' + esc(I.next || (I.placed ? (I.defer ? '유예 ~' + S.settings.cut : '필요시') : '')) + '</td>' +
       '<td><button class="btn sm pri" data-ed="' + p.id + '">' + (s && s.n && !s.done && !I.decided ? '이어서 입력' : '확인표') + '</button> <button class="btn sm" data-del="' + p.id + '" title="삭제">삭제</button></td></tr>';
@@ -487,6 +495,50 @@ $('list').onclick = function(e){
 };
 function byId(id){ return S.people.filter(function(p){ return p.id === id; })[0]; }
 
+/* ── 매뉴얼 확인 필요(2차 매뉴얼 2026.12.21. 기준) — 기록이 어긋나거나 빠진 곳 ── */
+function issues(p){
+  var L = [], r = cur(p); if(!r) return L;
+  var I = info(p), s = I.s, dr = null;
+  p.rounds.forEach(function(x){ if(x.dec && x.dec.type) dr = x; });
+  if(!I.decided){
+    if(r.agree === '미동의' && p.gubun !== '기존') L.push('신규 참여자 확인 미동의 — 매뉴얼에 처리 규정이 없어요(재상담 또는 시·군·구·개발원 질의)');
+    if(r.agree === '미동의' && p.gubun === '기존') L.push('확인 미동의 — 「미동의(이동유예)」로 지금 유형을 기록하세요(참여기간은 기존 잔여기간, p.15)');
+    if(s && s.done){
+      if(I.rec === HOPE_TBD) L.push('자립도전형 점수인데 희망 자활경로가 미정 — 취업/창업을 정해야 해요(p.11)');
+      if(s.border) L.push('경계 점수(' + s.total + '점) — 사례회의에서 문항을 다시 확인하세요');
+      var w = r.date ? -daysTo(r.date) : 0; if(w > 30) L.push('확인한 지 ' + w + '일 — 사례회의·배치 확정 기록이 없어요(p.9)');
+    }
+  }
+  if(dr){ var d = dr.dec;
+    if(!d.meet) L.push('사례회의일 기록 없음 — 사례회의는 배치 전 필수(p.9)');
+    if(!d.chief) L.push('센터장 참석 기록 없음 — 참석 필수(p.9)');
+    if(d.meet && d.date && d.meet > d.date) L.push('사례회의일(' + d.meet + ')이 배치일(' + d.date + ')보다 늦음 — 회의는 배치 전(p.9)');
+    if(d.meet && dr.date && d.meet < dr.date) L.push('사례회의일(' + d.meet + ')이 확인일(' + dr.date + ')보다 빠름 — 회의는 확인 뒤(p.9)');
+    if(d.rec && d.rec !== HOPE_TBD && group(d.type) !== group(d.rec) && d.move !== DEFER) L.push('배치 유형(' + d.type + ')이 점수 유형(' + d.rec + ')과 다름 — 유형 조정은 핵심지표 재확인 뒤에만(p.9~10)');
+    if(d.move === DEFER && !d.note) L.push('이동 유예인데 사유 기록 없음');
+    if(d.move === DEFER && p.gubun !== '기존') L.push('이동 유예는 기존 참여자만 해당(p.9)');
+    if((d.act === '유형 내 사업단 조정' || d.act === '핵심지표 재확인 필요') && !d.note) L.push('참고지표 조치 「' + d.act + '」의 사유·사례회의 결과 기록 없음(p.9)');
+    if(p.gubun === '기존' && !(dr.teamOp||'').trim()) L.push('사업단 팀장 의견 없음 — 기존 참여자는 반드시 반영(서식2 유의사항)');
+    if(I.next && daysTo(I.next) < 0 && dr === r) L.push('재확인 기한(' + I.next + ')이 ' + (-daysTo(I.next)) + '일 지남(p.11)');
+  }
+  return L;
+}
+function renderChk(){
+  var rows = S.people.map(function(p){ return {p:p, L:issues(p)}; }).filter(function(x){ return x.L.length; });
+  $('chkList').innerHTML = rows.map(function(x){ return '<tr><td><b>' + esc(x.p.name) + '</b></td><td>' + esc(x.p.team) + '</td><td class="w" style="white-space:normal">' + x.L.map(function(t){ return '· ' + esc(t); }).join('<br>') + '</td><td><button class="btn sm" data-ed="' + x.p.id + '">확인표</button></td></tr>'; }).join('');
+  $('chkBox').hidden = !rows.length;
+  $('chkSum').hidden = !rows.length;
+  if(rows.length) $('chkSum').innerHTML = '<b>매뉴얼 확인 필요 ' + rows.length + '명</b> — 기록이 2차 매뉴얼과 어긋나거나 빠진 곳이 있어요. <button class="btn sm" id="chkGo">무엇인지 보기</button>';
+  if($('chkGo')) $('chkGo').onclick = function(){ showTab('due'); $('chkBox').scrollIntoView({behavior:'smooth', block:'start'}); };
+  var st = S.settings, W = [];
+  if(st.cut && st.cut !== '2027-12-31') W.push('종료일 ' + st.cut + ' (매뉴얼 2027-12-31)');
+  if(+st.soc1 && +st.soc1 !== 6) W.push('사회서비스형 최초 ' + st.soc1 + '개월 (매뉴얼 6개월)');
+  if(+st.soc && +st.soc !== 12) W.push('사회서비스형 이후 ' + st.soc + '개월 (매뉴얼 12개월)');
+  if(+st.gr && +st.gr !== 6) W.push('근로준비형 ' + st.gr + '개월 (매뉴얼 6개월)');
+  if($('setWarn')){ $('setWarn').hidden = !W.length; $('setWarn').innerHTML = '<b>설정이 2차 매뉴얼 값과 달라요 — 확인 필요:</b> ' + W.map(esc).join(' · ') + '. 공문으로 바뀐 것이 아니면 매뉴얼 값으로 되돌리세요.'; }
+  return rows.length;
+}
+
 /* ── 재확인 알림 ── */
 function renderDue(){
   var rows = S.people.map(function(p){ return {p:p, I:info(p)}; }).filter(function(x){ return x.I.placed; });
@@ -500,9 +552,9 @@ function renderDue(){
   var fin = finalDue(), fd = daysTo(fin);
   $('finNote').innerHTML = '<b>시범사업 종료 1개월 전(' + esc(fin) + ')까지 최종 재확인</b>하고 필요하면 재배치합니다(2차 매뉴얼 p.11 — 자립도전형·유예자 포함). 다음 재확인이 이날보다 늦은 사람은 이날로 잡았어요. <b>단, 가장 최근 확인일이 ' + esc(finalSkipFrom()) + ' 이후면</b> 기한까지 6개월이 안 돼 <b>생략할 수 있어요</b>(예: 4월 재확인 → 최종 재확인 필요, 8월 재확인 → 생략 가능).' + (fd >= 0 ? ' 남은 날 D-' + fd : '') + ' <small>(설정의 「시범사업 종료일(이동 유예 종료일)」 기준)</small>';
   $('dueEmpty').hidden = rows.length > 0;
-  $('nDue').hidden = !soon; $('nDue').textContent = soon;
+  var nc = renderChk(); $('nDue').hidden = !(soon + nc); $('nDue').textContent = soon + nc;
 }
-$('dueList').onclick = function(e){ var b = e.target.closest('button[data-ed]'); if(b) openEd(b.dataset.ed); };
+$('dueList').onclick = $('chkList').onclick = function(e){ var b = e.target.closest('button[data-ed]'); if(b) openEd(b.dataset.ed); };
 
 /* ── 확인표 창 ── */
 var EP = null;
@@ -543,6 +595,8 @@ function drawEd(){
   h += '<div class="row" style="margin-top:10px">' + (lock ? '' : '<button class="btn pri" id="eSave">저장</button><span class="note" style="margin:0">고를 때마다 자동 저장돼요. 일부만 골라도 되고, 나중에 [확인표]를 누르면 이어서 입력합니다.</span>') + '<span class="sp"></span><button class="btn" id="eBack">목록으로</button></div><div class="msg" id="eMsg"></div>';
   // 사례회의 확정
   var d = r.dec || {}, rec = recOf(r);
+  var isu = issues(p);
+  if(isu.length) h += '<p class="plain" style="margin-top:12px"><b>매뉴얼 확인 필요</b><br>' + isu.map(function(t){ return '· ' + esc(t); }).join('<br>') + '</p>';
   h += '<div class="sec">사례회의 확정·배치</div>';
   if(!lock && score(r.ans).total == null && r.agree !== '미동의') h += '<p class="note">15문항을 모두 고르면 확정할 수 있어요.</p>';
   else {
@@ -1106,7 +1160,7 @@ function sampleData(){
   var A4 = [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4], A3 = [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3], A2 = [2,2,3,2,2,2,2,2,2,2,2,2,2,2,2];
   var att = '센터장·사례관리팀·사업단 팀장';
   var add = function(name, birth, team, gubun, date, arr, hope, dec, trial){
-    var r = {n:1, kind:'최초', date:date, ans:exAns(arr), ref: arr.length === 15 ? exRefs() : {}, refnote:{}, agree:'동의', hope:hope, trial:trial || '', opinion:'', dec:null};
+    var r = {n:1, kind:'최초', date:date, ans:exAns(arr), ref: arr.length === 15 ? exRefs() : {}, refnote:{}, agree:'동의', hope:hope, trial:trial || '', opinion:'', teamOp: gubun === '기존' && arr.length === 15 ? '성실하게 근무하고 동료와 협업이 원만함(예시)' : '', dec:null};
     if(dec){ var s = score(r.ans); dec.rec = recOf(r); dec.total = s.total; dec.meet = dec.date; dec.att = att; dec.chief = true; dec.move = dec.move || '동의'; dec.note = dec.note || ''; r.dec = dec; }
     d.people.push({id:uid(), name:name, birth:birth, team:team, gubun:gubun, rounds:[r]});
   };
