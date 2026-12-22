@@ -784,7 +784,7 @@ function report4(ym){
     var prev = '';
     p.rounds.forEach(function(r){
       var d = r.dec; if(!d || !d.type){ return; }
-      var inM = (d.meet || d.date || '').indexOf(ym) === 0 || (d.date || '').indexOf(ym) === 0;
+      var inM = (d.meet || d.date || '').indexOf(ym) === 0;   // 기간 기준 = 사례회의일(없으면 배치일) 하나 — 회의·배치가 다른 달이어도 한 달에만 잡힘
       if(inM){
         n++; cnt[d.type] = (cnt[d.type] || 0) + 1;
         if(d.rec && group(d.rec) !== group(d.type)) diff.push('· ' + (d.rec || '-') + '(' + (d.total == null ? '-' : d.total) + '점) → ' + d.type + (d.move === DEFER ? ' [이동 미동의·유예]' : '') + (d.note ? ' : ' + d.note.replace(/\s+/g,' ') : ''));
@@ -795,7 +795,8 @@ function report4(ym){
       prev = d.type;
     });
   });
-  L.push('■ 운영현황보고서(서식4) 기입용 — ' + (S.center || '') + ' · ' + ym + ' · 이 도구 기록 기준(참고)');
+  L.push('■ 운영현황보고서(서식4) 기입용 — ' + (S.center || '') + ' · ' + ym + ' · 이 도구 기록 기준(참고) · 만든 날 ' + today());
+  L.push('※ 기간 기준: 사례회의일(회의일이 없으면 배치일)이 ' + (ym.length === 4 ? '이 해' : '이 달') + '인 확정 기록. 사업단 개수·인원·전담관리자 인원은 만든 날(' + today() + ') 기준 — 지난 기간 문안은 그때 만들어 저장해 두세요.');
   L.push('※ 배치 인원·비율은 자활정보시스템 수치를 쓰세요(서식4: 자활정보시스템 일괄 추출). 아래는 이 도구에 넣은 기록입니다.');
   L.push('');
   L.push('□ 자립역량·환경 확인 및 사업단 배치 현황');
@@ -861,7 +862,7 @@ function rest4(L, ym){
   L.push('□ 사업단 개편 운영 ' + (annual ? '결과' : '현황') + '  [붙임 엑셀: 사업단 세부운영' + (annual ? '결과' : '현황') + ']');
   if(!tm.length){ L.push(' ❍ (설정 탭 「사업단 목록」을 적으면 개수가 채워집니다)'); }
   else {
-    L.push(' ❍ [총괄] 맞춤형 사업단 운영 : 총 ' + tm.length + '개 — ' + cnt(function(){ return true; }));
+    L.push(' ❍ [총괄] 맞춤형 사업단 운영 : 총 ' + tm.length + '개(설정 탭 목록, 만든 날 기준) — ' + cnt(function(){ return true; }));
     L.push(' ❍ [기존] 기존 사업단 개편 : 총 ' + tm.filter(conv).length + '개 전환 — ' + cnt(conv));
     tm.filter(conv).forEach(function(a){ L.push('   · ' + a[0] + ' : ' + (a[3] || '기존 유형?') + ' → ' + a[1] + ' / 전환 사유: '); });
     L.push(' ❍ [신설] 신규 사업단 신설 : 총 ' + tm.filter(nw).length + '개 — ' + cnt(nw));
@@ -876,7 +877,7 @@ function rest4(L, ym){
   if(st.length) st.forEach(function(a){ L.push('   ' + a[0] + ' | ' + (a[1] || '') + ' | ' + (a[2] || '')); });
   else L.push('   (설정 탭 「사업 수행 인력」을 적으면 표가 채워집니다)');
   var nj = 0, ng = 0; S.people.forEach(function(p){ var I = info(p); if(I.placed && I.placed.type === '취업도전형') nj++; if(I.placed && I.placed.type === '근로준비형') ng++; });
-  L.push(' ❍ (취업도전형) 이 도구 기준 취업도전형 ' + nj + '명 → 전담관리자 추가 ' + (nj < 10 ? 0 : nj < 25 ? 1 : 2) + '명 가능(10명 이상 1인, 25명 이상 최대 2인, 매뉴얼 p.21)');
+  L.push(' ❍ (취업도전형) 이 도구 기준 취업도전형 ' + nj + '명(만든 날 현재) → 전담관리자 추가 ' + (nj < 10 ? 0 : nj < 25 ? 1 : 2) + '명 가능(10명 이상 1인, 25명 이상 최대 2인, 매뉴얼 p.21)');
   if(ng) L.push(' ❍ (근로준비형) ' + ng + '명 — 게이트웨이 전담관리자 1인 추가·신규 배치 가능(매뉴얼 p.31)');
   L.push('');
   L.push('4. 자립도전형 지원 사업비 예산 집행' + (q ? ' : 집행예산 ____원 / 산출내역(서식12 현금출납부 세목별 합계)' : ' — 분기에만 작성'));
