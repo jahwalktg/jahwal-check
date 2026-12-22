@@ -39,6 +39,7 @@ h1{margin:2px 0 12px;font-size:28px;line-height:1.25}
 .tabs button{min-height:46px;padding:0 16px;border-radius:12px 12px 0 0;border:1.5px solid var(--line);border-bottom:0;background:var(--bg);font-weight:700;font-size:16px;color:var(--muted)}
 .tabs button.on{background:var(--surface);color:var(--text);position:relative;top:1.5px}
 .tabs .n{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:12px}
+.tabs .n[hidden]{display:none}
 .stage{background:var(--surface);border:1.5px solid var(--line);border-radius:0 16px 16px 16px;padding:18px}
 .tabsec{display:none}.tabsec.on{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -108,6 +109,10 @@ details.help{margin-top:6px;font-size:14px;color:var(--muted)}
 .foot{margin-top:14px;font-size:14px;color:var(--muted)}
 .foot p{margin:4px 0}
 #print{display:none}
+.mq{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.mq input{flex:1;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.chips button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#d5dbe5);background:#fff;font-size:14px;cursor:pointer}.chips button.on{background:#1A2B50;color:#fff;border-color:#1A2B50}
+.mi{border:1px solid var(--line,#d5dbe5);border-radius:10px;padding:10px 14px;margin:0 0 8px;background:#fff}.mi h4{margin:0 0 4px;font-size:16px}.mi h4 small{font-weight:400;color:#5c6b77;margin-left:6px}.mi div{font-size:15px;line-height:1.7}.mi mark{background:#fff3b0;padding:0 1px}
+.fl td,.fl th{vertical-align:top}.fl .btn{margin:2px 4px 2px 0}
 /* 가상 예시·시연 */
 .demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--blue-bg);border:1.5px solid var(--line)}
 .demo p{margin:0;flex:1 1 260px;font-size:15px;line-height:1.6}
@@ -181,15 +186,16 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
     <p>맞춤형 자활지원체계 시범사업 동안 현장 실무자가 확인표를 정리하고 재확인 시점을 챙기도록 <b>실무자 개인이 만든</b> 도구입니다. <strong>한국자활복지개발원·보건복지부의 공식 도구가 아니며, 자활정보시스템과 개발원의 안내·매뉴얼을 대신하지 않습니다.</strong> 점수·유형·재확인 기준은 공식 안내가 우선이고, 공식 입력과 결과는 자활정보시스템, 배치 결정은 기관 사례회의에서 해 주세요.</p>
     <div class="must"><b>꼭 읽어 주세요</b>
       <ul>
-        <li><b>지금은 확인표 개정(안)과 2차 시범사업 세부추진계획(2026.12.) 기준</b>입니다. 2차 시범사업 최종 매뉴얼이나 세부 내용이 확정되면 그에 맞춰 고치고, 고친 내용은 이 주소에 바로 반영됩니다(따로 받을 필요 없음).</li>
+        <li><b>2차 시범사업 최종 매뉴얼(보건복지부 자활정책과-7037, 2026.12.21.) 기준</b>으로 맞췄습니다 — 확인표(서식2) 15문항·보기·유의사항은 매뉴얼과 글자 그대로 같아요. 앞으로 안내가 바뀌면 고쳐서 이 주소에 바로 반영됩니다(따로 받을 필요 없음).</li>
         <li>각 기관 담당자께서 <b>참고로 써 보시고</b>, ① 쓰기 어려운 점 ② 우리 기관 상황에 맞춰 넣고 싶은 기능 ③ 오류나 계산이 이상한 기능이 있으면 꼭 알려 주세요 — <a href="mailto:jahwalktg@gmail.com?subject=%ED%99%95%EC%9D%B8%ED%91%9C%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EB%AC%B8%EC%9D%98">jahwalktg@gmail.com</a> (기관명·어떤 화면에서·무엇을 했는지 함께 적어 주시면 빨리 고칠 수 있어요. 참여자 실명 등 개인정보는 보내지 마세요).</li>
       </ul>
     </div></div>
-  <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 최종 매뉴얼이 나오면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
+  <p class="plain"><b>관리·입력 준비용 도구예요.</b> 4개 영역 15문항과 참고지표 7항목을 넣으면 100점 환산 점수와 유형이 바로 나오고, 배치일을 넣으면 재확인 시점을 알려 줍니다. <b>공식 입력은 자활정보시스템</b>에서 하세요. 기준: <span id="src"></span>. 2차 시범사업 매뉴얼(2026.12.21.)에 맞췄고, 안내가 바뀌면 이 페이지도 고칩니다.<br><b>자료는 이 PC 이 브라우저에만 저장</b>됩니다(서버로 보내지 않음). 다른 PC·브라우저에서는 보이지 않으니 [설정·백업]에서 백업 파일을 자주 저장하세요.</p>
   <div class="tabs" role="tablist">
     <button data-tab="people" class="on">참여자</button>
     <button data-tab="due">재확인 알림<span class="n" id="nDue" hidden></span></button>
     <button data-tab="form">구글폼 응답</button>
+    <button data-tab="man">매뉴얼·서식</button>
     <button data-tab="out">인쇄·내보내기</button>
     <button data-tab="set">설정·백업</button>
     <button data-tab="how">사용법</button>
@@ -249,11 +255,31 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
       <div id="fPrev"></div>
     </section>
 
+    <section class="tabsec" id="t-man">
+      <p class="plain" style="margin-top:0"><b>2차 시범사업 운영 매뉴얼(보건복지부 자활정책과-7037, 2026.12.21. · 개발원 성장지원부-6016 배포)</b>에서 실무에 자주 찾는 내용을 짧게 정리했어요. 쪽수는 매뉴얼 본문 쪽수예요. 정확한 문구는 원본 매뉴얼·서식(공문 붙임)을 보세요.</p>
+      <h3 style="margin:4px 0 8px">① 매뉴얼 찾아보기</h3>
+      <div class="mq"><input type="search" id="manQ" placeholder="낱말로 찾기 — 예: 재확인, 65세, 유예, 시간제, 비율, 사례회의"><span class="note" id="manN" style="margin:0"></span></div>
+      <div class="chips" id="manChips"></div>
+      <div id="manList"></div>
+      <h3 style="margin:22px 0 8px">② 주요 일정 (’27년)</h3>
+      <div class="tbl"><table id="manCal"><thead><tr><th>언제</th><th>할 일</th><th>근거</th></tr></thead><tbody></tbody></table></div>
+      <h3 style="margin:22px 0 8px">③ 서식 1~12 — 찾기·작성</h3>
+      <p class="note" style="margin-top:0">「이 도구로」 버튼은 이 도구에 넣은 자료로 서식을 채워 인쇄하거나 옮겨 적을 글을 만들어요. 나머지는 원본 서식 파일(공문 붙임 「서식모음」)에 작성하세요.</p>
+      <div class="tbl"><table class="fl"><thead><tr><th>서식</th><th>무엇·언제</th><th>제출</th><th>이 도구로</th></tr></thead><tbody id="formList"></tbody></table></div>
+      <div class="card" id="f3Box" hidden style="margin-top:12px"><h3>서식3 확인 동의서 인쇄</h3><p>동의서에 기관명과 참여자 이름을 넣어 1인 1장으로 인쇄해요(이름 칸만 채우고 서명은 참여자가). 기관명은 [설정·백업]의 기관명을 씁니다.</p>
+        <div class="row"><select id="f3Who"><option value="todo">아직 확인표를 시작하지 않은 사람</option><option value="all">명단 전체</option><option value="blank">빈 동의서 1장</option></select><button class="btn pri" id="f3Go">인쇄</button></div></div>
+      <div class="card" id="f10Box" hidden style="margin-top:12px"><h3>서식10 자활장벽 완화 프로그램 서비스 제공 확인서</h3><p>근로준비형 참여자가 외부 기관(정신건강복지센터 등)에서 받은 상담·치료를 근무시간으로 인정받을 때 증빙(매뉴얼 p.30·34). 수혜자에 참여자 이름을 넣어 인쇄해요. 제공기관이 자체 양식을 쓰면 이 내용이 다 들어 있으면 돼요.</p>
+        <div class="row"><select id="f10Who"><option value="gr">근로준비형으로 배치된 사람</option><option value="blank">빈 확인서 1장</option></select><button class="btn pri" id="f10Go">인쇄</button></div></div>
+      <div class="card" id="f11Box" hidden style="margin-top:12px"><h3>서식4·서식11 「확인 및 배치 주요 특이사항」 문안</h3><p>서식4(매월)는 그 달, 서식11(종료 후 1개월 안)은 한 해 전체로 만들어요.</p>
+        <div class="row"><select id="f11Rng"><option value="m">이번 달(서식4)</option><option value="y">시범사업 한 해 전체(서식11)</option></select><button class="btn pri" id="f11Go">문안 만들기</button></div><textarea id="f11Out" readonly hidden style="min-height:180px;margin-top:8px"></textarea></div>
+    </section>
+
     <section class="tabsec" id="t-out">
       <div class="cards">
         <div class="card"><h3>참여자용 빈 확인표</h3><p>참여자 6문항(Q1~Q6)을 종이로 받을 때. 이름 칸이 비어 있어요.</p><button class="btn pri" id="pBlankP">인쇄</button></div>
         <div class="card"><h3>담당자·사례관리팀용 빈 확인표</h3><p>담당자 3문항(Q7~Q9)·사례관리팀 6문항(Q10~Q15)과 참고지표 7항목.</p><button class="btn pri" id="pBlankS">인쇄</button></div>
         <div class="card"><h3>사례회의 결과지 (1인 1장)</h3><p>점수 완료·배치 전인 사람 전체. 영역별 점수·문항·참고지표·결정 칸.</p><button class="btn pri" id="pMeet">인쇄</button></div>
+        <div class="card"><h3>운영현황보고서(서식4) 특이사항 문안</h3><p>그 달에 확정한 배치 중 <b>점수 유형과 다르게 배치</b>(이동 유예 등)·<b>재확인으로 유형이 바뀐 사람</b>의 사유와 <b>사례회의 목록</b>을 서식4에 옮겨 적을 글로 만들어요. 이름은 넣지 않아요.</p><div class="row"><input type="month" id="r4Month" style="width:160px"><button class="btn pri" id="r4Go">문안 만들기</button></div><textarea id="r4Out" readonly hidden style="min-height:180px;margin-top:8px"></textarea><div class="row"><button class="btn" id="r4Copy" hidden>복사</button></div></div>
         <div class="card"><h3>자활정보시스템 입력용 표</h3><p>문항별 원점수(1~5)·영역 점수·총점·유형을 한 줄에 1명. 엑셀로 열립니다(CSV).</p><button class="btn pri" id="xCsv">엑셀(CSV) 저장</button><details class="help"><summary>참고지표 값도 넣을까요?</summary><label><input type="checkbox" id="xRef"> 참고지표 포함(범죄경력·신용채무 등 민감정보가 들어갑니다)</label></details></div>
       </div>
     </section>
@@ -282,9 +308,13 @@ body.touring #jtUpdToast{display:none!important}   /* 시연 자막과 겹치지
         <li><b>사례회의 확정</b> — 점수 유형대로 배치 유형·사업단·<b>배치일</b>을 넣습니다. 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」로 현재 유형을 유지합니다(시범사업 기간 한시).</li>
         <li><b>재확인 알림</b> — 배치일로 다음 재확인일이 잡혀요. 재확인할 때는 확인표 창에서 [재확인 회차 시작].</li>
         <li><b>구글폼으로 받는 기관</b> — [구글폼 응답] 탭에 폼 만들기 스크립트와 절차가 있어요. 응답 파일을 불러오면 참여자 문항(Q1~Q6)이 자동으로 채워집니다.</li>
-        <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요.</li>
+        <li><b>자활정보시스템 입력</b> — [인쇄·내보내기]의 입력용 표나 결과지를 보고 옮겨 적으세요. 매월 말까지 입력해야 운영현황보고에 반영돼요.</li>
+        <li><b>[매뉴얼·서식] 탭</b> — 2차 매뉴얼 내용을 낱말로 찾아보고(쪽수 표시), 주요 일정과 서식 1~12를 봅니다. 서식3 동의서·서식10 확인서는 이름을 넣어 인쇄, 서식4·11 특이사항은 문안으로 만들어요.</li>
+        <li><b>누구를 확인하나요?</b>(2차 매뉴얼 p.7) — <b>1차 시범사업 참여기관</b>: 신규 참여자 + 기존 참여자 중 재확인 주기가 된 사람·사례관리팀이 재확인이 필요하다고 판단한 사람. <b>1차 미참여기관</b>: 신규·기존 참여자 전체. 신규 참여자는 게이트웨이 종료 후 IAP/ISP 수립 때(배치 전) 확인하고, 참고지표는 게이트웨이 초기상담 때 확인해요.</li>
+        <li><b>사례회의</b>(p.9) — 센터장 참석 필수 + 사례관리팀(실장·자활사례관리사·게이트웨이 전담관리자 등) + 사업단 담당 팀장. 핵심·참고지표 확인 뒤, 배치 전에 엽니다.</li>
+        <li><b>운영현황보고서(서식4)</b>(p.40) — 매월 첫째 주 금요일까지 시·군·구에 제출. 배치 비율 등은 자활정보시스템에서 뽑으니, 센터는 「확인·배치 주요 특이사항」과 「사례회의 운영 현황」을 씁니다 → [인쇄·내보내기]의 <b>서식4 특이사항 문안</b>.</li>
       </ol>
-      <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 자활경로 「취업」이면 취업도전형, 「창업」이면 창업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74.6점처럼 소수가 나오면 세부추진계획(2026.12.)의 「75점 이상 자립도전형, 55점~74점 사회서비스형, 55점 미만 근로준비형」에 따라 74.6점은 사회서비스형, 54.6점은 근로준비형입니다(목록에 「경계」 표시). 희망 자활경로가 「미정」이면 취업·창업을 정한 뒤 확정합니다.</p>
+      <p class="note">점수 계산: 문항별 원점수(1~5) × 가중치(2·1·0.8·0.6·1.2·1.4점) → 100점. 75점 이상 자립도전형(희망 자활경로 「취업」이면 취업도전형, 「창업」이면 창업도전형), 55점 이상 사회서비스형, 55점 미만 근로준비형. 74.6점처럼 소수가 나오면 2차 시범사업 매뉴얼(2026.12.)의 「75점 이상 자립도전형, 55점~74점 사회서비스형, 55점 미만 근로준비형」에 따라 74.6점은 사회서비스형, 54.6점은 근로준비형입니다(목록에 「경계」 표시). 희망 자활경로가 「미정」이면 취업·창업을 정한 뒤 확정합니다.</p>
     </section>
   </div>
 
@@ -357,7 +387,10 @@ function recOf(r){ var s = score(r.ans); if(r.agree === '미동의' || s.total =
 function addMonths(d, m){ if(!d) return ''; var p = d.split('-').map(Number); var y = p[0], mo = p[1]-1+m, day = p[2]; y += Math.floor(mo/12); mo = ((mo%12)+12)%12; var last = new Date(y, mo+1, 0).getDate(); return y + '-' + String(mo+1).padStart(2,'0') + '-' + String(Math.min(day,last)).padStart(2,'0'); }
 function today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function addDays(d, n){ var x = new Date(d+'T00:00:00'); x.setDate(x.getDate()+n); return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0'); }
-function finalDue(){ return addMonths(S.settings.cut || '2027-12-31', -1); }   // 시범사업 종료 1개월 전 최종 재확인(세부추진계획)
+function finalDue(){ return addMonths(S.settings.cut || '2027-12-31', -1); }
+/* 2차 매뉴얼 p.11: 가장 최근 확인일~최종 재확인 기한이 6개월 미만이면 최종 재확인 생략 가능 (예: 기한 11.30. → 6.1. 이후 확인했으면 생략 가능) */
+function finalSkipFrom(){ return addMonths(addDays(finalDue(), 1), -6); }
+function lastCheck(p){ var m = ''; p.rounds.forEach(function(x){ if(x.date && x.date > m) m = x.date; if(x.dec && x.dec.date && x.dec.date > m) m = x.dec.date; }); return m; }   // 시범사업 종료 1개월 전 최종 재확인(2차 매뉴얼)
 function daysTo(d){ return Math.round((new Date(d+'T00:00:00') - new Date(today()+'T00:00:00'))/864e5); }
 
 /* ── 한 사람 상태 ── */
@@ -371,8 +404,11 @@ function info(p){
     if(placed.type === '근로준비형'){ next = addMonths(placed.date, +S.settings.gr||6); basis = '근로준비형 ' + (S.settings.gr||6) + '개월'; }
     else if(placed.type === '사회서비스형'){ var m = soc <= 1 ? (+S.settings.soc1||6) : (+S.settings.soc||12); next = addMonths(placed.date, m); basis = '사회서비스형 ' + (soc <= 1 ? '최초 ' : '') + m + '개월'; }
     else { basis = '자립도전형 — 필요시(이의제기·부적응 등)'; }
-    var fin = finalDue();
-    if(placed.date < fin && (!next || next > fin)){ next = fin; basis += ' → 시범사업 종료 1개월 전 최종 재확인'; }
+    var fin = finalDue(), lc = lastCheck(p), skip = lc >= finalSkipFrom();
+    if(placed.date < fin && (!next || next > fin)){
+      if(skip){ next = ''; basis += ' · 최종 재확인 생략 가능(최근 확인 ' + lc + ' — 기한 ' + fin + '까지 6개월 미만)'; }
+      else { next = fin; basis += ' → 시범사업 종료 1개월 전 최종 재확인'; }
+    }
   }
   return {r:r, s:s, rec: r ? recOf(r) : '', placed:placed, defer:defer, next:next, basis:basis, decided: !!(r && r.dec && r.dec.type)};
 }
@@ -439,7 +475,7 @@ function renderDue(){
     return '<tr><td><b>' + esc(x.p.name) + '</b></td><td>' + esc(x.p.team) + '</td><td>' + esc(x.I.placed.type) + (x.I.defer ? ' <span class="tag warn">유예 ~' + esc(S.settings.cut) + '</span>' : '') + '</td><td>' + esc(x.I.placed.date) + '</td><td class="w">' + esc(x.I.basis) + '</td><td>' + esc(x.I.next || '필요시') + '</td><td>' + left + '</td><td><button class="btn sm" data-ed="' + x.p.id + '">확인표</button></td></tr>';
   }).join('');
   var fin = finalDue(), fd = daysTo(fin);
-  $('finNote').innerHTML = '<b>시범사업 종료 1개월 전(' + esc(fin) + ')까지 배치된 참여자 모두 최종 재확인</b>하고 필요하면 재배치합니다(세부추진계획 — 자립도전형·유예자 포함). 다음 재확인이 이날보다 늦은 사람은 이날로 잡았어요.' + (fd >= 0 ? ' 남은 날 D-' + fd : '') + ' <small>(설정의 「시범사업 종료일(이동 유예 종료일)」 기준)</small>';
+  $('finNote').innerHTML = '<b>시범사업 종료 1개월 전(' + esc(fin) + ')까지 최종 재확인</b>하고 필요하면 재배치합니다(2차 매뉴얼 p.11 — 자립도전형·유예자 포함). 다음 재확인이 이날보다 늦은 사람은 이날로 잡았어요. <b>단, 가장 최근 확인일이 ' + esc(finalSkipFrom()) + ' 이후면</b> 기한까지 6개월이 안 돼 <b>생략할 수 있어요</b>(예: 4월 재확인 → 최종 재확인 필요, 8월 재확인 → 생략 가능).' + (fd >= 0 ? ' 남은 날 D-' + fd : '') + ' <small>(설정의 「시범사업 종료일(이동 유예 종료일)」 기준)</small>';
   $('dueEmpty').hidden = rows.length > 0;
   $('nDue').hidden = !soon; $('nDue').textContent = soon;
 }
@@ -497,7 +533,7 @@ function drawEd(){
       '<label style="display:block;margin-top:6px;font-size:15px"><input type="checkbox" id="dChief"' + (d.chief ? ' checked' : '') + (lock ? ' disabled' : '') + '> 센터장 참석(안내문: 필수)</label>' +
       '<label class="f" style="margin-top:6px">참고지표 조치(자정시 「참고지표 확인결과 › 조치」)<select id="dAct"' + (lock ? ' disabled' : '') + '>' + REF_ACTS.map(function(o){ return '<option' + (o === (d.act || '해당없음') ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
       '<label class="f" style="margin-top:6px">조치 내용·사유·지원계획(자정시 「내용」에 옮겨 적을 글 — 유예·유형 내 조정·핵심지표 재확인·희망 미반영 때 필수)<textarea id="dNote"' + (lock ? ' disabled' : '') + '>' + esc(d.note || '') + '</textarea></label>' +
-      '<p class="note">' + periodNote(d) + '</p>' +
+      '<p class="note" id="dPeriod">' + periodNote(d, p) + '</p>' +
       '<div class="row" style="margin-top:8px">' + (lock ? '<button class="btn pri" id="dRe">재확인 회차 시작</button><button class="btn" id="dUndo">확정 취소</button>' : '<button class="btn pri" id="dSave">확정 저장</button>') + '</div><div class="msg" id="dMsg"></div>';
   }
   if(p.rounds.length > 1){
@@ -513,6 +549,7 @@ function drawEd(){
   if($('eSave')) $('eSave').onclick = function(){ readEd(); save(); renderList(); drawEd(); var s = score(cur(EP).ans); msg('eMsg', '저장했어요. ' + (s.total == null ? s.n + '/15문항 입력 — 나머지는 나중에 [확인표]를 눌러 이어서 입력하세요.' : '총점 ' + s.total + '점'), true); $('eMsg').scrollIntoView({block:'nearest'}); };
   $('eBack').onclick = closeEd;
   if($('dSave')) $('dSave').onclick = decide;
+  ['dType','dDate','dMove'].forEach(function(id){ var el = $(id); if(el && $('dPeriod')) el.onchange = function(){ $('dPeriod').innerHTML = periodNote({type:$('dType').value, date:$('dDate').value, move:$('dMove').value}, EP); }; });
   if($('dRe')) $('dRe').onclick = function(){ if(!confirm('새 재확인 회차를 시작할까요? 참고지표·희망은 직전 값을 가져오고, 15문항은 새로 고릅니다.')) return; newRound(EP, '재확인'); save(); renderList(); drawEd(); };
   if($('dUndo')) $('dUndo').onclick = function(){ if(!confirm('이 회차의 확정을 취소할까요? 점수·문항은 남고 배치 기록만 지워집니다.')) return; cur(EP).dec = null; save(); renderList(); drawEd(); };
 }
@@ -527,7 +564,7 @@ function drawScore(){
   var h = AREAS.map(function(k){ return '<div class="sc"><b>' + (s.areas[k] == null ? '—' : s.areas[k]) + '</b><small>' + esc(k) + ' (' + s.full[k] + ')</small></div>'; }).join('');
   h += '<div class="sc tot"><b>' + (r.agree === '미동의' ? '—' : (s.total == null ? s.n + '/15' : s.total + '점')) + '</b><small>' + (r.agree === '미동의' ? '확인 미동의' : (s.total == null ? '문항 입력 중' : '→ ' + esc(rec))) + '</small></div>';
   if(s.total == null && r.agree !== '미동의') h += '<div class="sc" style="min-width:220px"><b style="font-size:15px">' + s.lo + '~' + s.hi + '점</b><small>남은 문항으로 가능: ' + s.possible.join('·') + (s.need != null && s.possible.length > 1 ? ' · 자립도전형까지 ' + s.need + '점' : '') + '</small></div>';
-  if(s.border) h += '<div class="sc" style="background:var(--red-bg)"><b style="font-size:15px;color:var(--red)">' + s.border + '</b><small>세부추진계획: 75점 이상 자립도전형, 55점 미만 근로준비형</small></div>';
+  if(s.border) h += '<div class="sc" style="background:var(--red-bg)"><b style="font-size:15px;color:var(--red)">' + s.border + '</b><small>2차 매뉴얼: 75점 이상 자립도전형, 55점 미만 근로준비형</small></div>';
   $('edScore').innerHTML = h;
 }
 function msg(id, t, ok){ var m = $(id); m.textContent = t; m.className = 'msg on ' + (ok ? 'ok' : 'err'); }
@@ -549,18 +586,25 @@ function decide(){
     if(group(rec) === '자립도전형' && group(t) === '자립도전형' && t !== rec) return msg('dMsg', '희망 자활경로가 「' + r.hope + '」이라 ' + rec + '이에요. 경로가 바뀌었으면 위 「희망 자활경로」를 먼저 고치세요.');
     if(group(t) !== group(rec)) return msg('dMsg', '점수 유형은 ' + rec + '(' + s.total + '점)이에요. 유형을 바꾸려면 핵심지표를 다시 확인해야 해요(참고지표만으로 유형 조정 불가). 기존 참여자가 이동에 동의하지 않으면 「미동의(이동유예)」를 고르세요.');
   }
+  if(t === '근로준비형' && !confirm('근로준비형은 자활역량평가 70점 이상이면 참여할 수 없어요(2차 매뉴얼 p.30).\n자활정보시스템에서 이 참여자의 자활역량평가 점수가 70점 미만인지 확인했나요?')) return msg('dMsg', '자활역량평가 점수를 확인한 뒤 다시 확정하세요.');
   r.dec = {type:t, team:$('dTeam').value.trim(), date:$('dDate').value, move:move, act:act, meet:$('dMeet').value, att:$('dAtt').value.trim(), chief:$('dChief').checked, note:note, rec:rec, total:s.total};
   save(); renderList(); drawEd();
   var I = info(EP); msg('dMsg', '확정했어요. 다음 재확인: ' + (I.next || (I.defer ? '유예 종료 ' + S.settings.cut : '필요시')) + (r.dec.chief ? '' : ' · 센터장 참석 기록이 비어 있어요'), true);
 }
-/* 참여기간(세부추진계획 2026.12.): 자립도전형은 ’27년부터 배치 시 3년 새로 부여, 그 외·유예·확인 미동의는 기존 잔여기간 */
-function periodNote(d){
-  var base = '참여기간(세부추진계획): 자립도전형(취업·창업)은 ’27년부터 배치하면 <b>3년(36개월) 새로 부여</b> — 확인 미동의·이동 유예자는 기존 잔여기간. 사업단 참여 제한기간 취업·창업도전형 3년, 사회서비스형 5년, 근로준비형 1년(필요 시 1년 연장, 최대 2년) — 자활준비형은 기존 잔여기간으로 계산.';
+/* 참여기간(2차 매뉴얼 2026.12.): 자립도전형은 ’27년부터 배치 시 3년 새로 부여, 그 외·유예·확인 미동의는 기존 잔여기간 */
+function ageAt(birth, d){ if(!birth || !d) return null; var b = birth.split('-').map(Number), x = d.split('-').map(Number); if(b.length < 3 || x.length < 3) return null; var a = x[0] - b[0]; if(x[1] < b[1] || (x[1] === b[1] && x[2] < b[2])) a--; return a; }
+function periodNote(d, p){
+  var GR = ' <b>※ 근로준비형은 자활역량평가 70점 이상이면 참여할 수 없어요</b>(2차 매뉴얼 p.30) — 자활정보시스템의 자활역량평가 점수를 확인하세요.';
+  var base = '참여기간(2차 매뉴얼 p.15): 자립도전형(취업·창업)은 ’27년에 배치하면 <b>3년(36개월) 새로 부여</b> — 확인 미동의·이동 유예자는 기존 잔여기간, 만 65세 이상은 3년 일괄 부여 없이 시·군·구청장 판단. 사업단 참여 제한기간 취업·창업도전형 3년(예비자활기업 선정 시 총 4년), 사회서비스형 5년, 근로준비형 1년(필요 시 1년 연장, 최대 2년) — 자활준비형은 기존 잔여기간으로 계산.';
   if(!d || !d.type || !d.date) return base;
-  if(group(d.type) === '자립도전형' && d.move !== DEFER && d.date >= '2027-01-01') return '<b>참여기간 3년 새로 부여: ' + esc(d.date) + ' ~ ' + esc(addDays(addMonths(d.date, 36), -1)) + '</b> (세부추진계획 — 자립도전형 ’27년 배치). 사업단 참여 제한기간 3년.';
-  if(d.move === DEFER) return '이동 유예라 참여기간은 <b>기존 잔여기간</b>으로 계산해요(세부추진계획).';
-  if(group(d.type) === '자립도전형') return '’27.1.1. 전 배치예요. 세부추진계획은 <b>’27년부터</b> 자립도전형 배치 시 3년을 새로 준다고 해서, 이 배치일로는 새로 부여되지 않을 수 있어요 — ’27년 재확인·배치 때 다시 보세요.';
-  return '참여기간은 <b>기존 잔여기간</b>으로 계산해요(자활준비형). 사업단 참여 제한기간: ' + (d.type === '사회서비스형' ? '사회서비스형 5년' : (d.type === '근로준비형' ? '근로준비형 1년(필요 시 1년 연장, 최대 2년)' : '3년')) + '(세부추진계획).';
+  var age = p ? ageAt(p.birth, d.date) : null;
+  if(group(d.type) === '자립도전형' && d.move !== DEFER && d.date >= '2027-01-01'){
+    if(age != null && age >= 65) return '<b>만 ' + age + '세(배치일 기준) — 만 65세 이상은 3년(36개월)을 일괄로 새로 주지 않아요.</b> 시·군·구청장이 판단한 기간에 따라 참여기간을 연장할 수 있어요(2차 매뉴얼 p.15 ㈔). 사업단 참여 제한기간 3년.';
+    return '<b>참여기간 3년 새로 부여: ' + esc(d.date) + ' ~ ' + esc(addDays(addMonths(d.date, 36), -1)) + '</b> (2차 매뉴얼 p.15 — 자립도전형 ’27년 배치). 기존 잔여기간이 36개월보다 길면 36개월 뒤 <b>남은 기간(잔여−36개월)만 더</b> 참여할 수 있어요. ' + (d.type === '창업도전형' ? '창업도전형에서 예비자활기업으로 선정되면 총 4년(48개월). ' : '') + '재확인으로 자활준비형에 재배치되면 기존 잔여기간으로 돌아가요.';
+  }
+  if(d.move === DEFER) return '이동 유예라 참여기간은 <b>기존 잔여기간</b>으로 계산해요(2차 매뉴얼 p.15).' + (d.type === '근로준비형' ? GR : '');
+  if(group(d.type) === '자립도전형') return '’27.1.1. 전 배치예요. 2차 매뉴얼은 <b>’27년 시범사업 기간에</b> 자립도전형으로 배치할 때 3년을 새로 준다고 해서, 이 배치일로는 새로 부여되지 않을 수 있어요 — ’27년 재확인·배치 때 다시 보세요.';
+  return '참여기간은 <b>기존 잔여기간</b>으로 계산해요(자활준비형). 사업단 참여 제한기간: ' + (d.type === '사회서비스형' ? '사회서비스형 5년(최초 배치 후 6개월 안에 재확인, 이후 1년마다)' : (d.type === '근로준비형' ? '근로준비형 1년(필요 시 1년 연장, 최대 2년)' : '3년')) + '(2차 매뉴얼).' + (d.type === '근로준비형' ? GR : '');
 }
 function closeEd(){ $('ov').classList.remove('on'); EP = null; renderList(); }
 $('edClose').onclick = function(){ if(EP && !(cur(EP).dec && cur(EP).dec.type)){ readEd(); save(); } closeEd(); };
@@ -580,7 +624,7 @@ function blankForm(codes, title, withRefs){
 function resultPage(p){
   var r = cur(p), s = score(r.ans), rec = recOf(r);
   var h = '<div class="pp">' + head('사례회의 자료 — 자립역량·환경 확인 결과') + '<p><b>' + esc(p.name) + '</b> (' + esc(p.birth) + ') · ' + esc(p.team) + ' · ' + esc(p.gubun) + ' · ' + r.n + '회차 · 확인일 ' + esc(r.date) + ' · 희망 ' + esc(r.hope || '-') + '</p>';
-  h += '<p style="font-size:13pt">총점 <b>' + (s.total == null ? '-' : s.total) + '</b>점 → <b>' + esc(rec || '-') + '</b>' + (s.border ? ' (' + s.border + ' — 세부추진계획 기준)' : '') + '</p>';
+  h += '<p style="font-size:13pt">총점 <b>' + (s.total == null ? '-' : s.total) + '</b>점 → <b>' + esc(rec || '-') + '</b>' + (s.border ? ' (' + s.border + ' — 2차 매뉴얼 기준)' : '') + '</p>';
   h += '<table><tr>' + AREAS.map(function(k){ return '<th>' + esc(k) + '</th>'; }).join('') + '</tr><tr>' + AREAS.map(function(k){ return '<td>' + (s.areas[k] == null ? '-' : s.areas[k]) + ' / ' + s.full[k] + '</td>'; }).join('') + '</tr></table>';
   h += '<table style="margin-top:6px"><tr><th>문항</th><th>주체</th><th>점</th><th>선택 내용</th></tr>' + DEFS.core.map(function(q){ var v = +r.ans[q.code] || 0; return '<tr><td>' + q.code + ' ' + esc(q.name) + '</td><td>' + esc(q.who) + '</td><td>' + (v || '-') + '</td><td>' + (v ? esc(q.opts[v-1]) : '') + '</td></tr>'; }).join('') + '</table>';
   h += '<table style="margin-top:6px"><tr><th>참고지표</th><th>확인결과</th><th>관련 사항</th></tr>' + DEFS.refs.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + esc((r.ref||{})[x.code] || '-') + '</td><td>' + esc((r.refnote||{})[x.code] || '') + '</td></tr>'; }).join('') + '</table>';
@@ -598,6 +642,166 @@ $('pMeet').onclick = function(){ var list = S.people.filter(function(p){ var I =
 function download(name, text, type){ var b = new Blob([text], {type:type}); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function csvCell(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 var YN = {'동의':'Y', '미동의':'N', '미동의(이동유예)':'N'};
+/* ── 매뉴얼·서식 탭 (2차 시범사업 운영 매뉴얼 2026.12.21. 요약 — 쪽수는 본문 쪽) ── */
+var MAN = [
+ {c:'확인', t:'누구를 확인하나요 (확인 대상)', p:'7', b:'<b>1차 시범사업 참여기관</b>: ① 신규 참여자 ② 기존 참여자 중 재확인 주기가 된 사람(자활준비형 의무 재확인)·사례관리팀이 재확인이 필요하다고 판단한 사람(사업단 적응도, 자립역량·환경 변화 등). <b>1차 미참여기관</b>: 신규·기존 참여자 전체. 확인 도구는 서식2 확인표 개정안.'},
+ {c:'확인', t:'확인 순서: 참고지표 → 핵심지표 → 사례회의', p:'8', b:'① 참고지표 7항목(신규는 게이트웨이 초기상담 때, 초기 기본면접기록지 활용) ② 핵심지표 15문항(신규는 게이트웨이 종료 후 IAP/ISP 수립 때·배치 전, 게이트웨이 중도 종결자는 제외) ③ 사례관리팀 사례회의로 최종 사업단 결정.'},
+ {c:'확인', t:'핵심지표 4영역 15문항 · 100점 · 누가 확인', p:'8', b:'근로역량(건강상태) 20점 — 참여자 / 자활의지: 자활심리 20점 — 참여자, 자활태도 10점 — 사례관리담당자 / 자활가능성 30점 — 사례관리팀 / 자활환경(자활장벽) 20점 — 사례관리팀. 이 도구: Q1~Q6 참여자, Q7~Q9 담당자, Q10~Q15 사례관리팀.'},
+ {c:'확인', t:'참고지표 7항목 — 점수에 안 들어감', p:'8·10', b:'장애요인: 연령·학력(문해력)·신용채무·범죄경력 / 직무적합: 자격증·근로경력·정보활용역량(참여자 자기보고). 배치 조정·서비스 연계 참고자료. 연령은 숫자가 아니라 배정 사업단 직무 요구와 대비, 학력은 최종학력이 아니라 문해력, 범죄경력은 직무 관련성과 법령상 취업 제한 기준.'},
+ {c:'사례회의', t:'사례회의 구성·시점·자료', p:'9', b:'구성: 센터장(<b>참석 필수</b>) + 사례관리팀(실장·자활사례관리사·게이트웨이 전담관리자 등) + 사업단 담당 팀장. 시점: 핵심·참고지표 확인 후, 배치 전. 자료: 확인 결과(핵심·참고), IAP/ISP, 상담 결과·특이 관찰사항. 자활사례관리 매뉴얼 STEP3 절차.'},
+ {c:'사례회의', t:'유형은 점수로, 사업단은 사례회의로', p:'9', b:'① 사업단 유형 = 핵심지표 점수 ② 유형 안의 개별 사업단 = 참고지표·희망 자활경로(취/창업)·직무적합성 등. 신규는 점수 유형 배치 원칙. 기존은 점수 원칙이되 <b>이동에 동의하지 않으면 ’27년 시범사업 기간 한시 이동 유예</b>.'},
+ {c:'사례회의', t:'참고지표 조치 A·B, 유형 조정은 핵심지표 재확인', p:'9·10', b:'A 배치 유지 + 서비스 연계: 유형·사업단 유지, ISP에 연계 계획 — 담당자 기록, 사례관리팀 확인. B 유형 내 사업단 조정: 장애요인에 맞게 사업단·직무 조정 — 사례관리팀 협의, 사유·회의 결과 기록. <b>유형 조정(자립도전↔사회서비스↔근로준비)이 필요하면 참고지표만으로 바꾸지 않고 핵심지표 재확인 후 점수로 다시 결정.</b> 예) 82점·급여 압류 → 자립도전 유지 + 금융복지상담 / 68점·PC 어려움 → 사회서비스형 안 대체 직무 + 디지털 교육.'},
+ {c:'배치', t:'점수별 배치 기준', p:'11', b:'100~75점 자립도전형 — 희망 자활경로 「취업」 취업도전형, 「창업」 창업도전형 / 74~55점 사회서비스형(자활역량 낮으나 의지 높은 자) / 54~0점 근로준비형(의지가 매우 낮거나 자활장벽 완화가 먼저인 자). 이 도구는 74.x점 → 사회서비스형, 54.x점 → 근로준비형으로 봅니다.'},
+ {c:'재확인', t:'재확인 주기 (중간 점검)', p:'11·28·30', b:'자립도전형: 사례관리팀 판단(이의제기·부적응 등 특이상황). 사회서비스형: <b>최초 배치 후 6개월 이내</b>, 이후 1년마다. 근로준비형: 6개월 이내. 필요하면 재배치(상위유형 이동 등).'},
+ {c:'재확인', t:'종료 전 최종 재확인과 생략', p:'11', b:'시범사업 종료 1개월 전(<b>~11.30.</b>)까지 최종 재확인·필요 시 재배치. 단 <b>가장 최근 확인일~기한이 6개월 미만이면 생략 가능</b> — 예) 4월에 마지막으로 확인 → 최종 재확인 필요, 8월에 확인 → 생략 가능(6.1. 이후 확인이면 생략 가능).'},
+ {c:'비율', t:'자립도전형 최소 배치 비율', p:'12', b:'도시형 25%(예외 22%) · 도농형 15%(예외 10%) · 농촌형 10%(예외 없음). 예외: ’26.10. 자활정보시스템 기준 참여자 수와 평균 자활역량평가 점수가 둘 다 지역유형 평균보다 낮은 도시·도농형 — 평균 도시형 191명·69.8점, 도농형 114명·67.7점. 목표비율은 지자체와 협의해 최소 비율 이상으로.'},
+ {c:'비율', t:'배치 비율 계산', p:'12·13', b:'시범기간(’27.1.~12.) <b>매월 말일 비율의 평균</b>. 분모 = 전체 참여자(기존+신규) − 도우미형·청년자립도전·시간제 근로 참여자, 분자 = 그중 자립도전형 배치자. 종료 때 검증, 운영현황·결과보고서에 자활정보시스템 배치비율 첨부. 도우미·청년 사업단을 개편에 넣은 센터는 모수에서 빼지 않음.'},
+ {c:'비율', t:'유형별 인원 비율(참고)', p:'4·30', b:'자립도전형 지역유형별 10~25%, 사회서비스형 60% 내외, 근로준비형 15% 내외. 근로준비형 15%는 검증 대상은 아니나 최대한 지키고, 필요하면 지자체 승인 후 초과 가능.'},
+ {c:'비율', t:'시간제 자활근로는 어떻게', p:'12·14', b:'근로준비형(일 5시간)과 시간제 자활근로(일 4시간)는 별개 — 시간제가 근로준비형으로 자동 연계되지 않음. 시간제는 개편 제외가 원칙. 전일제 사업단과 통합 운영하거나 별도 시간제 사업단을 유지하면 비율 산정 제외, 본인 희망으로 역량 확인 후 전일제로 참여하면 산정.'},
+ {c:'사업단', t:'기존 사업단 개편·전환', p:'14', b:'매출액·업종이 아니라 사업단 목적·운영방식·참여자 자활목적으로 센터가 판단. 전환하면 운영기간 새로 부여. 대응 유형: 시장진입형↔창업도전형, 인턴형↔취업도전형, 사회서비스형(수익형)↔사회서비스형, 사회서비스형(공익형)↔근로준비형 — 대응 유형이면 월차 승계, 아니면 개편 전 월차 정산. 매출액은 사업단별 정산(이월 안 됨), 사업장·장비는 계속 사용 가능.'},
+ {c:'기간', t:'자립도전형 참여기간 3년 새로 부여', p:'15', b:'’27년 시범사업 기간에 자립도전형으로 배치되면 36개월 새로 부여. 기존 잔여 36개월 이하 → 36개월 후 종료 / 36개월 초과 → 36개월 뒤 (잔여−36개월)만 추가. <b>확인 미동의·이동 미동의(유예)는 기존 잔여기간</b>, 자활준비형은 일괄 기존 잔여기간.'},
+ {c:'기간', t:'참여기간 특수 사례', p:'15', b:'만기 임박자(예: 58개월 참여)도 36개월 부여 / 만료·연장: 조건부 수급자 3년 일괄 연장 가능, 희망 참여자는 지방생활보장위원회 결정으로 1년 단위 / 36개월 중 자활준비형으로 재배치 → 기존 잔여기간 / 창업도전형 → 예비자활기업 선정 시 총 4년(48개월) / <b>만 65세 이상은 3년 일괄 부여 안 함</b>(시·군·구청장 판단).'},
+ {c:'사업단', t:'취업도전형 (舊 인턴형)', p:'16~23', b:'대상: 75점 이상 + 희망 「취업」. 전체 최대 3년 = 취업역량강화과정(최대 6개월) + 체험형 직무훈련(최대 6개월, 종료 후 1개월 내 구직활동) + 직접전환형(6개월~, 1개 업체 12개월+1회 연장 총 24개월, 채용 전환 확약). 과정 사이 재이동 가능. 전일제만(시간제 불가). 인턴처는 법인 원칙, 광역 인증 DB 개인사업자 가능.'},
+ {c:'사업단', t:'창업도전형', p:'24~27', b:'대상: 75점 이상 + 희망 「창업」. 최대 3년(예비자활기업 지정 시 총 4년). 3년 내 미창업이면 사업단 종료·정산, 참여자는 일괄 재확인 후 재배치. 자활집중형(개발원 공모, 전국화·프랜차이즈) / 일반형(센터 자율). 예비자활기업: 2년 이상 사업단 심사.'},
+ {c:'사업단', t:'사회서비스형', p:'28', b:'대상: 55~74점. 참여자 최대 5년, 사업단 기간 제한 없음. 최소 1년마다 재확인(최초 배치 후 6개월 이내). 舊 사회서비스형 단가. 자활준비형(사회서비스+근로준비) 예산 통합, 인건비:사업비 80:20. 원칙적으로 주 5일.'},
+ {c:'사업단', t:'근로준비형', p:'30~31', b:'대상: 55점 미만(자활장벽 완화가 먼저인 사람 우선). <b>자활역량평가 70점 이상은 참여 불가.</b> 참여자 1년 + 필요 시 1년 연장(최대 2년). 배치 후 6개월 이내 재확인. 일 5시간(반장도 5시간), 舊 사회서비스형 단가. 자활장벽 완화 프로그램(사례관리팀·전문상담사 월 2회 이상 개별 상담 권고, 정신건강복지센터 등 연계) — 상담·치료·교육 시간은 근무시간 인정(증빙 서식10).'},
+ {c:'급여', t:'유형별 일 급여(’27 기준)', p:'4', b:'창업도전형·취업도전형 68,520원(8,565원×8시간) · 사회서비스형 59,980원(7,497원×8시간) · 근로준비형 37,485원(7,497원×5시간).'},
+ {c:'보고', t:'사업계획 변경', p:'13·39', b:'신청 때 낸 사업계획을 시·군·구가 보완·변경이 필요하다고 보면 <b>개시 후 1개월 안(~’27.1.)</b> 서식1로 변경승인, 시·군·구 → 복지부 보고.'},
+ {c:'보고', t:'운영현황 보고 (매월)', p:'40', b:'<b>매월 말까지 자활정보시스템에 확인 결과·배치 입력 필수</b> → <b>매월 첫째 주 금요일까지</b> 서식4(+붙임 엑셀 사업단 세부운영현황) 시·군·구 보고 → 시·군·구가 개발원(pilot@kdissw.or.kr) 제출. 배치 비율 등은 자활정보시스템에서 일괄 추출.'},
+ {c:'보고', t:'최종 결과·정산 보고', p:'40', b:'사업 종료일부터 1개월 안: 서식11 최종결과보고서(+엑셀), 서식12 정산보고서·현금출납부 → 시·군·구 → 복지부.'},
+ {c:'기타', t:'매뉴얼에 없는 것은', p:'5', b:'이 매뉴얼에 따로 정하지 않은 사항은 「2027년 자활사업 안내」를 따름.'}
+];
+var CAL = [
+ ['’27.1.1.', '맞춤형 사업단으로 전환 배치 시작(연속참여자 12.31. 탈퇴 → 이월 → 확인표 → 확정 → 신규 사업단 배정: 자정시 매뉴얼)', '자정시 매뉴얼'],
+ ['~’27.1.31.', '사업계획 보완 필요 시 서식1 변경승인(시·군·구 → 복지부)', 'p.13·39'],
+ ['매월 말일', '자활정보시스템에 확인 결과·배치 입력 마감 / 배치 비율 측정일', 'p.12·40'],
+ ['매월 첫째 주 금요일', '서식4 운영현황보고서 시·군·구 제출(분기 항목은 3·6·9·12월)', 'p.40'],
+ ['최초 배치 후 6개월', '사회서비스형·근로준비형 재확인(이후 사회서비스형 1년, 근로준비형 6개월)', 'p.11'],
+ ['’27.5.31.까지 확인한 사람', '11.30.까지 최종 재확인 필요(6.1. 이후 확인했으면 생략 가능)', 'p.11'],
+ ['~’27.11.30.', '종료 1개월 전 최종 재확인·필요 시 재배치', 'p.11'],
+ ['’27.12.31.', '시범사업 종료 · 이동 유예 끝', 'p.7·9'],
+ ['종료 후 1개월 안', '서식11 최종결과보고서·서식12 정산보고서', 'p.40']
+];
+var FORMS = [
+ ['1', '사업계획서(필요 시)', '신청 때 제출, 보완 필요 시 ’27.1.까지 변경', '시·군·구 → 복지부', ''],
+ ['2', '참여자 자립역량·환경 확인표', '확인·재확인 때마다(핵심 15문항 + 참고 7항목)', '자활정보시스템 입력', 'f2'],
+ ['3', '참여자 자립역량·환경 확인 동의서', '확인 전 참여자 동의(미동의면 그 차수 등록 불가)', '센터 보관', 'f3'],
+ ['4', '운영현황보고서 + 엑셀(사업단 세부운영현황)', '매월 첫째 주 금요일까지', '시·군·구 → 개발원', 'f4'],
+ ['5', '인턴처 체크리스트', '취업도전형 인턴처 발굴 때', '광역자활센터', ''],
+ ['6', '취업도전형 인턴 인력운영 계획서(기업용)', '자체 발굴 인턴처 DB 등록 요청', '광역자활센터', ''],
+ ['7', '개인정보 수집·이용 동의서(기업용)', '서식6과 함께', '광역자활센터', ''],
+ ['8', '취업도전형 인턴 계약서', '인턴 파견 때', '센터·인턴처', ''],
+ ['9', '직접전환형 인턴 채용 확약서', '직접전환형 파견 때', '센터·인턴처', ''],
+ ['10', '자활장벽 완화 프로그램 서비스 제공 확인서', '근로준비형 외부 상담·치료 근무시간 인정 증빙', '센터 보관', 'f10'],
+ ['11', '최종결과보고서 + 엑셀(사업단 세부운영결과)', '종료 후 1개월 안', '시·군·구 → 복지부', 'f11'],
+ ['12', '정산보고서 및 현금출납부(엑셀)', '종료 후 1개월 안', '시·군·구 → 복지부', '']
+];
+var manCat = '';
+function hlite(t, q){ if(!q) return t; var out = '', i = 0, lt = t.toLowerCase(), lq = q.toLowerCase(); while(true){ var j = lt.indexOf(lq, i); if(j < 0) break; var lt2 = t.lastIndexOf('<', j), gt2 = t.lastIndexOf('>', j); if(lt2 > gt2){ out += t.slice(i, j + q.length); i = j + q.length; continue; } out += t.slice(i, j) + '<mark>' + t.slice(j, j + q.length) + '</mark>'; i = j + q.length; } return out + t.slice(i); }
+function renderMan(){
+  var q = ($('manQ').value || '').trim(), qs = q.split(/\s+/).filter(Boolean);
+  var cats = []; MAN.forEach(function(m){ if(cats.indexOf(m.c) < 0) cats.push(m.c); });
+  $('manChips').innerHTML = ['전체'].concat(cats).map(function(c){ return '<button type="button" data-c="' + (c === '전체' ? '' : c) + '"' + ((c === '전체' ? '' : c) === manCat ? ' class="on"' : '') + '>' + c + '</button>'; }).join('');
+  var list = MAN.filter(function(m){ if(manCat && m.c !== manCat) return false; var txt = (m.t + ' ' + m.b.replace(/<[^>]+>/g,'') + ' ' + m.c).toLowerCase(); return qs.every(function(w){ return txt.indexOf(w.toLowerCase()) >= 0; }); });
+  $('manList').innerHTML = list.map(function(m){ var b = m.b, t = esc(m.t); qs.forEach(function(w){ b = hlite(b, w); t = hlite(t, w); }); return '<div class="mi"><h4>' + t + '<small>' + esc(m.c) + ' · 매뉴얼 p.' + esc(m.p) + '</small></h4><div>' + b + '</div></div>'; }).join('') || '<div class="empty" style="display:block">찾는 내용이 없어요. 다른 낱말로 찾아보세요.</div>';
+  $('manN').textContent = list.length + '건';
+}
+$('manQ').oninput = renderMan;
+$('manChips').onclick = function(e){ var b = e.target.closest('button[data-c]'); if(!b) return; manCat = b.dataset.c; renderMan(); };
+$('manCal').tBodies[0].innerHTML = CAL.map(function(r){ return '<tr><td><b>' + esc(r[0]) + '</b></td><td class="w">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+$('formList').innerHTML = FORMS.map(function(f){
+  var act = {f2:'<button class="btn sm" data-f="f2p">빈 확인표(참여자)</button><button class="btn sm" data-f="f2s">빈 확인표(담당자·팀)</button><button class="btn sm" data-f="f2m">작성된 결과지</button>', f3:'<button class="btn sm pri" data-f="f3">동의서 인쇄</button>', f4:'<button class="btn sm pri" data-f="f4">특이사항 문안</button>', f10:'<button class="btn sm pri" data-f="f10">확인서 인쇄</button>', f11:'<button class="btn sm pri" data-f="f4">특이사항 문안(연간)</button>'}[f[4]] || '<span class="note" style="margin:0">원본 서식에 작성</span>';
+  return '<tr><td><b>서식' + f[0] + '</b><br>' + esc(f[1]) + '</td><td class="w">' + esc(f[2]) + '</td><td>' + esc(f[3]) + '</td><td>' + act + '</td></tr>';
+}).join('');
+$('formList').onclick = function(e){
+  var b = e.target.closest('button[data-f]'); if(!b) return; var f = b.dataset.f;
+  if(f === 'f2p') return $('pBlankP').click();
+  if(f === 'f2s') return $('pBlankS').click();
+  if(f === 'f2m') return $('pMeet').click();
+  ['f3Box','f10Box','f11Box'].forEach(function(id){ $(id).hidden = true; });
+  var box = {f3:'f3Box', f10:'f10Box', f4:'f11Box'}[f]; $(box).hidden = false; $(box).scrollIntoView({behavior:'smooth', block:'center'});
+  if(f === 'f4' && /연간/.test(b.textContent)) $('f11Rng').value = 'y';
+};
+function ctr(){ return S.center || '○○지역자활센터'; }
+function form3(name){
+  return '<div class="pp"><h2 style="text-align:center">참여자 자립역량·환경 확인 동의서</h2>' +
+    '<p style="line-height:1.9">' + esc(ctr()) + '는 「참여자 역량별 맞춤형 자활지원체계」 개편 2차 시범사업에 참여하고 있습니다. 이에 ' + esc(ctr()) + '에서 실시하는 “참여자 자립역량·환경 확인”에 대해 아래의 내용을 충분히 읽으신 후 동의 여부를 결정하여 주시기 바랍니다.</p>' +
+    '<p style="line-height:1.9"><b>1. 목적</b><br>자활 참여자의 자립역량 및 환경을 종합적으로 파악하여, 향후 적합한 자활사업단 배치 및 지원 방향 설정을 위한 기초자료로 활용</p>' +
+    '<p style="line-height:1.9"><b>2. 주요 내용</b><br>- 근로역량 및 여건, 자활의지, 자활가능성, 자활환경 등</p>' +
+    '<p style="line-height:1.9"><b>3. 활용 범위</b><br>- 자활사업단 배치 및 참여자 맞춤형 자활지원계획 수립에 활용<br>- 향후 시범사업 운영 및 제도 개선 검토를 위한 기초자료로 활용</p>' +
+    '<p>※ 개인을 식별할 수 있는 정보는 관련 법령에 따라 보호되며, 목적 외 용도로 사용되지 않습니다.</p>' +
+    '<p style="margin-top:16px">본인은 위와 같이 ' + esc(ctr()) + '에서 “참여자 자립역량·환경 확인”을 진행하는 것을 동의하십니까?</p>' +
+    '<p style="font-size:13pt;margin:10px 0 24px"><span class="box5"></span> 동의 &nbsp;&nbsp;&nbsp; <span class="box5"></span> 미동의</p>' +
+    '<p style="text-align:center">20&nbsp;&nbsp;&nbsp;&nbsp; 년 &nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp; 일</p>' +
+    '<p style="text-align:center;margin-top:18px">본인 성명 &nbsp; <b>' + (name ? esc(name) : '&nbsp;'.repeat(24)) + '</b> &nbsp;&nbsp; (서명 또는 인)</p>' +
+    '<p style="text-align:center;margin-top:30px">보건복지부, 한국자활복지개발원, ' + esc(ctr()) + '</p><p style="font-size:9pt;color:#555;text-align:right">2차 시범사업 매뉴얼 서식3</p></div>';
+}
+$('f3Go').onclick = function(){
+  var w = $('f3Who').value, list = w === 'blank' ? [''] : S.people.filter(function(p){ return w === 'all' || !p.rounds.length || !p.rounds.some(function(r){ return r.agree; }); }).map(function(p){ return p.name; });
+  if(!list.length){ alert('해당하는 사람이 없어요.'); return; }
+  $('print').innerHTML = list.map(form3).join(''); window.print();
+};
+function form10(name){
+  var td = function(t, w){ return '<td' + (w ? ' style="width:' + w + '"' : '') + '>' + t + '</td>'; };
+  return '<div class="pp"><h2 style="text-align:center">자활장벽 완화 프로그램 서비스 제공 확인서</h2><table>' +
+    '<tr><th rowspan="3" style="width:16%">제공기관</th><th style="width:14%">기관명</th>' + td('', '') + '</tr><tr><th>연락처</th>' + td('') + '</tr><tr><th>주 소</th>' + td('') + '</tr>' +
+    '<tr><th rowspan="3">수혜자<br>(수혜기관)</th><th>성명<br>(기관명)</th>' + td((name ? esc(name) + ' (' : '') + esc(ctr()) + (name ? ')' : '')) + '</tr><tr><th>연락처</th>' + td('') + '</tr><tr><th>주 소</th>' + td('') + '</tr>' +
+    '<tr><th rowspan="5">서비스<br>제공<br>내용</th><th>서비스명</th>' + td('') + '</tr><tr><th>제공일시</th>' + td('') + '</tr><tr><th>수혜자수</th>' + td('') + '</tr><tr><th>수혜대상</th>' + td('') + '</tr><tr><th>수혜내용</th>' + td('<div style="height:70px"></div>') + '</tr></table>' +
+    '<p style="margin-top:16px;line-height:2">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )는 위와 같이 서비스를 제공하였으며,<br>( ' + esc(ctr()) + ' )에서는 서비스를 받았음을 인정합니다.</p>' +
+    '<p style="text-align:center;margin:14px 0">20&nbsp;&nbsp;&nbsp;&nbsp; 년 &nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp; 일</p>' +
+    '<p style="text-align:right;line-height:2.2">제공기관 : ______________ 대 표 : ______________ (인)<br>수혜기관 : ' + esc(ctr()) + ' 대 표 : ______________ (인)</p><p style="font-size:9pt;color:#555;text-align:right">2차 시범사업 매뉴얼 서식10</p></div>';
+}
+$('f10Go').onclick = function(){
+  var list = $('f10Who').value === 'blank' ? [''] : S.people.filter(function(p){ var I = info(p); return I.placed && I.placed.type === '근로준비형'; }).map(function(p){ return p.name; });
+  if(!list.length){ alert('근로준비형으로 배치된 사람이 없어요.'); return; }
+  $('print').innerHTML = list.map(form10).join(''); window.print();
+};
+$('f11Go').onclick = function(){ var y = $('f11Rng').value === 'y'; var t = report4(y ? (S.settings.cut || '2027-12-31').slice(0,4) : today().slice(0,7)); if(y) t = t.replace('운영현황보고서(서식4)', '최종결과보고서(서식11)').replace('□ 자립역량·환경 확인 및 사업단 배치 현황', '□ 자립역량·환경 확인 및 사업단 배치 결과'); $('f11Out').value = t; $('f11Out').hidden = false; };
+renderMan();
+
+/* 서식4(2차 매뉴얼 p.40·서식 p.81) 「확인 및 배치 주요 특이사항」「사례회의 운영 현황」 문안 — 이름 없이 */
+function report4(ym){
+  var L = [], diff = [], moved = [], meets = {}, n = 0, cnt = {};
+  S.people.forEach(function(p){
+    var prev = '';
+    p.rounds.forEach(function(r){
+      var d = r.dec; if(!d || !d.type){ return; }
+      var inM = (d.meet || d.date || '').indexOf(ym) === 0 || (d.date || '').indexOf(ym) === 0;
+      if(inM){
+        n++; cnt[d.type] = (cnt[d.type] || 0) + 1;
+        if(d.rec && group(d.rec) !== group(d.type)) diff.push('· ' + (d.rec || '-') + '(' + (d.total == null ? '-' : d.total) + '점) → ' + d.type + (d.move === DEFER ? ' [이동 미동의·유예]' : '') + (d.note ? ' : ' + d.note.replace(/\s+/g,' ') : ''));
+        else if(d.rec && d.rec !== d.type) diff.push('· ' + d.rec + ' → ' + d.type + ' [희망 경로]' + (d.note ? ' : ' + d.note.replace(/\s+/g,' ') : ''));
+        if(r.kind !== '최초' && prev && group(prev) !== group(d.type)) moved.push('· ' + prev + ' → ' + d.type + ' (' + (d.total == null ? '-' : d.total) + '점)' + (d.note ? ' : ' + d.note.replace(/\s+/g,' ') : ''));
+        var mk = d.meet || '(회의일 미기록)'; meets[mk] = meets[mk] || {n:0, att:{}, chief:true, acts:{}}; meets[mk].n++; if(d.att) meets[mk].att[d.att] = 1; if(!d.chief) meets[mk].chief = false; if(d.act && d.act !== '해당없음') meets[mk].acts[d.act] = (meets[mk].acts[d.act] || 0) + 1;
+      }
+      prev = d.type;
+    });
+  });
+  L.push('■ 운영현황보고서(서식4) 기입용 — ' + (S.center || '') + ' · ' + ym + ' · 이 도구 기록 기준(참고)');
+  L.push('※ 배치 인원·비율은 자활정보시스템 수치를 쓰세요(서식4: 자활정보시스템 일괄 추출). 아래는 이 도구에 넣은 기록입니다.');
+  L.push('');
+  L.push('□ 자립역량·환경 확인 및 사업단 배치 현황');
+  L.push(' ❍ (참고) 이 달 확정 ' + n + '명' + (n ? ' — ' + TYPES.filter(function(t){ return cnt[t]; }).map(function(t){ return t + ' ' + cnt[t]; }).join(' · ') : ''));
+  L.push(' ❍ 확인 및 배치 주요 특이사항');
+  L.push('   - 참여자 희망 등을 반영하여 당초 확인 결과와 다르게 배치: ' + diff.length + '명');
+  diff.forEach(function(x){ L.push('     ' + x); });
+  L.push('   - 재확인에 따른 재배치(유형 변경): ' + moved.length + '명');
+  moved.forEach(function(x){ L.push('     ' + x); });
+  L.push('');
+  L.push('□ 사례회의 운영 현황');
+  var keys = Object.keys(meets).sort();
+  if(!keys.length) L.push(' ❍ 이 달 사례회의 기록 없음');
+  keys.forEach(function(k){ var m = meets[k];
+    L.push(' ❍ (회의 일시 및 장소) ' + k + ' / 장소: ');
+    L.push('   - (회의 참여자) ' + (Object.keys(m.att).join(', ') || '(미기록)') + (m.chief ? '' : ' ※ 센터장 참석 미기록 있음'));
+    L.push('   - (회의 내용) 자립역량·환경 확인 결과 검토 및 사업단 배치 결정 ' + m.n + '명' + (Object.keys(m.acts).length ? ' · 참고지표 조치 ' + Object.keys(m.acts).map(function(a){ return a + ' ' + m.acts[a]; }).join(', ') : ''));
+  });
+  L.push(' ❍ (운영 결과 사후조치 사항) ');
+  return L.join('\n');
+}
+$('r4Month').value = today().slice(0,7);
+$('r4Go').onclick = function(){ var ym = $('r4Month').value || today().slice(0,7); $('r4Out').value = report4(ym); $('r4Out').hidden = false; $('r4Copy').hidden = false; };
+$('r4Copy').onclick = function(){ $('r4Out').select(); try{ navigator.clipboard.writeText($('r4Out').value); }catch(e){ document.execCommand('copy'); } $('r4Copy').textContent = '복사했어요'; setTimeout(function(){ $('r4Copy').textContent = '복사'; }, 1500); };
 $('xCsv').onclick = function(){
   var withRef = $('xRef').checked;
   var head = ['이름','생년월일','사업단','구분','회차','확인일','작성자','작성동의(Y/N)','희망 자활경로'].concat(DEFS.core.map(function(q){ return q.code + ' ' + q.name; }), AREAS, ['총점','점수 유형','경계','배치 유형','배치 사업단','배치일','배정동의(Y/N)','참고지표 조치','조치 내용','다음 재확인']);
