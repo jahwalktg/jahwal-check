@@ -76,7 +76,7 @@ a{color:var(--blue)}
   <div class="more">
     <h2>여기서 답을 못 찾았다면</h2>
     <p id="nbText">매뉴얼·서식·설명회 자료 전체를 넣어 둔 <b>NotebookLM 노트북</b>에서 자유롭게 물어볼 수 있어요(구글 계정 필요). 답에 붙는 출처 번호를 눌러 원문을 꼭 확인하세요. AI가 만든 답이라 틀릴 수 있습니다.</p>
-    <p><a class="btn pri" id="nbGo" href="#" target="_blank" rel="noopener" hidden>NotebookLM에서 더 물어보기</a> <span id="nbWait" hidden>노트북 주소는 준비 중이에요.</span></p>
+    <p><a class="btn pri" id="nbGo" href="#" target="_blank" rel="noopener" hidden>채팅으로 질문하기</a> <a id="nbFull" href="#" target="_blank" rel="noopener" hidden style="margin-left:10px;font-size:.92em">자료 원문까지 함께 보기(전체 화면)</a> <span id="nbWait" hidden>노트북 주소는 준비 중이에요.</span></p>
     <p style="margin:0"><b>그래도 확실하지 않으면 한국자활복지개발원에 문의하세요.</b> 개발원 답변이 최종 기준입니다.</p>
   </div>
 
@@ -133,7 +133,7 @@ a{color:var(--blue)}
     $('upd').textContent = d.updated || '';
     $('srcs').innerHTML = d.sources.map(function(s){ return '<li><b>' + esc(s.name) + '</b> (' + esc(s.date) + ') — ' + esc(s.by) + '</li>'; }).join('');
     var ok = /^https:\/\/(notebooklm|notebook)\.google\.com\//.test(d.notebook_url || '');
-    $('nbGo').hidden = !ok; $('nbWait').hidden = ok; if(ok) $('nbGo').href = d.notebook_url;
+    $('nbGo').hidden = !ok; $('nbWait').hidden = ok; if(ok){ $('nbGo').href = d.notebook_url; $('nbFull').hidden = false; $('nbFull').href = d.notebook_url.replace(/\/preview\/?$/, ''); $('nbGo').onclick = function(e){ var w = Math.min(520, screen.availWidth), h = Math.min(780, screen.availHeight); var win = window.open(d.notebook_url, 'jahwalNb', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.max(0, screen.availWidth - w - 24) + ',top=40'); if(win){ e.preventDefault(); win.focus(); } }; }
     chips(); render();
   }).catch(function(){ $('list').innerHTML = '<div class="empty">자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.</div>'; });
 })();
