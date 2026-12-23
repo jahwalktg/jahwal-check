@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>맞춤형 자활 2차 시범사업 — 궁금한 점 찾기</title>
+<style>
+:root{--blue:#1A6EFF;--navy:#1A2B50;--red:#C62828;--bg:#F3F6FC;--surface:#fff;--line:#D5DDEC;--ink:#18233F;--muted:#5B6885;--amber-bg:#FFF8E1;--amber-line:#FFB800;--red-bg:#FDECEC;--chip:#EAF0FB}
+@media (prefers-color-scheme:dark){:root{--blue:#6BA1FF;--navy:#27407A;--red:#FF8A8A;--bg:#0E1630;--surface:#17224A;--line:#2F3F73;--ink:#EAF0FF;--muted:#A9B6D6;--amber-bg:#3A3110;--amber-line:#C99A00;--red-bg:#3B1A22;--chip:#22316A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;line-height:1.3;margin:2px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.warn{border:2.5px solid var(--red);background:var(--red-bg);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.warn h2{margin:0 0 6px;font-size:19px;color:var(--red)}
+.warn ul{margin:0;padding-left:20px}
+.warn li{margin:3px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+#q{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+#q:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chips button{min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cnt{color:var(--muted);font-size:14px;margin:8px 2px}
+details.qa{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;margin:0 0 8px;overflow:hidden}
+details.qa>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"Q";flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;margin-top:1px}
+details.qa[open]>summary{border-bottom:1.5px solid var(--line)}
+.cat{flex:none;margin-left:auto;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.ans{padding:13px 16px 14px}
+.ans p{margin:0 0 10px}
+.src{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+.src b{display:block;font-size:13.5px;color:var(--muted)}
+.must{margin:0;padding:9px 12px;border-radius:10px;border:2px solid var(--red);background:var(--red-bg);font-size:15px;font-weight:700;color:var(--red)}
+.row{display:flex;justify-content:flex-end;margin-top:8px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+mark{background:#FFE58A;color:#18233F;padding:0 1px;border-radius:3px}
+.more{margin:18px 0 0;padding:16px;border-radius:14px;background:var(--amber-bg);border:2px solid var(--amber-line)}
+.more h2{margin:0 0 6px;font-size:19px}
+.more p{margin:0 0 10px}
+.foot{margin-top:22px;font-size:14.5px;color:var(--muted)}
+.foot h3{font-size:15.5px;color:var(--ink);margin:14px 0 4px}
+.foot ul{margin:0;padding-left:20px}
+.empty{padding:22px;text-align:center;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted)}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="sub" style="margin:0">맞춤형 자활지원체계 개편 2차 시범사업 · 실무자용</p>
+  <h1>궁금한 점 찾기</h1>
+  <p class="sub">매뉴얼과 설명회 질의응답에서 자주 묻는 내용을 질문별로 모았어요. 답마다 어느 자료 몇 쪽에서 나온 것인지 적었습니다.</p>
+
+  <div class="warn" role="note">
+    <h2>꼭 읽어 주세요 — 공식 도구가 아닙니다</h2>
+    <ul>
+      <li>현장 실무자 개인이 만든 <b>참고용</b> 자료입니다. <b>보건복지부·한국자활복지개발원의 공식 답변이 아닙니다.</b></li>
+      <li>여기 적힌 답은 아래 「기준 자료」를 옮겨 정리한 것입니다. <b>실제로 처리하기 전에 반드시 원문을 확인하고, 한국자활복지개발원(또는 시·군·구)에 문의해 확인받으세요.</b></li>
+      <li>이 자료와 공식 안내가 다르면 <b>공식 안내가 우선</b>입니다. 안내가 바뀌면 이 페이지도 고쳐 나갑니다(마지막으로 고친 날 <b id="upd"></b>).</li>
+    </ul>
+  </div>
+
+  <div class="bar">
+    <label for="q" style="position:absolute;left:-9999px">찾을 낱말</label>
+    <input type="search" id="q" placeholder="낱말로 찾기 — 예: 유예, 재확인, 36개월, 반장, 차수추가, 배치비율" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="분야"></div>
+  </div>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
+  <div id="list"></div>
+
+  <div class="more">
+    <h2>여기서 답을 못 찾았다면</h2>
+    <p id="nbText">매뉴얼·서식·설명회 자료 전체를 넣어 둔 <b>NotebookLM 노트북</b>에서 자유롭게 물어볼 수 있어요(구글 계정 필요). 답에 붙는 출처 번호를 눌러 원문을 꼭 확인하세요. AI가 만든 답이라 틀릴 수 있습니다.</p>
+    <p><a class="btn pri" id="nbGo" href="#" target="_blank" rel="noopener" hidden>NotebookLM에서 더 물어보기</a> <span id="nbWait" hidden>노트북 주소는 준비 중이에요.</span></p>
+    <p style="margin:0"><b>그래도 확실하지 않으면 한국자활복지개발원에 문의하세요.</b> 개발원 답변이 최종 기준입니다.</p>
+  </div>
+
+  <div class="foot">
+    <h3>기준 자료</h3>
+    <ul id="srcs"></ul>
+    <h3>함께 쓰는 도구</h3>
+    <ul><li><a href="../">자립역량·환경 확인표 도우미</a> — 확인표 15문항 점수·유형·재확인 일정</li></ul>
+  </div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var D = null, cat = '';
+  var MUST = '※ 참고용입니다 — 처리 전에 원문을 확인하고, 반드시 한국자활복지개발원에 문의해 확인받으세요.';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function plain(h){ var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+  function hl(html, words){
+    if(!words.length) return html;
+    var re = new RegExp('(' + words.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    return html.split(/(<[^>]+>)/).map(function(part){ return part.charAt(0) === '<' ? part : part.replace(re, '<mark>$1</mark>'); }).join('');
+  }
+  function render(){
+    var words = $('q').value.trim().split(/\s+/).filter(Boolean);
+    var rows = D.items.map(function(it, i){ return {it:it, i:i}; }).filter(function(x){
+      if(cat && x.it.c !== cat) return false;
+      var text = (x.it.q + ' ' + plain(x.it.a) + ' ' + x.it.src.join(' ') + ' ' + x.it.c).toLowerCase();
+      return words.every(function(w){ return text.indexOf(w.toLowerCase()) >= 0; });
+    });
+    $('cnt').textContent = rows.length + '개 / 전체 ' + D.items.length + '개' + (words.length || cat ? ' — 찾는 조건에 맞는 것만 보여요' : '');
+    $('list').innerHTML = rows.length ? rows.map(function(x){
+      var it = x.it;
+      return '<details class="qa"' + (words.length && rows.length <= 5 ? ' open' : '') + '><summary><span>' + hl(esc(it.q), words) + '</span><span class="cat">' + esc(it.c) + '</span></summary><div class="ans"><p>' + hl(it.a, words) + '</p>' +
+        '<p class="src"><b>출처</b>' + it.src.map(function(s){ return hl(esc(s), words); }).join('<br>') + '</p>' +
+        '<p class="must">' + MUST + '</p><div class="row"><button class="btn" data-copy="' + x.i + '">질문·답·출처 복사</button></div></div></details>';
+    }).join('') : '<div class="empty">맞는 질문이 없어요. 낱말을 줄이거나 바꿔 보세요. 아래 「여기서 답을 못 찾았다면」도 보세요.</div>';
+  }
+  function chips(){
+    var cs = []; D.items.forEach(function(it){ if(cs.indexOf(it.c) < 0) cs.push(it.c); });
+    $('chips').innerHTML = [''].concat(cs).map(function(c){ return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + (c ? esc(c) : '전체') + '</button>'; }).join('');
+  }
+  $('chips').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; chips(); render(); };
+  $('q').oninput = render;
+  $('list').onclick = function(e){
+    var b = e.target.closest('button[data-copy]'); if(!b) return;
+    var it = D.items[+b.dataset.copy];
+    var t = 'Q. ' + it.q + '\nA. ' + plain(it.a.replace(/<br>/g, '\n')) + '\n출처: ' + it.src.join(' / ') + '\n' + MUST;
+    var done = function(){ b.textContent = '복사했어요'; setTimeout(function(){ b.textContent = '질문·답·출처 복사'; }, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt('아래 글을 복사하세요', t); });
+    else prompt('아래 글을 복사하세요', t);
+  };
+  fetch('qna.json?t=' + Date.now()).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    D = d;
+    $('upd').textContent = d.updated || '';
+    $('srcs').innerHTML = d.sources.map(function(s){ return '<li><b>' + esc(s.name) + '</b> (' + esc(s.date) + ') — ' + esc(s.by) + '</li>'; }).join('');
+    var ok = /^https:\/\/notebooklm\.google\.com\//.test(d.notebook_url || '');
+    $('nbGo').hidden = !ok; $('nbWait').hidden = ok; if(ok) $('nbGo').href = d.notebook_url;
+    chips(); render();
+  }).catch(function(){ $('list').innerHTML = '<div class="empty">자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.</div>'; });
+})();
+</script>
+</body>
+</html>
