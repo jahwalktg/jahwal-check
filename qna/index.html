@@ -132,7 +132,7 @@ a{color:var(--blue)}
     D = d;
     $('upd').textContent = d.updated || '';
     $('srcs').innerHTML = d.sources.map(function(s){ return '<li><b>' + esc(s.name) + '</b> (' + esc(s.date) + ') — ' + esc(s.by) + '</li>'; }).join('');
-    var ok = /^https:\/\/notebooklm\.google\.com\//.test(d.notebook_url || '');
+    var ok = /^https:\/\/(notebooklm|notebook)\.google\.com\//.test(d.notebook_url || '');
     $('nbGo').hidden = !ok; $('nbWait').hidden = ok; if(ok) $('nbGo').href = d.notebook_url;
     chips(); render();
   }).catch(function(){ $('list').innerHTML = '<div class="empty">자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.</div>'; });
