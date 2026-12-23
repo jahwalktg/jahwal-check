@@ -59,6 +59,19 @@ mark{background:#FFE58A;color:#18233F;padding:0 1px;border-radius:3px}
 .foot ul{margin:0;padding-left:20px}
 .empty{padding:22px;text-align:center;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted)}
 a{color:var(--blue)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.views button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mi{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px}
+.mi h3{margin:0 0 4px;font-size:17px}
+.mi h3 small{display:inline-block;font-weight:700;font-size:12.5px;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.mi div{font-size:16px}
+#vM h2{font-size:19px;margin:22px 0 8px}
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--chip);font-size:13.5px;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -66,7 +79,7 @@ a{color:var(--blue)}
 <div class="wrap">
   <p class="sub" style="margin:0">맞춤형 자활지원체계 개편 2차 시범사업 · 실무자용</p>
   <h1>궁금한 점 찾기</h1>
-  <p class="sub">매뉴얼과 설명회 질의응답에서 자주 묻는 내용을 질문별로 모았어요. 답마다 어느 자료 몇 쪽에서 나온 것인지 적었습니다.</p>
+  <p class="sub">매뉴얼과 설명회 질의응답에서 자주 묻는 내용을 질문별로 모았어요. 답마다 어느 자료 몇 쪽에서 나온 것인지 적었습니다. 매뉴얼을 주제별로 보려면 「매뉴얼 찾아보기」를 누르세요.</p>
 
   <div class="warn" role="note">
     <h2>꼭 읽어 주세요 — 공식 도구가 아닙니다</h2>
@@ -77,6 +90,12 @@ a{color:var(--blue)}
     </ul>
   </div>
 
+  <div class="views" role="group" aria-label="보기 고르기">
+    <button type="button" id="tabQ" aria-pressed="true">질문으로 찾기</button>
+    <button type="button" id="tabM" aria-pressed="false">매뉴얼 찾아보기</button>
+  </div>
+
+  <div id="vQ">
   <div class="bar">
     <label for="q" style="position:absolute;left:-9999px">찾을 낱말</label>
     <input type="search" id="q" placeholder="낱말로 찾기 — 예: 유예, 재확인, 36개월, 반장, 차수추가, 배치비율" autocomplete="off">
@@ -84,6 +103,24 @@ a{color:var(--blue)}
   </div>
   <p class="cnt" id="cnt" aria-live="polite"></p>
   <div id="list"></div>
+  </div>
+
+  <div id="vM" hidden>
+    <p class="sub" style="margin:6px 0 8px"><b>2차 시범사업 매뉴얼(2026.12.21.)</b>에서 실무에 자주 찾는 내용을 주제별로 짧게 정리했어요. 쪽수는 매뉴얼 본문 쪽수입니다. 정확한 문구는 원본 매뉴얼·서식에서 확인하세요.</p>
+    <p class="must" style="margin:0 0 8px">※ 요약입니다 — 처리 전에 원문을 확인하고, 반드시 한국자활복지개발원에 문의해 확인받으세요.</p>
+    <div class="bar">
+      <label for="mq" style="position:absolute;left:-9999px">매뉴얼에서 찾을 낱말</label>
+      <input type="search" id="mq" placeholder="매뉴얼에서 찾기 — 예: 재확인, 65세, 유예, 시간제, 비율, 사례회의" autocomplete="off" style="width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit">
+      <div class="chips" id="mchips" role="group" aria-label="매뉴얼 주제"></div>
+    </div>
+    <p class="cnt" id="mcnt" aria-live="polite"></p>
+    <div id="mlist"></div>
+    <h2>주요 일정 (’27년)</h2>
+    <div class="tbl"><table><thead><tr><th>언제</th><th>할 일</th><th>근거</th></tr></thead><tbody id="mcal"></tbody></table></div>
+    <h2>서식 1~12 — 무엇을 언제 어디에</h2>
+    <div class="tbl"><table><thead><tr><th>서식</th><th>무엇·언제</th><th>제출</th></tr></thead><tbody id="mforms"></tbody></table></div>
+    <p class="sub" style="margin:8px 2px 0">확인표·동의서 인쇄와 서식4·11 문안 만들기는 <a href="../">자립역량·환경 확인표 도우미</a>의 [매뉴얼·서식] 탭에서 할 수 있어요.</p>
+  </div>
 
   <div class="more">
     <h2>여기서 답을 못 찾았다면</h2>
@@ -104,6 +141,7 @@ a{color:var(--blue)}
     <ul><li><a href="../">자립역량·환경 확인표 도우미</a> — 확인표 15문항 점수·유형·재확인 일정</li></ul>
   </div>
 </div>
+<script src="manual.js?v=20261223"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -145,6 +183,25 @@ a{color:var(--blue)}
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt('아래 글을 복사하세요', t); });
     else prompt('아래 글을 복사하세요', t);
   };
+  /* ── 매뉴얼 찾아보기 (자료는 manual.js — 확인표 도우미와 같은 것) ── */
+  var mcat = '';
+  function show(v){ var m = v === 'm'; $('vQ').hidden = m; $('vM').hidden = !m; $('tabQ').setAttribute('aria-pressed', String(!m)); $('tabM').setAttribute('aria-pressed', String(m)); try{ history.replaceState(null, '', m ? '#manual' : location.pathname + location.search); }catch(e){} }
+  $('tabQ').onclick = function(){ show('q'); }; $('tabM').onclick = function(){ show('m'); };
+  function mrender(){
+    if(typeof MAN === 'undefined'){ $('mlist').innerHTML = '<div class="empty">매뉴얼 자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.</div>'; return; }
+    var words = $('mq').value.trim().split(/\s+/).filter(Boolean);
+    var cs = []; MAN.forEach(function(m){ if(cs.indexOf(m.c) < 0) cs.push(m.c); });
+    $('mchips').innerHTML = [''].concat(cs).map(function(c){ return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === mcat) + '">' + (c ? esc(c) : '전체') + '</button>'; }).join('');
+    var rows = MAN.filter(function(m){ if(mcat && m.c !== mcat) return false; var text = (m.t + ' ' + plain(m.b) + ' ' + m.c).toLowerCase(); return words.every(function(w){ return text.indexOf(w.toLowerCase()) >= 0; }); });
+    $('mcnt').textContent = rows.length + '건 / 전체 ' + MAN.length + '건';
+    $('mlist').innerHTML = rows.length ? rows.map(function(m){ return '<div class="mi"><h3>' + hl(esc(m.t), words) + '<small>' + esc(m.c) + ' · 매뉴얼 p.' + esc(m.p) + '</small></h3><div>' + hl(m.b.replace(/이 도구/g, '확인표 도우미'), words) + '</div></div>'; }).join('') : '<div class="empty">찾는 내용이 없어요. 다른 낱말로 찾아보세요.</div>';
+  }
+  $('mq').oninput = mrender;
+  $('mchips').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; mcat = b.dataset.c; mrender(); };
+  if(typeof CAL !== 'undefined') $('mcal').innerHTML = CAL.map(function(r){ return '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('');
+  if(typeof FORMS !== 'undefined') $('mforms').innerHTML = FORMS.map(function(f){ return '<tr><td><b>서식' + esc(f[0]) + '</b><br>' + esc(f[1]) + '</td><td>' + esc(f[2]) + '</td><td>' + esc(f[3]) + '</td></tr>'; }).join('');
+  mrender();
+  if(location.hash === '#manual') show('m');
   fetch('qna.json?t=' + Date.now()).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     D = d;
     $('upd').textContent = d.updated || '';
