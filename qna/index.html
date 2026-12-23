@@ -143,7 +143,7 @@ a{color:var(--blue)}
   <div class="more" id="fbBox" style="background:var(--surface);border-color:var(--line)">
     <h2>의견 보내기</h2>
     <p>① 답이 틀리거나 원문과 다르게 읽히는 곳 ② 더 넣었으면 하는 질문 ③ 개발원·복지부에서 받은 새 답변이 있으면 알려 주세요. 확인해서 고치고 더하겠습니다.</p>
-    <p style="margin:0"><a class="btn pri" href="mailto:jahwalktg@gmail.com?subject=%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%20%EC%B0%BE%EA%B8%B0%20%EC%9D%98%EA%B2%AC">메일로 의견 보내기</a> <span style="margin-left:8px">jahwalktg@gmail.com</span></p>
+    <p style="margin:0">보내실 곳: <b style="font-size:19px;user-select:all">jahwalktg@gmail.com</b> <button type="button" class="btn" id="fbCopy" style="margin-left:8px">주소 복사</button></p>
     <p class="sub" style="margin:8px 0 0">기관명 · 어떤 질문(또는 매뉴얼 몇 쪽) · 무엇이 이상한지를 적어 주시면 빨리 고칠 수 있어요. 참여자 개인정보는 적지 마세요.</p>
   </div>
 
@@ -158,7 +158,7 @@ a{color:var(--blue)}
     <ul id="srcs"></ul>
     <h3>함께 쓰는 도구</h3>
     <ul><li><a href="../">자립역량·환경 확인표 도우미</a> — 확인표 15문항 점수·유형·재확인 일정</li></ul>
-    <p style="margin:10px 0 0">만든 사람: 자활전문강사 김태균 · 의견 <a href="mailto:jahwalktg@gmail.com?subject=%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%20%EC%B0%BE%EA%B8%B0%20%EC%9D%98%EA%B2%AC">jahwalktg@gmail.com</a></p>
+    <p style="margin:10px 0 0">만든 사람: 자활전문강사 김태균 · 의견 jahwalktg@gmail.com</p>
   </div>
 </div>
 <script src="manual.js?v=20261223"></script>
@@ -195,6 +195,7 @@ a{color:var(--blue)}
   }
   $('chips').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; chips(); render(); };
   $('q').oninput = render;
+  $('fbCopy').onclick = function(){ var b = this, t = 'jahwalktg@gmail.com', done = function(){ b.textContent = '복사했어요'; setTimeout(function(){ b.textContent = '주소 복사'; }, 1500); }; if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt('아래 주소를 복사하세요', t); }); else prompt('아래 주소를 복사하세요', t); };
   $('list').onclick = function(e){
     var b = e.target.closest('button[data-copy]'); if(!b) return;
     var it = D.items[+b.dataset.copy];
